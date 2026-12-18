@@ -9,6 +9,7 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 This covers:
   - docs/
   - data/
+  - research/
   - generated reports in out/
 
 Source code (build/, .github/ and other scripts) is licensed under the MIT
@@ -17,5 +18,5 @@ License in LICENSE.
 Acme Orbital is a fictional organisation. Third-party frameworks and
 publications (SPARTA by The Aerospace Corporation, CCSDS publications, NIST
 publications, and Indian laws, rules and directions) are referenced by
-identifier and cited with their source. They are not reproduced here and are
-not covered by this license.
+identifier and cited with their source. They are not reproduced beyond brief, cited
+quotations, and are not covered by this license.

@@ -6,3 +6,4 @@ __pycache__/
 .env.*
 out/*
 !out/.gitkeep
+!out/report.pdf
