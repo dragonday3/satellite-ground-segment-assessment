@@ -12,14 +12,14 @@ I am building it in stages:
 1. **Sources.** Every framework fact used here is taken from the official publication and cited with its URL, version and the date I checked it.
 2. **Operator profile.** Mission, segments, assets, data flows and the security controls Acme Orbital says it has today. I commit and tag the profile before any assessment starts, so the findings cannot quietly reshape the facts they are judged against.
 3. **System model.** Space, ground, link and user segments, a data-flow diagram and trust boundaries.
-4. **Threat model.** Threats per system element, drawn from the SPARTA framework (The Aerospace Corporation) and the CCSDS 350.1-G report on security threats to space missions, each with an ID.
-5. **Controls assessment.** Against NIST IR 8401 (applying the Cybersecurity Framework to the satellite ground segment), with NIST IR 8270 as background.
+4. **Threat model.** Threats per system element, drawn from SPARTA (Space Attack Research and Tactic Analysis, The Aerospace Corporation) and CCSDS 350.1-G-3, *Security Threats against Space Missions*, each with an ID.
+5. **Controls assessment.** Against NIST IR 8401, *Satellite Ground Segment: Applying the Cybersecurity Framework to Satellite Command and Control*, with NIST IR 8270, *Introduction to Cybersecurity for Commercial Satellite Operations*, as background.
 6. **India regulatory layer.** IN-SPACe authorisation, CERT-In directions and the Digital Personal Data Protection Act, 2023, where customer or imagery data is personal data.
 7. **Risk register, remediation roadmap and report** (HTML and PDF), all generated from YAML data, with a validator in CI.
 
 ## Status
 
-Work in progress: the repository scaffold. Nothing has been assessed yet.
+Work in progress. Sources are recorded in [`data/sources.yml`](data/sources.yml): each entry has its official URL, version, publication date and the date I checked it. Notes with locators and short quotes are in [`research/notes/phase1-sources/`](research/notes/phase1-sources/). Anything I could not confirm from the official text is marked unverified, with the reason. Nothing has been assessed yet.
 
 ## How it is built
 
@@ -27,6 +27,8 @@ Documents and data only: no lab, no containers. Python 3.10 with PyYAML and Jinj
 
 ```
 py -3.10 -m pip install -r requirements.txt
+py -3.10 build/validate.py        # checks data/sources.yml: official hosts, dates, reasons for anything unverified
+py -3.10 build/test_validate.py
 ```
 
 ## Related work

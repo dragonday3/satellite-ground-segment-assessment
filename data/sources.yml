@@ -1,0 +1,608 @@
+# Official sources. Every framework or legal fact in this repository cites an S-NN id from this file.
+# status: verified = the official document was opened and its title, version and date confirmed on retrieved_on.
+# A fact marked unverified was not confirmed from the official text; the reason is recorded, and the
+# report shows it as unverified. Detail and short quotes: the notes file named in each entry.
+sources:
+
+  # ---------- Space-sector frameworks ----------
+  - id: S-01
+    title: Space Attack Research and Tactic Analysis (SPARTA)
+    publisher: The Aerospace Corporation
+    identifier: SPARTA matrix (no document number); STIX 2.1 dataset sparta_data_v4.0.1.json
+    version: "4.0.1"
+    published: "2026-08-24"
+    doc_status: current version (ongoing project)
+    url: https://sparta.aerospace.org/
+    data_url: https://sparta.aerospace.org/download/STIX?f=sparta_data_v4.0.1.json
+    retrieved_on: 2026-12-19
+    terms: >-
+      Terms of service (https://sparta.aerospace.org/terms-of-service) grant a non-exclusive, royalty-free
+      licence for research, development and commercial use, provided copies reproduce Aerospace's copyright
+      designation and the licence. Attribution used here: "The Aerospace Corporation. This work is reproduced
+      and distributed with the permission of The Aerospace Corporation."
+    used_for: [threat-model]
+    notes: research/notes/phase1-sources/space-frameworks.md#1-sparta
+    status: verified
+    facts:
+      - claim: Nine tactics, ST0001 (Reconnaissance) to ST0009 (Impact).
+        locator: home page matrix; /tactic/ST0001
+        status: verified
+      - claim: Technique IDs use a tactic prefix and four digits (e.g. REC-0001); sub-techniques append /NN (e.g. REC-0001/01).
+        locator: /technique/REC-0001/, /technique/REC-0001/01/
+        status: verified
+      - claim: Countermeasure IDs run CM0001 to CM0090.
+        locator: /countermeasures/SPARTA
+        status: verified
+      - claim: Countermeasure pages map to NIST SP 800-53 Rev. 5 controls.
+        locator: /countermeasures/CM0003; /countermeasures/references
+        status: verified
+      - claim: The v4.0.1 website lists 87 techniques, 133 sub-techniques and 90 countermeasures.
+        locator: counted from home page and /countermeasures/SPARTA links
+        status: unverified
+        unverified_reason: Counted from website links, not from the STIX dataset; the threat-model phase recounts from the pinned STIX file.
+      - claim: The exact "copyright designation" wording the licence asks copies to reproduce.
+        locator: /terms-of-service
+        status: unverified
+        unverified_reason: The terms page gives an attribution string and the licence text but no separate copyright line.
+
+  - id: S-02
+    title: Security Threats against Space Missions (Informational Report)
+    publisher: Consultative Committee for Space Data Systems (CCSDS)
+    identifier: CCSDS 350.1-G-3 (Green Book)
+    version: Issue 3
+    published: "2022-02"
+    doc_status: current published issue (no later issue in the CCSDS Green Book listing)
+    url: https://ccsds.org/publications/greenbooks/entry/3119/
+    pdf_url: https://ccsds.org/Pubs/350x1g3.pdf
+    retrieved_on: 2026-12-19
+    terms: >-
+      CCSDS states that reasonable reuse of material in CCSDS documents is permitted with attribution
+      (https://ccsds.org/security-privacy-notice/). The PDF carries no copyright statement of its own.
+    used_for: [threat-model]
+    notes: research/notes/phase1-sources/space-frameworks.md#2-ccsds-3501-g-security-threats-against-space-missions
+    status: verified
+    facts:
+      - claim: Section 3.4 lists eleven common threats (3.4.2 to 3.4.12) from data modification to supply chain threats, described as a non-exhaustive list.
+        locator: sections 3.4.1 to 3.4.12
+        status: verified
+      - claim: Section 5.3 and Table 5-2 give an illustrative threat table for Earth-observation satellites.
+        locator: section 5.3, Table 5-2 (p. 5-5)
+        status: verified
+      - claim: No draft replacement for 350.1-G-3 is in progress.
+        locator: CCSDS draft (Red/Pink Book) listings
+        status: unverified
+        unverified_reason: Only the published Green Book listings were checked, not draft listings.
+
+  - id: S-03
+    title: "Satellite Ground Segment: Applying the Cybersecurity Framework to Satellite Command and Control"
+    publisher: National Institute of Standards and Technology (NIST)
+    identifier: NIST IR 8401; DOI 10.6028/NIST.IR.8401
+    version: Final
+    published: "2022-12-30"
+    doc_status: final (no revision, update or withdrawal shown on CSRC)
+    url: https://csrc.nist.gov/pubs/ir/8401/final
+    pdf_url: https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8401.pdf
+    retrieved_on: 2026-12-19
+    terms: >-
+      PDF p. ii: may be used by nongovernmental organizations on a voluntary basis and is not subject to
+      copyright in the United States; attribution appreciated.
+    used_for: [controls-assessment]
+    notes: research/notes/phase1-sources/space-frameworks.md#3-nist-ir-8401
+    status: verified
+    facts:
+      - claim: Uses CSF Version 1.1 as its framework (reference entry for CSF 1.1 and 1.1-style subcategory IDs such as PR.AC-1); it does not say so in a single sentence.
+        locator: References section; Tables 1-5
+        status: verified
+      - claim: The profile is organised by the five CSF 1.1 Functions, one table each (Tables 1-5), with columns Subcategory, Applicability to the Ground Segment, References.
+        locator: printed pp. 10-42
+        status: verified
+      - claim: It gives no priority or relevance scale per subcategory; applicability is free text.
+        locator: printed pp. 10-42
+        status: verified
+      - claim: The profile is voluntary and is not a compliance checklist.
+        locator: Executive Summary, p. 1
+        status: verified
+      - claim: Total number of subcategories in the profile.
+        locator: Tables 1-5
+        status: unverified
+        unverified_reason: NIST states no total; a text match found 107. The controls-assessment phase enumerates the rows from the PDF.
+
+  - id: S-04
+    title: Introduction to Cybersecurity for Commercial Satellite Operations
+    publisher: National Institute of Standards and Technology (NIST)
+    identifier: NIST IR 8270; DOI 10.6028/NIST.IR.8270
+    version: Final
+    published: "2023-07-25"
+    doc_status: final
+    url: https://csrc.nist.gov/pubs/ir/8270/final
+    pdf_url: https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8270.pdf
+    retrieved_on: 2026-12-19
+    terms: NIST works are not subject to copyright in the United States (see S-09).
+    used_for: [controls-assessment, report-context]
+    notes: research/notes/phase1-sources/space-frameworks.md#4-nist-ir-8270
+    status: verified
+    facts:
+      - claim: Describes itself as a general introduction to cybersecurity risk management for the commercial satellite industry, not comprehensive and not covering risks to satellite vehicles.
+        locator: abstract (CSRC page)
+        status: verified
+      - claim: References CSF Version 1.1.
+        locator: reference list; Fig. 4
+        status: verified
+
+  - id: S-05
+    title: Framework for Improving Critical Infrastructure Cybersecurity, Version 1.1
+    publisher: National Institute of Standards and Technology (NIST)
+    identifier: NIST CSWP 6; DOI 10.6028/NIST.CSWP.04162018
+    version: "1.1"
+    published: "2018-04-16"
+    doc_status: archived (superseded by CSF 2.0, S-06)
+    url: https://www.nist.gov/cyberframework/csf-11-archive
+    pdf_url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04162018.pdf
+    retrieved_on: 2026-12-19
+    terms: NIST works are not subject to copyright in the United States (see S-09).
+    used_for: [controls-assessment]
+    notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
+    status: verified
+
+  - id: S-06
+    title: The NIST Cybersecurity Framework (CSF) 2.0
+    publisher: National Institute of Standards and Technology (NIST)
+    identifier: NIST CSWP 29; DOI 10.6028/NIST.CSWP.29
+    version: "2.0"
+    published: "2024-02-26"
+    doc_status: final, current
+    url: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+    pdf_url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+    retrieved_on: 2026-12-19
+    terms: NIST works are not subject to copyright in the United States (see S-09).
+    used_for: [controls-assessment]
+    notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
+    status: verified
+    facts:
+      - claim: Gaps in CSF 2.0 subcategory numbering mark CSF 1.1 subcategories that were relocated.
+        locator: Appendix A, p. 15
+        status: verified
+      - claim: CSF 2.0 adds a sixth Function, Govern (GV).
+        locator: nist.gov/cyberframework/faqs
+        status: verified
+
+  - id: S-07
+    title: CSF v1.1 to CSF v2.0 crosswalk (Informative Reference)
+    publisher: National Institute of Standards and Technology (NIST), OLIR program
+    identifier: CSFv1.1_to_CSFv2.0_CROSSWALK_20240220.xlsx
+    version: 2024-02-20 (date in file name)
+    published: "2024-02-20"
+    doc_status: published informative reference
+    url: https://www.nist.gov/cyberframework/faqs
+    data_url: https://csrc.nist.gov/csrc/media/Projects/olir/documents/submissions/CSFv1.1_to_CSFv2.0_CROSSWALK_20240220.xlsx
+    retrieved_on: 2026-12-19
+    terms: NIST works are not subject to copyright in the United States (see S-09).
+    used_for: [controls-assessment]
+    notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
+    status: verified
+    facts:
+      - claim: NIST publishes this crosswalk as an Informative Reference, a mapping and not a statement of equivalence.
+        locator: nist.gov/cyberframework/faqs
+        status: verified
+      - claim: Row-level mapping of each CSF 1.1 subcategory to CSF 2.0.
+        locator: workbook rows
+        status: unverified
+        unverified_reason: The workbook's existence, format and date were confirmed; its rows are read in the controls-assessment phase.
+
+  - id: S-08
+    title: CSF 1.1 to CSF 2.0 Core Transition Changes
+    publisher: National Institute of Standards and Technology (NIST)
+    identifier: CSF 1.1 to 2.0 Core Transition Changes.xlsx
+    version: file dated 2024-09-19 (upload path)
+    published: "2024-09-19"
+    doc_status: published supplemental resource
+    url: https://www.nist.gov/document/csf-11-csf-20-core-transition-changes
+    data_url: https://www.nist.gov/system/files/documents/2024/09/19/CSF%201.1%20to%202.0%20Core%20Transition%20Changes.xlsx
+    retrieved_on: 2026-12-19
+    terms: NIST works are not subject to copyright in the United States (see S-09).
+    used_for: [controls-assessment]
+    notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
+    status: verified
+    facts:
+      - claim: NIST states no CSF 1.1 content was removed in 2.0; subcategories were moved, merged or split (example PR.DS-3 moved to ID.AM-08).
+        locator: nist.gov/cyberframework/faqs
+        status: verified
+      - claim: Row-level transition of each CSF 1.1 subcategory.
+        locator: workbook rows
+        status: unverified
+        unverified_reason: Workbook not opened in this phase; read in the controls-assessment phase.
+
+  - id: S-09
+    title: Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications
+    publisher: National Institute of Standards and Technology (NIST)
+    identifier: NIST copyright statement (web page)
+    version: web page as retrieved
+    published: undated web page
+    doc_status: current
+    url: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+    retrieved_on: 2026-12-19
+    terms: Self (this is the terms page).
+    used_for: [licensing]
+    notes: research/notes/phase1-sources/space-frameworks.md#6-nist-reuse-terms
+    status: verified
+    facts:
+      - claim: Works of NIST employees are not subject to copyright protection in the United States (17 U.S.C. 105) and may be protected in other countries.
+        locator: page body
+        status: verified
+
+  # ---------- India: law, directions, policy ----------
+  - id: S-10
+    title: >-
+      Directions under sub-section (6) of section 70B of the Information Technology Act, 2000 relating to
+      information security practices, procedure, prevention, response and reporting of cyber incidents for
+      Safe & Trusted Internet
+    publisher: Indian Computer Emergency Response Team (CERT-In), Ministry of Electronics and Information Technology
+    identifier: No. 20(3)/2022-CERT-In
+    version: original (no amendment listed on cert-in.org.in)
+    published: "2022-04-28"
+    doc_status: in force (effective 60 days after issue; 25 Sep 2022 for MSMEs, see S-12)
+    url: https://www.cert-in.org.in/Directions70B.jsp
+    pdf_url: https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+    retrieved_on: 2026-12-19
+    terms: >-
+      CERT-In copyright policy (https://www.cert-in.org.in/s2cMainServlet?pageid=COPYRIGHTPOCY): material may
+      be reproduced free of charge after permission by email, with the source acknowledged. Used here only as
+      brief cited quotations.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1a-the-directions
+    status: verified
+    facts:
+      - claim: Cyber incidents listed in Annexure I must be reported to CERT-In within 6 hours of noticing them or being told of them.
+        locator: direction (ii), p. 2
+        status: verified
+      - claim: Logs of all ICT systems must be kept securely for a rolling 180 days, within the Indian jurisdiction.
+        locator: direction (iv), p. 3
+        status: verified
+      - claim: ICT system clocks must sync to NTP servers of NIC or NPL, or servers traceable to them.
+        locator: direction (i), p. 2
+        status: verified
+      - claim: Entities must designate a Point of Contact to interface with CERT-In, in the Annexure II format.
+        locator: direction (iii), p. 3; Annexure II, p. 7
+        status: verified
+      - claim: Annexure I lists 20 incident types; none names satellites, RF links or ground stations.
+        locator: Annexure I, pp. 5-6
+        status: verified
+      - claim: Effective 60 days after issue; no calendar date is printed (27 Jun 2022 is arithmetic, not official text).
+        locator: p. 4
+        status: verified
+
+  - id: S-11
+    title: Frequently Asked Questions on Cyber Security Directions of 28.04.2022
+    publisher: Indian Computer Emergency Response Team (CERT-In)
+    identifier: CERT-In FAQs (no number)
+    version: May 2022
+    published: "2022-05"
+    doc_status: published; self-described as not a legal document
+    url: https://www.cert-in.org.in/Directions70B.jsp
+    pdf_url: https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf
+    retrieved_on: 2026-12-19
+    terms: Same as S-10.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1b-faqs
+    status: verified
+    facts:
+      - claim: Logs may be stored outside India if they can be produced to CERT-In in reasonable time, which differs from direction (iv) of S-10; the FAQ is non-binding.
+        locator: Q 35; introductory note p. 2
+        status: verified
+      - claim: Names the NIC (samay1.nic.in, samay2.nic.in) and NPL (time.nplindia.org) NTP servers as of May 2022; cloud customers may use the provider's native time service.
+        locator: Q 42, Q 43 (p. 14)
+        status: verified
+      - claim: An initial report may be partial, with more detail later within reasonable time.
+        locator: Q 30
+        status: verified
+      - claim: Whether the reporting duty can be passed to a vendor (Q 13) and PoC rules for entities without an Indian presence (Q 29).
+        locator: Q 13, Q 29
+        status: unverified
+        unverified_reason: Not re-read in full in this phase.
+
+  - id: S-12
+    title: Extension of timelines for enforcement of Cyber Security Directions (MSMEs and validation)
+    publisher: Indian Computer Emergency Response Team (CERT-In)
+    identifier: No. 20(3)/2022-CERT-In (notice dated 27.06.2022)
+    version: original
+    published: "2022-06-27"
+    doc_status: in force
+    url: https://www.cert-in.org.in/Directions70B.jsp
+    pdf_url: https://www.cert-in.org.in/PDF/CERT-In_directions_extension_MSMEs_and_validation_27.06.2022.pdf
+    retrieved_on: 2026-12-19
+    terms: Same as S-10.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1c-extension-notice
+    status: verified
+    facts:
+      - claim: The Directions take effect on 25 September 2022 for Micro, Small and Medium Enterprises.
+        locator: p. 2
+        status: verified
+
+  - id: S-13
+    title: The Information Technology Act, 2000, section 70B
+    publisher: Government of India (India Code)
+    identifier: Act No. 21 of 2000, s. 70B
+    version: India Code consolidated text (s.70B(7) as amended by Act 18 of 2023)
+    published: "2000-06-09"
+    doc_status: in force
+    url: https://indiacode.gov.in/server/api/core/items/e3b76e85-43e9-48d2-ae5b-0ff0b7ca1065
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (India Code pages are a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1d-it-act-2000-s70b
+    status: verified
+    facts:
+      - claim: Section 70B(6) lets CERT-In call for information and give directions to service providers, intermediaries, data centres, body corporate and any other person.
+        locator: s. 70B(6)
+        status: verified
+      - claim: Section 70B(7) sets imprisonment up to one year or a fine up to one crore rupees, or both (one lakh replaced by Act 18 of 2023, w.e.f. 30-11-2023, per India Code footnote).
+        locator: s. 70B(7) and footnote
+        status: verified
+      - claim: The amending Act 18 of 2023 itself.
+        locator: Gazette text of Act 18 of 2023
+        status: unverified
+        unverified_reason: Only the India Code footnote was read; the amending Act was not opened.
+      - claim: Enactment date 9 June 2000.
+        locator: India Code act records
+        status: unverified
+        unverified_reason: Taken from state-hosted copies of the central Act on India Code; the central Act-level record was not located.
+
+  - id: S-14
+    title: Indian Space Policy - 2023
+    publisher: Government of India, Department of Space
+    identifier: none printed
+    version: "2023"
+    published: "2023-04"
+    doc_status: in force (policy, not a statute)
+    url: https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf
+    retrieved_on: 2026-12-19
+    terms: No reuse statement found on the PDF; cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#2-indian-space-policy-2023
+    status: verified
+    facts:
+      - claim: IN-SPACe is the single-window agency for authorising space activities, including operating space objects, TT&C earth stations, satellite control centres and data reception stations, and disseminating high-resolution EO data.
+        locator: s. 5, p. 7
+        status: verified
+      - claim: Disseminating remote-sensing data with GSD of 30 cm or finer needs IN-SPACe authorisation; coarser data needs intimation.
+        locator: s. 5 item 20, p. 9
+        status: verified
+      - claim: Applies to any space activity to or from Indian territory or within India's jurisdiction.
+        locator: s. 9, p. 11
+        status: verified
+      - claim: Exact day of issue in April 2023.
+        locator: PDF carries no date; month from IN-SPACe NGP preface (S-15, p. v)
+        status: unverified
+        unverified_reason: Day-level date seen only in a search snippet, not on an official page.
+
+  - id: S-15
+    title: >-
+      Norms, Guidelines and Procedures for Implementation of Indian Space Policy-2023 in respect of
+      Authorization of Space Activities (NGP)
+    publisher: Indian National Space Promotion and Authorization Centre (IN-SPACe), Department of Space
+    identifier: IN:ISP2023:NGP2024/V1.0
+    version: V1.0 (dated 3 May 2024)
+    published: "2024-05-03"
+    doc_status: in force; no later version confirmed
+    url: https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (copyright page is a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#3-in-space-ngp-authorisation-of-space-activities
+    status: verified
+    facts:
+      - claim: Any satellite owned by an Indian entity needs IN-SPACe authorisation to be established or operated for EO/remote-sensing services.
+        locator: Chapter V para a, p. 31
+        status: verified
+      - claim: Satellite control centres, TT&C stations, mission control centres and remote-sensing data reception stations need IN-SPACe authorisation, including when run as a service (GSaaS).
+        locator: Chapter IX paras a and d, p. 54
+        status: verified
+      - claim: Where no specific standard exists, applicants must follow globally recognised best practice, including data encryption and cybersecurity.
+        locator: Chapter III para 9, p. 12
+        status: verified
+      - claim: Ground entities must use security mechanisms for satellite data moving between TT&C station and MCC, and between reception station and operator.
+        locator: Chapter IX para m, p. 56
+        status: verified
+      - claim: The registration guidelines for satellites recommend cyber security including encryption at design level to prevent unauthorised commandeering.
+        locator: Chapter XI para 3 B (v), p. 63
+        status: verified
+      - claim: Primary data of 30 cm GSD at nadir is High Resolution Data and needs authorisation to disseminate; coarser commercial data goes through registered Data Disseminators; an operator selling its own value-added products needs Data Disseminator authorisation.
+        locator: Chapter VII I.a, I.g, II.a, pp. 41-45
+        status: verified
+      - claim: No later NGP version (V1.x) exists.
+        locator: inspace.gov.in document listing
+        status: unverified
+        unverified_reason: The listing page is a JavaScript application that could not be read; only a search found nothing newer.
+
+  - id: S-16
+    title: Press release on the 410th Report of the Parliamentary Standing Committee on Science and Technology, Environment, Forests and Climate Change
+    publisher: Press Information Bureau (PIB), Government of India
+    identifier: PIB PRID 2245313
+    version: as posted
+    published: "2026-03-25"
+    doc_status: published press release
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245313
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved; cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#4-space-activities-bill--space-law
+    status: verified
+    facts:
+      - claim: As of 25 March 2026, space activities in India are not governed by a comprehensive law and are guided mainly by policy documents; the Department of Space is drafting a Bill.
+        locator: release text
+        status: verified
+      - claim: No space activities law has been enacted as of 2026-12-19.
+        locator: PIB, India Code and Parliament bill lists
+        status: unverified
+        unverified_reason: Negative result; Parliament bill lists and the India Code Act index were not checked after July 2026.
+
+  - id: S-17
+    title: Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps
+    publisher: Department of Science and Technology (DST), Ministry of Science and Technology
+    identifier: DST F.No.SM/25/02/2020 (Part-I)
+    version: original
+    published: "2021-02-15"
+    doc_status: in force (called "extant DST guidelines" in S-15)
+    url: https://www.dst.gov.in/static/uploads/2025/10/09f91b3cfaabff1da35240951e0acb6b.pdf
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (DST site is a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#5a-dst-guidelines-15-feb-2021
+    status: verified
+    facts:
+      - claim: Geospatial data includes positioned images and raster datasets, and geospatial technology includes satellite remote sensing.
+        locator: para 7(c), 7(e), p. 2
+        status: verified
+      - claim: Geospatial data finer than the threshold (1 m horizontal, 3 m vertical on-site accuracy) may only be created or owned by Indian entities and must be stored and processed in India, on a domestic cloud or servers in India.
+        locator: paras 8.iv(a), 8.vii, 8.ix, pp. 3-4
+        status: verified
+
+  - id: S-18
+    title: National Geospatial Policy, 2022
+    publisher: Department of Science and Technology (DST), Ministry of Science and Technology
+    identifier: S.O. 6095(E), Gazette of India Extraordinary
+    version: original
+    published: "2022-12-28"
+    doc_status: in force (with immediate effect; replaced the National Map Policy 2005)
+    url: https://www.dst.gov.in/static/uploads/2025/10/6a53f187bcd8170e3c34c29b30d12ab5.pdf
+    retrieved_on: 2026-12-19
+    terms: Gazette publication; no reuse statement retrieved. Cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#5b-national-geospatial-policy-2022
+    status: verified
+    facts:
+      - claim: The policy sets no satellite imagery resolution limit or imagery-sales rule.
+        locator: keyword search of full text
+        status: unverified
+        unverified_reason: Keyword search found none, but the document was not read in full.
+
+  - id: S-19
+    title: Remote Sensing Data Policy 2011 (RSDP-2011)
+    publisher: Government of India, Department of Space
+    identifier: RSDP-2011
+    version: null
+    published: null
+    doc_status: unknown (still cited on ISRO FAQ pages; no official statement of replacement found)
+    url: https://www.isro.gov.in/FAQ_Applications.html
+    retrieved_on: 2026-12-19
+    terms: Not applicable (text not obtained).
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#5c-remote-sensing-data-policy-2011-rsdp-2011
+    status: unverified
+    unverified_reason: >-
+      No official copy could be opened (dos.gov.in and nrsc.gov.in URLs returned 404). The URL is ISRO's FAQ page,
+      which refers to the policy; the policy text, date and current status are not confirmed.
+
+  - id: S-20
+    title: The Digital Personal Data Protection Act, 2023
+    publisher: Ministry of Law and Justice (Legislative Department), Gazette of India Extraordinary
+    identifier: Act No. 22 of 2023
+    version: as enacted (S.O. 5458(E) of 5 Oct 2026 changes wording only in s.9(1) and s.10(2)(c)(ii))
+    published: "2023-08-11"
+    doc_status: partly in force; ss. 3-17 and most of 27-37 commence 13 May 2027 (S-21, S-23)
+    url: https://egazette.gov.in/WriteReadData/2023/248045.pdf
+    pdf_url: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+    retrieved_on: 2026-12-19
+    terms: Gazette publication; no reuse statement retrieved. Cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#6-digital-personal-data-protection-act-2023
+    status: verified
+    facts:
+      - claim: Personal data means any data about an individual who is identifiable by or in relation to such data.
+        locator: s. 2(t)
+        status: verified
+      - claim: The Act applies to digital personal data processed in India, and to processing outside India connected with offering goods or services to people in India.
+        locator: s. 3
+        status: verified
+      - claim: A Data Fiduciary must take reasonable security safeguards to prevent personal data breach, including for processing by its Data Processors.
+        locator: s. 8(5)
+        status: verified
+      - claim: On a personal data breach the Data Fiduciary must inform the Data Protection Board and each affected Data Principal.
+        locator: s. 8(6)
+        status: verified
+      - claim: Personal data must be erased when consent is withdrawn or the purpose is no longer served, unless another law requires retention.
+        locator: s. 8(7)
+        status: verified
+
+  - id: S-21
+    title: Notification appointing dates of commencement of the Digital Personal Data Protection Act, 2023
+    publisher: Ministry of Electronics and Information Technology, Gazette of India Extraordinary
+    identifier: G.S.R. 843(E)
+    version: original
+    published: "2025-11-13"
+    doc_status: in force
+    url: https://egazette.gov.in/WriteReadData/2025/267647.pdf
+    retrieved_on: 2026-12-19
+    terms: Gazette publication; no reuse statement retrieved. Cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#6-digital-personal-data-protection-act-2023
+    status: verified
+    facts:
+      - claim: Sections 3 to 5, 6(1)-(8) and (10), 7 to 17 and others commence eighteen months after publication (13 May 2027, confirmed by S-23); ss. 2 and 18-26 commenced on publication.
+        locator: p. 2, items (a)-(c)
+        status: verified
+
+  - id: S-22
+    title: Digital Personal Data Protection Rules, 2025
+    publisher: Ministry of Electronics and Information Technology, Gazette of India Extraordinary
+    identifier: G.S.R. 846(E); corrigendum G.S.R. 892(E) of 10 Dec 2025
+    version: as notified, with corrigendum G.S.R. 892(E)
+    published: "2025-11-13"
+    doc_status: partly in force; Rules 3, 5-16, 22, 23 commence 13 May 2027
+    url: https://egazette.gov.in/WriteReadData/2025/267650.pdf
+    pdf_url: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    retrieved_on: 2026-12-19
+    terms: Gazette publication; no reuse statement retrieved. Cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#7-dpdp-rules-2025
+    status: verified
+    facts:
+      - claim: Rules 1, 2 and 17-21 commence on publication; Rule 4 one year after; Rules 3, 5-16, 22 and 23 eighteen months after.
+        locator: Rule 1(2)-(4)
+        status: verified
+      - claim: Minimum security safeguards include encryption or masking, access control, logging and monitoring of access, backups, keeping logs and personal data for one year, processor contract terms, and technical and organisational measures.
+        locator: Rule 6(1)(a)-(g)
+        status: verified
+      - claim: Breach intimation to each affected Data Principal and the Board without delay, and a detailed report to the Board within 72 hours of becoming aware (or longer if the Board allows).
+        locator: Rule 7(1), 7(2)(a)-(b)
+        status: verified
+      - claim: Personal data, traffic data and processing logs must be kept for at least one year for Seventh Schedule purposes, then erased unless another law requires more.
+        locator: Rule 8(3)
+        status: verified
+
+  - id: S-23
+    title: Consent Manager Registration Framework Comes into Effect; MeitY Secretary Launches Online Registration Portal
+    publisher: Press Information Bureau (PIB), Government of India
+    identifier: PIB PRID 2336151
+    version: as posted
+    published: "2026-11-14"
+    doc_status: published press release
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved; cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#8-pib-corroboration
+    status: verified
+    facts:
+      - claim: Data Principal rights, Data Fiduciary obligations and the Board's inquiry and penalty processes take effect on 13 May 2027.
+        locator: release text
+        status: verified
+
+  - id: S-24
+    title: Press release on IN-SPACe authorisations to non-government entities
+    publisher: Press Information Bureau (PIB), Government of India
+    identifier: PIB PRID 2288336
+    version: as posted
+    published: "2026-07-23"
+    doc_status: published press release
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288336
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved; cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#3-in-space-ngp-authorisation-of-space-activities
+    status: verified
+    facts:
+      - claim: Private applications are evaluated under IN-SPACe's NGP, and IN-SPACe is preparing dedicated Safety and Security Guidelines (not yet issued as of the release).
+        locator: release text
+        status: verified
