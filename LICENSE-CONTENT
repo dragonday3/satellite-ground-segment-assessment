@@ -1,0 +1,21 @@
+Content license
+
+Copyright (c) 2026 dragonday3
+
+The written content and data in this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+  - docs/
+  - data/
+  - generated reports in out/
+
+Source code (build/, .github/ and other scripts) is licensed under the MIT
+License in LICENSE.
+
+Acme Orbital is a fictional organisation. Third-party frameworks and
+publications (SPARTA by The Aerospace Corporation, CCSDS publications, NIST
+publications, and Indian laws, rules and directions) are referenced by
+identifier and cited with their source. They are not reproduced here and are
+not covered by this license.
