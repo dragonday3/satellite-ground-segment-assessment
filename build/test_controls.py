@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import controls  # noqa: E402
+import controls_rating  # noqa: E402
 import validate  # noqa: E402
 from diagrams import TOKENS  # noqa: E402
 
@@ -82,6 +83,25 @@ def test_links():
             assert set(helps) & set(r["against"])
 
 
+def test_second_rating():
+    data, theirs = controls_rating.load()
+    assert controls_rating.check(data, theirs, A) == [], controls_rating.check(data, theirs, A)
+    assert controls_rating.check({**data, "settled": data["settled"][1:]}, theirs, A)      # a difference left out
+    assert controls_rating.check({**data, "seed": "another"}, theirs, A)                   # a different draw
+    assert controls_rating.check({**data, "later": data["later"][1:]}, theirs, A)          # a changed level not listed
+    a = copy.deepcopy(A)
+    next(r for r in a.rows if r["id"] == "RC.CO-1")["fails"].pop("evidence")
+    assert controls_rating.check(data, theirs, a)                                          # controls.yml lost the settled value
+    for r in A.rows:                                                                       # both ways to a severity agree
+        now = {"id": r["id"], **controls_rating.current(A, r)}
+        assert controls_rating.severity(A, now) == A.rate(r)["severity"], r["id"]
+
+
+def test_readme():
+    reached = any(A.rate(r)["level"] >= controls.TARGET for r in A.rows)
+    assert ("no row reaches it" in (validate.ROOT / "README.md").read_text(encoding="utf-8")) != reached
+
+
 def test_chart():
     svg = controls.chart(A)
     ET.fromstring(svg)
@@ -103,5 +123,7 @@ if __name__ == "__main__":
     test_rating()
     test_check()
     test_links()
+    test_second_rating()
+    test_readme()
     test_chart()
     print("ok")

@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 
 import controls
+import controls_rating
 import diagrams
 import second_rating
 import threats
@@ -127,6 +128,7 @@ def outputs() -> dict:
     a = controls.load()
     out[ROOT / "docs" / "img" / "maturity.svg"] = controls.chart(a)
     out[ROOT / "docs" / "controls-assessment.md"] = controls.page(a)
+    out[ROOT / "docs" / "controls-second-rating.md"] = controls_rating.page(*controls_rating.load(), a)
     return out
 
 

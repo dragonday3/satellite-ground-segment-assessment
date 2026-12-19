@@ -1,0 +1,164 @@
+- id: ID.AM-5
+  applicable: true
+  level: 2
+  unit: "A-21"
+  fails: [coverage, content]
+  left_out: []
+  covered: []
+  facts: [P-045, P-046, P-047, P-048, P-050, P-137, P-138]
+  why: "The Head of Mission Operations keeps a one-page list that ranks the mission services by importance and names the supplier behind each, reviewed every year and last in March 2026. It covers A-21, which is one whole supplier asset, so level 2 is met. It does not cover the whole station, cloud or office, and it ranks services only: there is no data classification and no ranking of devices, software or people. That keeps it below 3."
+  doubt: "Level 2 rests on one supplier asset, because the list covers only A-04 at the station and A-08, A-13 and A-14 in the cloud. Someone who reads the list as covering services and not assets could score 1. I left covered empty because the content gap (no classification) applies to the listed assets too."
+
+- id: ID.GV-2
+  applicable: true
+  level: 2
+  unit: "V-02 (security duties in its contract); the IT and security team also meets it through its job description"
+  fails: [coverage, content]
+  left_out: []
+  covered: []
+  facts: [P-036, P-037, P-038, P-039, P-040, P-058, P-059, P-152, P-160, P-161, P-162, P-163, P-164]
+  why: "Security duties are in the job descriptions of three roles, updated when a role changes, and the V-02 contract sets out its security duties and is renewed every 2 years. That is assigned, recurring and covers at least one team and one supplier. Other job descriptions do not mention security, the V-03 and V-07 contracts have no security terms, and V-07 and V-08 get no security instructions, so neither the internal nor the external side is complete."
+  doubt: "It was unclear which unit to name for a company-scope row when one team and one supplier both qualify. The level is the same either way."
+
+- id: ID.RA-1
+  applicable: true
+  level: 2
+  unit: "cloud"
+  fails: [coverage]
+  left_out: []
+  covered: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-15, A-23]
+  facts: [P-047, P-048, P-105, P-106, P-108, P-110, P-111, P-112, P-113, P-115, P-116, P-117, P-120, P-121, P-164, P-165, P-167]
+  why: "All eight cloud assets are scanned every week and the results become tickets with due dates, so the cloud is a whole unit. Station systems are not scanned, have never been security tested, and nobody follows the modem maker's notices. Nothing shows vulnerabilities being identified and recorded for the office assets, the build pipeline or A-21. Coverage fails, so it stays at 2."
+  doubt: "A-15 and A-23 are counted as covered only because supplier advisories are read weekly and ticketed (P-120). A stricter reader would want testing and drop both. For A-11 and A-17, automatic updates and a software list fix vulnerabilities but do not document them, so I did not count them."
+
+- id: ID.RA-3
+  applicable: true
+  level: 2
+  unit: "company"
+  fails: [content]
+  left_out: []
+  covered: []
+  facts: [P-023, P-041, P-120, P-135, P-149, P-151, P-154, P-159]
+  why: "The CTO keeps a company risk register of 14 entries and reviews it every quarter, and it names some threats, including two cyber security ones. That is assigned, at a fixed interval and company-wide. The only cyber entries are a portal outage and a laptop theft: nothing records insider, supplier, radio, station or command-related threats, so content fails."
+  doubt: "Level 1 is close, because a risk register is not a threat list and could be seen as a side effect. I counted it because its entries do record threats on a regular cycle. Coverage could also be said to fail, since the cyber entries touch only the portal and laptops; I treated that as a content gap."
+
+- id: ID.RM-3
+  applicable: true
+  level: 0
+  unit: ""
+  fails: []
+  left_out: []
+  covered: []
+  facts: [P-041, P-042, P-159]
+  why: "The company has not written down how much risk it will accept or who may accept it. With no risk tolerance, nothing can be informed by its sector role, and no fact mentions any sector risk analysis. The risk register does not set a tolerance, so it does not lift this to 1."
+  doubt: ""
+
+- id: PR.AC-2
+  applicable: true
+  level: 2
+  unit: "station"
+  fails: [coverage]
+  left_out: []
+  covered: [A-04, A-05, A-06, A-07, A-25, A-11, A-22]
+  facts: [P-024, P-025, P-059, P-061, P-079, P-165, P-168, P-169, P-171]
+  why: "The whole station has a fence, recorded cameras, a guard at all hours and a visitor register checked every month. The office has badge entry, with shorter logged lists for the operations room and safe room that are reviewed every 6 months. No fact shows physical protection for the laptops, the engineering model, the cloud assets or most supplier assets, so coverage fails and it stays at 2."
+  doubt: "Physical access to cloud and supplier assets is the supplier's job. The methodology excludes an asset only if the subject does not exist there, so I kept them in scope; reading audit reports (P-165) does not specifically show physical access. Content could also be said to fail at the station: ordinary key lock, guards without security instructions, no emergency access procedure. I left A-10 uncovered because only its offline copy is shown to be protected."
+
+- id: PR.DS-3
+  applicable: true
+  level: 1
+  unit: ""
+  fails: [coverage, content]
+  left_out: []
+  covered: []
+  facts: [P-030, P-046, P-047, P-048, P-051, P-052, P-053, P-061, P-080]
+  why: "Retired laptops and workstations are wiped and the wipe is recorded, and removed station disks are locked away. No whole unit is covered: the office also includes the engineering model and the office network, and the station has no disk wiping procedure. Nothing shows how removal or disposal is managed for cloud or supplier assets, so level 2 is not met."
+  doubt: "Level 2 would follow if A-18 and A-22 were left out of the office, but both are equipment that can be moved or disposed of. A-11 and A-17 could be listed as covered; I did not, because the facts show disposal but not transfers."
+
+- id: PR.IP-11
+  applicable: true
+  level: 2
+  unit: "company"
+  fails: [coverage]
+  left_out: []
+  covered: []
+  facts: [P-039, P-054, P-055, P-061, P-062, P-069]
+  why: "Every new employee is screened before the first day, and every leaver gets an HR ticket and loses single sign-on the same day. This is assigned, happens at defined events and is recorded. The leaver checklist omits the shared local account on the station control server, so ground staff are not fully deprovisioned and it cannot reach 3."
+  doubt: "I put the missing station account under coverage because section 4.4 rule 4 says a 'not done' fact for some assets fails coverage. In a people-scope row it could equally be a content failure. Level 3 is close, since both examples in the subcategory are in place for all staff."
+
+- id: DE.CM-4
+  applicable: true
+  level: 1
+  unit: ""
+  fails: [coverage]
+  left_out: []
+  covered: [A-11, A-17]
+  facts: [P-099, P-102, P-107, P-118, P-119, P-126, P-167]
+  why: "Laptops and operations room workstations run endpoint protection that reports to the IT and Security Lead. That is not the whole office, because nothing is shown for the engineering model or the office network. The station control server has no malware protection, and no fact shows malware detection in the cloud or at suppliers, so no whole unit is covered."
+  doubt: "Level 2 is close. If A-18 and A-22 were left out as places where malicious code is not looked for, the office would be a whole unit. I kept them in, because the model runs flight software and network equipment runs firmware. The daily cloud configuration comparison could find unauthorised changes, but I treated that as a side effect."
+
+- id: DE.DP-2
+  applicable: true
+  level: 0
+  unit: ""
+  fails: []
+  left_out: []
+  covered: []
+  facts: [P-044, P-122, P-123, P-124, P-125, P-126, P-134, P-163]
+  why: "The company has no list of the security, privacy and log-keeping rules that apply to it, and no fact shows anyone checking detection or logging against a requirement. Cloud logs are kept for 400 days in India, but nothing ties that to a rule. The practice the subcategory asks for is not shown for anything in scope."
+  doubt: "Level 1 is close: the 400-day retention may meet a legal rule as a side effect, which section 4.4 rule 3 would score 1. The profile names no such rule, so I took the lower level."
+
+- id: RS.CO-1
+  applicable: true
+  level: 2
+  unit: "Platform and cloud software team"
+  fails: [coverage]
+  left_out: []
+  covered: []
+  facts: [P-038, P-058, P-059, P-143, P-144, P-147, P-148, P-149, P-151, P-152, P-154]
+  why: "A runbook reviewed every year gives roles, contacts and steps, it was followed in all three incidents, and the operations and platform staff practise the cloud recovery plan every year. That meets level 2 for at least one team. The runbook has no steps for an incident at the ground station or on a satellite, and no fact shows ground staff or guards being told their part, so it does not cover the company."
+  doubt: "The missing station and satellite steps could also be called a content failure. The ransomware exercise was done once with no interval, so it adds little."
+
+- id: RS.CO-3
+  applicable: true
+  level: 2
+  unit: "company"
+  fails: [content]
+  left_out: []
+  covered: []
+  facts: [P-040, P-148, P-149, P-150, P-151, P-152, P-153, P-157, P-158, P-159, P-163, P-164]
+  why: "The runbook contains the CERT-In report form and 6-hour limit, a named role is the contact point, and two incidents were reported in time. Open incidents also go to leadership every month. The runbook does not say when or how to tell customers or affected people, and there are no prepared messages, so content fails."
+  doubt: "Coverage could also fail, because the runbook has no steps for station or satellite incidents. I did not count that, because the CERT-In reporting fact covers the whole company. The profile does not say whether the laptop theft should have been reported."
+
+- id: RS.AN-2
+  applicable: true
+  level: 2
+  unit: "company (station, cloud, office and all supplier assets)"
+  fails: [content]
+  left_out: []
+  covered: []
+  facts: [P-123, P-124, P-149, P-151, P-155, P-156]
+  why: "Every outage, satellite fault and security incident gets a written review within 10 working days, by assigned roles, across the whole company. That meets level 2 for every unit. No fact says the review works out the impact on satellites, data or customers, there are no forensic skills or outside firm, and station logs are thin, so the full impact is not shown to be understood."
+  doubt: "Level 1 is close, because the profile never says the reviews assess impact, so it could be a side effect of learning lessons. I treated the missing impact step as a content failure. I left covered empty for the same reason."
+
+- id: RC.CO-1
+  applicable: true
+  level: 1
+  unit: ""
+  fails: [content, evidence]
+  left_out: []
+  covered: []
+  facts: [P-157, P-158]
+  why: "One person, the CEO, speaks to the press during an incident, so something is in place. It happens only 'when needed', which is not a fixed interval or a defined event, and there are no prepared messages or supporting procedure. No record of it is mentioned."
+  doubt: "Level 2 is close: the role is assigned, the rule is company-wide, and 'during an incident' could count as a defined event. Section 4.4 rule 1 says take the lower level."
+
+- id: RC.CO-3
+  applicable: true
+  level: 2
+  unit: "company"
+  fails: [content]
+  left_out: []
+  covered: []
+  facts: [P-040, P-144, P-148, P-153, P-155, P-157, P-158]
+  why: "The IT and Security Lead reports open incidents and overdue actions to the monthly leadership meeting, with minutes, and follow-up actions from every event are tracked there. That covers executives and management on a fixed interval. Nothing shows recovery progress being communicated to customers or other outside parties, so content fails."
+  doubt: "Level 1 is possible, because the facts mention incidents and actions and not recovery activities as such, and a monthly meeting is slow for an ongoing recovery."

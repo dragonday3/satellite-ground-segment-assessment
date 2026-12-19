@@ -13,23 +13,23 @@ It contains no risk register, no plan for fixing anything and no view on Indian 
 
 ![Maturity level of each subcategory, one line per category. The tables below have the same content.](img/maturity.svg)
 
-**Rows by maturity level:** Absent (level 0) 10, Ad hoc (level 1) 25, Repeatable (level 2) 72, Defined (level 3) 1, Managed (level 4) 0, Optimised (level 5) 0.
+**Rows by maturity level:** Absent (level 0) 10, Ad hoc (level 1) 28, Repeatable (level 2) 70, Defined (level 3) 0, Managed (level 4) 0, Optimised (level 5) 0.
 
-**Gaps by severity:** Critical 4, High 24, Medium 51, Low 28.
+**Gaps by severity:** Critical 4, High 26, Medium 50, Low 28.
 
 ## Summary by function
 
 | Function | Rows | Level 0 | Level 1 | Level 2 | Level 3 | Critical gaps | High gaps | Medium gaps | Low gaps |
 |---|---|---|---|---|---|---|---|---|---|
-| Identify | 29 | 3 | 6 | 19 | 1 | 0 | 5 | 9 | 14 |
-| Protect | 39 | 2 | 9 | 28 | 0 | 1 | 9 | 23 | 6 |
+| Identify | 29 | 3 | 6 | 20 | 0 | 0 | 5 | 9 | 15 |
+| Protect | 39 | 2 | 10 | 27 | 0 | 1 | 10 | 22 | 6 |
 | Detect | 18 | 2 | 7 | 9 | 0 | 2 | 7 | 9 | 0 |
-| Respond | 16 | 2 | 2 | 12 | 0 | 1 | 2 | 8 | 5 |
+| Respond | 16 | 2 | 4 | 10 | 0 | 1 | 3 | 8 | 4 |
 | Recover | 6 | 1 | 1 | 4 | 0 | 0 | 1 | 2 | 3 |
 
 - **Identify.** Acme Orbital knows its services, its suppliers and its cloud systems. It has a policy that leadership approves and reviews. What is missing is the step from knowing to deciding: nobody has said how much risk is acceptable, and the risk register hardly covers cyber security. Supplier checks began in 2025 and have not reached the suppliers of the satellites and the station equipment.
 - **Protect.** The cloud, the laptops and the command keys are protected well for a company of this size. The ground station is not. It has a shared administrator account, one undivided network, no change approval and no tested restore. Because the station is on the command path, most gaps here go up one step.
-- **Detect.** Detection works in the cloud during working days. The station has almost none: its logs stay there and are soon overwritten, and nobody watches its network. No alert is handled at night or on weekends.
+- **Detect.** Detection works in the cloud during working days. The station has almost none: its logs stay there and are soon overwritten, and nobody watches its network. Security alerts are not handled at night or on weekends.
 - **Respond.** The incident runbook was followed each time it was needed, and incidents are reviewed afterwards. It covers the cloud and the office only. There are no steps for the ground station or a satellite, no forensic skills or outside help, and no rule on when to tell customers.
 - **Recover.** The cloud can be restored and this is tested. For the station there is no recovery target and no restore that has been tried, although commanding can move to the rented station. Nothing is prepared for telling customers, the press or regulators.
 
@@ -40,18 +40,21 @@ The rules are in the [methodology](methodology.md), sections 4 and 5, which I fi
 - Level 1 means something is done. Level 2 means somebody is responsible, it happens regularly, and it covers at least one whole unit, such as the station, the cloud or one supplier.
 - Level 3 needs four conditions: coverage of everything in scope, all of the content, within its own interval, and evidence. Each row names the conditions that fail.
 - If the profile says nothing, I count it as not done. When two levels seem possible, I take the lower one.
-- Severity comes from the distance to the target. It goes up one step when a system on the command path is affected, which happened in 66 of the 107 gaps.
+- Severity comes from the distance to the target. It goes up one step when a system on the command path is affected, which happened in 66 of the 108 gaps.
 
 **My own readings.** The methodology leaves these open, so I state them here:
 
 - What a subcategory asks for is its own CSF text. I use the IR 8401 text to see what that means for a ground segment, not as extra requirements.
+- A content gap can apply to only some systems. The others can still meet all four conditions. If it concerns the whole company, no system meets them.
+- The profile describes some data flows as encrypted. A flow is not a fact with its own ID, so it does not count as evidence.
 - A fact that says a system "has" something counts as evidence only if it mentions a record or the system enforces it.
 - A gap is linked to a threat when a fact that shows the gap is also one of the threat's "facts for". The build makes these links. A gap without a link can still matter: the threat model does not use its facts. I dropped a link by hand only where the row says so.
 
 **Limits.**
 
-- The rules are strict. One system that is not covered keeps a row at level 2, however good the rest is. That is why 72 rows have the same level. 9 rows are at level 1 although some systems meet all four conditions, because no site is complete: [ID.AM-2](#idam-2), [PR.AC-5](#prac-5), [PR.DS-3](#prds-3), [PR.DS-4](#prds-4), [PR.IP-6](#prip-6), [PR.MA-1](#prma-1), [PR.PT-2](#prpt-2), [PR.PT-3](#prpt-3), [DE.CM-4](#decm-4).
+- The rules are strict. One condition that fails keeps a row below level 3, however good the rest is. 70 rows are at level 2 and 0 reach the target. 8 rows are at level 1 although some systems meet all four conditions, because no site is complete: [ID.AM-2](#idam-2), [PR.AC-5](#prac-5), [PR.DS-4](#prds-4), [PR.DS-7](#prds-7), [PR.MA-1](#prma-1), [PR.PT-2](#prpt-2), [PR.PT-3](#prpt-3), [DE.CM-4](#decm-4).
 - Severity measures distance from my target, not danger. A Critical gap here, such as the one on mobile code, can matter less than a Medium one that opens a route to the station. The risk register will set the order of work.
+- A [second rating](controls-second-rating.md) of 15 rows by an AI reviewer gave the same levels as my first scores, but it does not make them independent. That page also lists the levels I changed later.
 - The levels are my judgement. IR 8401 is voluntary, gives no rating scale and does not ask for level 3.
 - The satellites are not scored, because IR 8401 is about the ground segment.
 
@@ -73,6 +76,7 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **High** | [PR.AC-5](#prac-5) | Network integrity is protected (e.g., network segregation, network segmentation) | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
 | **High** | [PR.DS-3](#prds-3) | Assets are formally managed throughout removal, transfers, and disposition | 1 Ad hoc | yes | none linked |
 | **High** | [PR.DS-4](#prds-4) | Adequate capacity to ensure availability is maintained | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station), [T-042](threat-model.md#t-042-backup-ground-station-unavailable) |
+| **High** | [PR.DS-7](#prds-7) | The development and testing environment(s) are separate from the production environment | 1 Ad hoc | yes | [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
 | **High** | [PR.IP-5](#prip-5) | Policy and regulations regarding the physical operating environment for organizational assets are met | 1 Ad hoc | yes | none linked |
 | **High** | [PR.IP-6](#prip-6) | Data is destroyed according to policy | 1 Ad hoc | yes | [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **High** | [PR.IP-8](#prip-8) | Effectiveness of protection technologies is shared | 0 Absent |  | none linked |
@@ -81,12 +85,13 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **High** | [PR.PT-3](#prpt-3) | The principle of least functionality is incorporated by configuring systems to provide only essential capabilities | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
 | **High** | [DE.AE-1](#deae-1) | A baseline of network operations and expected data flows for users and systems is established and managed | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
 | **High** | [DE.AE-4](#deae-4) | Impact of events is determined | 1 Ad hoc | yes | [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter) |
-| **High** | [DE.CM-1](#decm-1) | The network is monitored to detect potential cybersecurity events | 1 Ad hoc | yes | [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-016](threat-model.md#t-016-station-clock-misled) |
-| **High** | [DE.CM-4](#decm-4) | Malicious code is detected | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
+| **High** | [DE.CM-1](#decm-1) | The network is monitored to detect potential cybersecurity events | 1 Ad hoc | yes | [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-016](threat-model.md#t-016-station-clock-misled) |
+| **High** | [DE.CM-4](#decm-4) | Malicious code is detected | 1 Ad hoc | yes | [T-005](threat-model.md#t-005-malicious-code-library-ends-up-in-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
 | **High** | [DE.CM-6](#decm-6) | External service provider activity is monitored to detect potential cybersecurity events | 1 Ad hoc | yes | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **High** | [DE.DP-3](#dedp-3) | Detection processes are tested | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
 | **High** | [DE.DP-5](#dedp-5) | Detection processes are continuously improved | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
 | **High** | [RS.CO-5](#rsco-5) | Voluntary information sharing occurs with external stakeholders to achieve broader cybersecurity situational awareness | 0 Absent |  | none linked |
+| **High** | [RS.AN-2](#rsan-2) | The impact of the incident is understood | 1 Ad hoc | yes | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **High** | [RS.AN-4](#rsan-4) | Incidents are categorized consistent with response plans | 1 Ad hoc | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused) |
 | **High** | [RC.CO-2](#rcco-2) | Reputation is repaired after an incident | 0 Absent |  | [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Medium** | [ID.AM-1](#idam-1) | Physical devices and systems within the organization are inventoried | 2 Repeatable | yes | none linked |
@@ -105,11 +110,10 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **Medium** | [PR.AC-6](#prac-6) | Identities are proofed and bound to credentials and asserted in interactions | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-018](threat-model.md#t-018-customer-account-taken-over) |
 | **Medium** | [PR.AC-7](#prac-7) | Users, devices, and other assets are authenticated (e.g., single-factor, multi-factor) commensurate with the risk of the transaction (e.g., individuals’ security and privacy risks and other organizational risks) | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-018](threat-model.md#t-018-customer-account-taken-over) |
 | **Medium** | [PR.AT-3](#prat-3) | Third-party stakeholders (e.g., suppliers, customers, partners) understand their roles and responsibilities | 1 Ad hoc |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier) |
-| **Medium** | [PR.DS-1](#prds-1) | Data-at-rest is protected | 2 Repeatable | yes | [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen) |
+| **Medium** | [PR.DS-1](#prds-1) | Data-at-rest is protected | 2 Repeatable | yes | [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen) |
 | **Medium** | [PR.DS-2](#prds-2) | Data-in-transit is protected | 2 Repeatable | yes | [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station) |
-| **Medium** | [PR.DS-5](#prds-5) | Protections against data leaks are implemented | 2 Repeatable | yes | [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake) |
-| **Medium** | [PR.DS-6](#prds-6) | Integrity checking mechanisms are used to verify software, firmware, and information integrity | 2 Repeatable | yes | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-005](threat-model.md#t-005-malicious-code-library-ends-up-in-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-028](threat-model.md#t-028-flight-software-update-goes-wrong), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
-| **Medium** | [PR.DS-7](#prds-7) | The development and testing environment(s) are separate from the production environment | 2 Repeatable | yes | [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
+| **Medium** | [PR.DS-5](#prds-5) | Protections against data leaks are implemented | 2 Repeatable | yes | [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake) |
+| **Medium** | [PR.DS-6](#prds-6) | Integrity checking mechanisms are used to verify software, firmware, and information integrity | 2 Repeatable | yes | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-005](threat-model.md#t-005-malicious-code-library-ends-up-in-mission-control), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-028](threat-model.md#t-028-flight-software-update-goes-wrong), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
 | **Medium** | [PR.IP-1](#prip-1) | A baseline configuration of information technology/industrial control systems is created and maintained incorporating security principles (e.g. concept of least functionality) | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
 | **Medium** | [PR.IP-2](#prip-2) | A System Development Life Cycle to manage systems is implemented | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
 | **Medium** | [PR.IP-3](#prip-3) | Configuration change control processes are in place | 2 Repeatable | yes | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
@@ -117,10 +121,10 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **Medium** | [PR.IP-9](#prip-9) | Response plans (Incident Response and Business Continuity) and recovery plans (Incident Recovery and Disaster Recovery) are in place and managed | 2 Repeatable | yes | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-031](threat-model.md#t-031-station-equipment-fails), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station) |
 | **Medium** | [PR.IP-10](#prip-10) | Response and recovery plans are tested | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
 | **Medium** | [PR.IP-12](#prip-12) | A vulnerability management plan is developed and implemented | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-031](threat-model.md#t-031-station-equipment-fails) |
-| **Medium** | [PR.MA-2](#prma-2) | Remote maintenance of organizational assets is approved, logged, and performed in a manner that prevents unauthorized access | 2 Repeatable | yes | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake) |
+| **Medium** | [PR.MA-2](#prma-2) | Remote maintenance of organizational assets is approved, logged, and performed in a manner that prevents unauthorized access | 2 Repeatable | yes | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake) |
 | **Medium** | [PR.PT-1](#prpt-1) | Audit/log records are determined, documented, implemented, and reviewed in accordance with policy | 2 Repeatable | yes | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Medium** | [PR.PT-4](#prpt-4) | Communications and control networks are protected | 2 Repeatable | yes | [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-016](threat-model.md#t-016-station-clock-misled) |
-| **Medium** | [PR.PT-5](#prpt-5) | Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve resilience requirements in normal and adverse situations | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station), [T-042](threat-model.md#t-042-backup-ground-station-unavailable) |
+| **Medium** | [PR.PT-5](#prpt-5) | Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve resilience requirements in normal and adverse situations | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station), [T-041](threat-model.md#t-041-sign-in-service-unavailable), [T-042](threat-model.md#t-042-backup-ground-station-unavailable) |
 | **Medium** | [DE.AE-2](#deae-2) | Detected events are analyzed to understand attack targets and methods | 2 Repeatable | yes | [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over) |
 | **Medium** | [DE.AE-3](#deae-3) | Event data are collected and correlated from multiple sources and sensors | 2 Repeatable | yes | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-016](threat-model.md#t-016-station-clock-misled), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Medium** | [DE.AE-5](#deae-5) | Incident alert thresholds are established | 2 Repeatable | yes | [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand) |
@@ -133,16 +137,17 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **Medium** | [RS.RP-1](#rsrp-1) | Response plan is executed during or after an incident | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused) |
 | **Medium** | [RS.CO-4](#rsco-4) | Coordination with stakeholders occurs consistent with response plans | 1 Ad hoc |  | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Medium** | [RS.AN-1](#rsan-1) | Notifications from detection systems are investigated | 2 Repeatable | yes | [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over) |
-| **Medium** | [RS.AN-2](#rsan-2) | The impact of the incident is understood | 2 Repeatable | yes | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Medium** | [RS.AN-5](#rsan-5) | Processes are established to receive, analyze and respond to vulnerabilities disclosed to the organization from internal and external sources (e.g. internal testing, security bulletins, or security researchers) | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-031](threat-model.md#t-031-station-equipment-fails) |
 | **Medium** | [RS.MI-1](#rsmi-1) | Incidents are contained | 2 Repeatable | yes | [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over) |
 | **Medium** | [RS.MI-2](#rsmi-2) | Incidents are mitigated | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station) |
 | **Medium** | [RS.MI-3](#rsmi-3) | Newly identified vulnerabilities are mitigated or documented as accepted risks | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-031](threat-model.md#t-031-station-equipment-fails) |
+| **Medium** | [RS.IM-1](#rsim-1) | Response plans incorporate lessons learned | 1 Ad hoc |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused) |
 | **Medium** | [RC.RP-1](#rcrp-1) | Recovery plan is executed during or after a cybersecurity incident | 2 Repeatable | yes | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station) |
 | **Medium** | [RC.CO-1](#rcco-1) | Public relations are managed | 1 Ad hoc |  | none linked |
 | **Low** | [ID.AM-6](#idam-6) | Cybersecurity roles and responsibilities for the entire workforce and third-party stakeholders (e.g., suppliers, customers, partners) are established | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier) |
 | **Low** | [ID.BE-3](#idbe-3) | Priorities for organizational mission, objectives, and activities are established and communicated | 2 Repeatable |  | none linked |
 | **Low** | [ID.BE-4](#idbe-4) | Dependencies and critical functions for delivery of critical services are established | 2 Repeatable |  | none linked |
+| **Low** | [ID.GV-1](#idgv-1) | Organizational cybersecurity policy is established and communicated | 2 Repeatable |  | none linked |
 | **Low** | [ID.GV-2](#idgv-2) | Cybersecurity roles and responsibilities are coordinated and aligned with internal roles and external partners | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier) |
 | **Low** | [ID.GV-3](#idgv-3) | Legal and regulatory requirements regarding cybersecurity, including privacy and civil liberties obligations, are understood and managed | 2 Repeatable |  | [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Low** | [ID.GV-4](#idgv-4) | Governance and risk management processes address cybersecurity risks | 2 Repeatable |  | none linked |
@@ -154,7 +159,7 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **Low** | [ID.SC-3](#idsc-3) | Contracts with suppliers and third-party partners are used to implement appropriate measures designed to meet the objectives of an organization’s cybersecurity program and Cyber Supply Chain Risk Management Plan | 2 Repeatable |  | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Low** | [ID.SC-4](#idsc-4) | Suppliers and third-party partners are routinely assessed using audits, test results, or other forms of evaluations to confirm they are meeting their contractual obligations | 2 Repeatable |  | [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Low** | [ID.SC-5](#idsc-5) | Response and recovery planning and testing are conducted with suppliers and third-party providers | 2 Repeatable |  | [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped) |
-| **Low** | [PR.AT-1](#prat-1) | All users are informed and trained | 2 Repeatable |  | [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands) |
+| **Low** | [PR.AT-1](#prat-1) | All users are informed and trained | 2 Repeatable |  | [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over) |
 | **Low** | [PR.AT-2](#prat-2) | Privileged users understand their roles and responsibilities | 2 Repeatable |  | [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment) |
 | **Low** | [PR.AT-4](#prat-4) | Senior executives understand their roles and responsibilities | 2 Repeatable |  | none linked |
 | **Low** | [PR.AT-5](#prat-5) | Physical and cybersecurity personnel understand their roles and responsibilities | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen) |
@@ -163,7 +168,6 @@ Sorted by severity, then in the order of the framework. Select an ID for the rea
 | **Low** | [RS.CO-1](#rsco-1) | Personnel know their roles and order of operations when a response is needed | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused) |
 | **Low** | [RS.CO-2](#rsco-2) | Incidents are reported consistent with established criteria | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
 | **Low** | [RS.CO-3](#rsco-3) | Information is shared consistent with response plans | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) |
-| **Low** | [RS.IM-1](#rsim-1) | Response plans incorporate lessons learned | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused) |
 | **Low** | [RS.IM-2](#rsim-2) | Response strategies are updated | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused) |
 | **Low** | [RC.IM-1](#rcim-1) | Recovery plans incorporate lessons learned | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station) |
 | **Low** | [RC.IM-2](#rcim-2) | Recovery strategies are updated | 2 Repeatable |  | [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station) |
@@ -193,6 +197,7 @@ The list of cloud resources is exported every day (P-046), and device management
 **Left out:** A-15, A-16, A-21, A-23, A-24. The supplier's own system. It is assessed under ID.AM-4.  
 **Facts that show it:** P-046, P-047, P-048  
 **Facts against:** P-048  
+**Other facts used:** P-090  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.AM-01
 
@@ -211,6 +216,7 @@ Only laptops and workstations have a list of installed software (P-047), and the
 **Left out:** A-15, A-16, A-21, A-23, A-24. The supplier's own system. It is assessed under ID.AM-4.  
 **Facts that show it:** P-046, P-047, P-106  
 **Facts against:** P-046, P-048, P-106  
+**Other facts used:** P-028, P-032, P-105  
 **Threats affected:** [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier)  
 **CSF 2.0:** ID.AM-02
 
@@ -227,6 +233,7 @@ A diagram shows how data moves between the satellites, both stations and the clo
 **Meets all four conditions:** A-04, A-05, A-06, A-07, A-08, A-21  
 **Affected:** A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-049, P-087  
+**Other facts used:** P-015, P-029, P-030  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.AM-03, ID.AM-07
 
@@ -244,6 +251,7 @@ A supplier list with owner, contract date and contact is reviewed every year (P-
 **Affected:** A-15, A-16, A-21, A-23, A-24  
 **Left out:** A-04, A-05, A-06, A-07, A-25, A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-11, A-17, A-18, A-22. Acme Orbital's own system. It is assessed under ID.AM-1 and ID.AM-2.  
 **Facts that show it:** P-045, P-160  
+**Other facts used:** P-049, P-135  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.AM-04
 
@@ -262,6 +270,7 @@ A one-page document ranks the services the mission depends on and is reviewed ev
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-045  
 **Facts against:** P-050  
+**Other facts used:** P-137, P-138  
 **Threats affected:** [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake)  
 **CSF 2.0:** ID.AM-05
 
@@ -278,6 +287,7 @@ Security duties are in three job descriptions, which are updated when a role cha
 
 **Facts that show it:** P-037, P-039, P-163  
 **Facts against:** P-038, P-039, P-059, P-164  
+**Other facts used:** P-036, P-056, P-148  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier)  
 **CSF 2.0:** GV.RR-02, GV.SC-02
 
@@ -289,9 +299,10 @@ The organization’s role in the supply chain is identified and communicated
 
 Acme Orbital knows which suppliers it depends on (P-045, P-160). That is a by-product of other lists. No fact shows that it has described its own place between its suppliers and its customers.
 
-- Content fails. The company's own role, towards customers as well as suppliers, is not described or communicated.
+- Content fails. No fact shows that the company's own role, towards customers as well as suppliers, is described or communicated.
 
 **Facts that show it:** P-045, P-160  
+**Other facts used:** P-002, P-003, P-012  
 **Threats affected:** none linked  
 **CSF 2.0:** GV.OC-05
 
@@ -305,6 +316,7 @@ No fact shows that the company has looked at its place in its sector or in criti
 
 **Facts that show it:** none  
 **Facts against:** P-003, P-044, P-159  
+**Other facts used:** P-172  
 **Threats affected:** none linked  
 **CSF 2.0:** GV.OC-01
 
@@ -333,6 +345,7 @@ The critical services and the supplier behind each are documented and reviewed e
 - Content fails. No fact shows that dependencies other than suppliers are in the document, such as power or time from navigation satellites.
 
 **Facts that show it:** P-029, P-045, P-146  
+**Other facts used:** P-026, P-031, P-133  
 **Threats affected:** none linked  
 **CSF 2.0:** GV.OC-04, GV.OC-05
 
@@ -351,6 +364,7 @@ Recovery targets exist for mission control and the portal only (P-137), which is
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-137  
 **Facts against:** P-138  
+**Other facts used:** P-004, P-011, P-027, P-045, P-143  
 **Threats affected:** [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station)  
 **CSF 2.0:** GV.OC-04
 
@@ -358,11 +372,15 @@ Recovery targets exist for mission control and the portal only (P-137), which is
 
 Organizational cybersecurity policy is established and communicated
 
-**Level 3, Defined.** No gap.
+**Level 2, Repeatable.** Gap: **Low**.
 
-A security policy covers the whole company, is approved by the CEO, is open to all staff and was reviewed in April 2026 (P-036). All four conditions are met. No fact shows that anyone measures whether it is followed, so it does not reach level 4.
+A security policy covers the whole company, is approved by the CEO, is open to all staff and was reviewed in April 2026 (P-036).
 
-**Facts that show it:** P-036, P-055  
+- Evidence fails. No fact mentions a record that staff were told about the policy or have read it.
+
+**Facts that show it:** P-036  
+**Other facts used:** P-055, P-058  
+**Threats affected:** none linked  
 **CSF 2.0:** GV.PO, GV.PO-01, GV.PO-02
 
 ### ID.GV-2
@@ -373,10 +391,11 @@ Cybersecurity roles and responsibilities are coordinated and aligned with intern
 
 Duties are in three job descriptions (P-039), and the monthly leadership meeting follows up security work (P-040). The contract with V-02 sets duties for that supplier (P-163).
 
-- Coverage fails. Only one supplier is shown to have security duties. The contracts with V-03 and V-07 have none (P-164), and guards get no instructions (P-059).
+- Coverage fails. V-02 is the only supplier shown to have security duties in its contract. The contracts with V-03 and V-07 have none (P-164), and guards get no instructions (P-059).
 
 **Facts that show it:** P-037, P-039, P-040, P-163  
 **Facts against:** P-038, P-059, P-164  
+**Other facts used:** P-036, P-058, P-152, P-160, P-161, P-162  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier)  
 **CSF 2.0:** GV.OC-02, GV.RR, GV.RR-02
 
@@ -393,7 +412,7 @@ Licence dates are checked every month (P-043), and the incident report to CERT-I
 
 **Facts that show it:** P-043, P-152, P-175  
 **Facts against:** P-044, P-153, P-175, P-176, P-177  
-**Other facts used:** P-172, P-174  
+**Other facts used:** P-150, P-172, P-173, P-174  
 **Threats affected:** [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** GV.OC-03
 
@@ -409,6 +428,7 @@ Security is on the agenda of the monthly leadership meeting (P-040), and the com
 
 **Facts that show it:** P-040, P-041  
 **Facts against:** P-041, P-042  
+**Other facts used:** P-155  
 **Threats affected:** none linked  
 **CSF 2.0:** GV.RM-03
 
@@ -426,6 +446,7 @@ A weekly scan covers all cloud systems, and its results become tickets (P-115). 
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-105, P-115, P-117, P-120, P-165  
 **Facts against:** P-108, P-112, P-116  
+**Other facts used:** P-106, P-121, P-164  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-031](threat-model.md#t-031-station-equipment-fails)  
 **CSF 2.0:** ID.RA-01
 
@@ -441,6 +462,7 @@ The IT and Security Lead reads advisories from CERT-In and two suppliers every w
 
 **Facts that show it:** P-120  
 **Facts against:** P-112, P-159  
+**Other facts used:** P-121, P-135  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-031](threat-model.md#t-031-station-equipment-fails)  
 **CSF 2.0:** ID.RA-02
 
@@ -456,6 +478,7 @@ Two cyber security entries are in a register that is reviewed every quarter (P-0
 
 **Facts that show it:** P-041, P-135, P-154  
 **Facts against:** P-041, P-151  
+**Other facts used:** P-120, P-149, P-159  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** ID.RA-03
 
@@ -467,10 +490,11 @@ Potential business impacts and likelihoods are identified
 
 Services are ranked (P-045), and two recovery targets exist (P-137). These are by-products of other work. No fact shows that the entries in the risk register have an estimated impact or likelihood (P-041).
 
-- Content fails. No likelihood is recorded anywhere.
+- Content fails. No fact shows that likelihood is recorded.
 
 **Facts that show it:** P-045, P-137  
 **Facts against:** P-041  
+**Other facts used:** P-004  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.RA-04
 
@@ -482,10 +506,11 @@ Threats, vulnerabilities, likelihoods, and impacts are used to determine risk
 
 A register with 14 risks exists (P-041). No fact shows how a risk gets its size, or that vulnerabilities found in scans and tests feed into it.
 
-- Content fails. There is no stated way to turn a threat, a vulnerability, a likelihood and an impact into a risk.
+- Content fails. No fact shows a way to turn a threat, a vulnerability, a likelihood and an impact into a risk.
 
 **Facts that show it:** P-041  
 **Facts against:** P-041, P-042  
+**Other facts used:** P-115, P-117  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.RA-05
 
@@ -501,6 +526,7 @@ Responses exist where an incident review or a scan produces an action (P-115, P-
 
 **Facts that show it:** P-040, P-115, P-155  
 **Facts against:** P-042  
+**Other facts used:** P-117  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.RA-06
 
@@ -512,10 +538,11 @@ Risk management processes are established, managed, and agreed to by organizatio
 
 The CTO reviews the risk register every quarter (P-041), and leadership discusses security every month (P-040).
 
-- Content fails. The process itself is not described, and who may accept a risk is not agreed (P-042).
+- Content fails. No fact shows that the process itself is described. The company has not written down who may accept a risk (P-042).
 
 **Facts that show it:** P-040, P-041  
 **Facts against:** P-042  
+**Other facts used:** P-155  
 **Threats affected:** none linked  
 **CSF 2.0:** GV.RM-01, GV.RM-06, GV.RR-03
 
@@ -542,6 +569,7 @@ There is no risk tolerance (P-042), so nothing in the sector could have informed
 
 **Facts that show it:** none  
 **Facts against:** P-042, P-159  
+**Other facts used:** P-041  
 **Threats affected:** none linked  
 **CSF 2.0:** GV.RM-02
 
@@ -558,6 +586,7 @@ Suppliers that handle company data fill in a security form before a contract is 
 
 **Facts that show it:** P-160, P-161, P-163, P-165  
 **Facts against:** P-161, P-162, P-164, P-167  
+**Other facts used:** P-059, P-166  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** GV.RM-05, GV.SC-01, GV.SC-06, GV.SC-09, GV.SC-10
 
@@ -573,6 +602,7 @@ All suppliers are listed (P-160), the ones behind important services are named i
 
 **Facts that show it:** P-045, P-160, P-161, P-165  
 **Facts against:** P-162, P-167  
+**Other facts used:** P-164, P-166  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** GV.OC-02, GV.SC-03, GV.SC-04, GV.SC-07, ID.RA-10
 
@@ -588,6 +618,7 @@ The contract with V-02 sets incident reporting, data separation and access to lo
 
 **Facts that show it:** P-163  
 **Facts against:** P-140, P-162, P-164  
+**Other facts used:** P-059, P-161  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** GV.SC-05
 
@@ -603,6 +634,7 @@ The audit reports of V-01, V-02 and V-06 are read every year, and concerns are r
 
 **Facts that show it:** P-114, P-165, P-166  
 **Facts against:** P-072, P-140, P-162, P-167  
+**Other facts used:** P-161, P-164  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** GV.SC-07, ID.RA-10
 
@@ -614,11 +646,12 @@ Response and recovery planning and testing are conducted with suppliers and thir
 
 Moving commanding to V-02 is tested every month with a real pass (P-143).
 
-- Coverage fails. No fact shows joint planning or tests with V-07, V-10 or V-11, whose backups have never been tested (P-140).
+- Coverage fails. No fact shows joint planning or tests with V-07, V-10 or V-11. Acme Orbital restores its copy of the code from V-10 once a year on its own (P-139). It has never asked how V-11 makes its backups, or tested them (P-140).
 - Content fails. The tests are about recovery. No fact shows a security incident practised with a supplier.
 
 **Facts that show it:** P-143, P-144, P-146, P-163  
 **Facts against:** P-140, P-151, P-156  
+**Other facts used:** P-139, P-164  
 **Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped)  
 **CSF 2.0:** GV.SC-08, ID.IM-02
 
@@ -638,7 +671,7 @@ Staff accounts are issued through single sign-on (P-063), disabled on the day so
 **Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-14, A-15, A-17, A-18, A-21, A-22, A-23, A-25  
 **Facts that show it:** P-047, P-061, P-063, P-064, P-067, P-068, P-070, P-073, P-076, P-077, P-078  
 **Facts against:** P-062, P-069, P-072, P-075, P-082  
-**Other facts used:** P-081, P-083  
+**Other facts used:** P-071, P-074, P-081, P-083, P-089  
 **Threats affected:** [T-006](threat-model.md#t-006-offline-copy-of-the-keys-taken-from-the-safe), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-030](threat-model.md#t-030-key-change-goes-wrong)  
 **CSF 2.0:** PR.AA-01, PR.AA-05
 
@@ -650,15 +683,14 @@ Physical access to assets is managed and protected
 
 The station has a fence, cameras and a guard at all hours (P-168). The office has badge entry, with shorter lists for the operations room and the safe room (P-171).
 
-- Coverage fails. No fact shows physical protection for laptops, and one has been stolen (P-149). The same goes for the engineering model.
+- Coverage fails. No fact shows physical protection for laptops, and one has been stolen (P-149). The same goes for the engineering model. No fact shows how suppliers protect the sites of the cloud and the other services. Audit reports of three suppliers are read (P-165), but the profile does not say what they cover.
 - Content fails. The station equipment room has an ordinary lock. Five people hold a key, one of them at the guard company, and no fact shows a record of who goes in (P-169). Acme Orbital's own staff are there about twice a week (P-025).
 
-**Meets all four conditions:** A-04, A-10, A-11, A-22, A-25  
-**Affected:** A-05, A-06, A-07, A-17, A-18  
-**Left out:** A-08, A-09, A-12, A-13, A-14, A-19, A-20, A-15, A-16, A-21, A-23, A-24. Acme Orbital has no equipment or premises there. The site and the hardware belong to the supplier.  
+**Meets all four conditions:** A-04, A-11, A-22, A-25  
+**Affected:** A-05, A-06, A-07, A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-23, A-24  
 **Facts that show it:** P-079, P-168, P-169, P-171  
 **Facts against:** P-059, P-149, P-169  
-**Other facts used:** P-025  
+**Other facts used:** P-024, P-025, P-061, P-165  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-023](threat-model.md#t-023-data-read-from-a-stolen-laptop)  
 **Link dropped by hand:** T-004. Shares only the phishing part of P-149.  
 **Link dropped by hand:** T-021. Shares only the phishing part of P-149.  
@@ -673,12 +705,13 @@ Remote access is managed
 
 Staff reach every cloud system through single sign-on with a second factor (P-063). Mission control and planning can only be reached after a check at the edge of the network (P-092).
 
-- Coverage fails. At the station, V-07's VPN account uses only a password (P-071), and nobody checks that it is switched off again (P-072). Customers can sign in with a password alone (P-074). No fact shows how V-02 manages remote access.
+- Coverage fails. At the station, V-07's VPN account uses only a password (P-071), and nobody checks that it is switched off again (P-072). Customers can sign in with a password alone (P-074). No fact shows how V-02 manages remote access, or whether the office network and computers can be reached from outside.
 
 **Meets all four conditions:** A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-19, A-20, A-23, A-24  
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-14, A-17, A-18, A-21, A-22, A-25  
 **Facts that show it:** P-063, P-068, P-070, P-071, P-085, P-092, P-147  
 **Facts against:** P-071, P-072, P-074  
+**Other facts used:** P-006  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-018](threat-model.md#t-018-customer-account-taken-over)  
 **CSF 2.0:** PR.AA-03, PR.AA-05, PR.IR-01
 
@@ -691,12 +724,13 @@ Access permissions and authorizations are managed, incorporating the principles 
 Cloud administrator rights are requested for up to four hours (P-068), and access is reviewed every quarter (P-067). Hazardous commands need a second controller (P-065).
 
 - Coverage fails. All four ground staff share one administrator account on the station server (P-069). No fact shows it for the office or the identity provider.
-- Content fails. Duties are not separated for cloud administrators. The same three people's rights cover the live systems, the logs and the backups (P-068).
+- Content fails. Duties are not separated for cloud administrators. The same three people's rights cover the live systems, the logs and the backups (P-068), although nobody can edit the logs (P-122). Commands that are not on the hazardous list need only one controller (P-065).
 
 **Meets all four conditions:** A-16, A-24  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-25  
 **Facts that show it:** P-035, P-064, P-065, P-066, P-067, P-068, P-076, P-079, P-080, P-100  
 **Facts against:** P-062, P-065, P-068, P-069  
+**Other facts used:** P-084, P-122  
 **Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-002](threat-model.md#t-002-controller-misuses-their-own-access), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-029](threat-model.md#t-029-wrong-command-or-schedule-sent-by-mistake), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake)  
 **CSF 2.0:** PR.AA-05
 
@@ -714,6 +748,7 @@ Mission systems, the portal and test systems run in separate cloud accounts (P-0
 **Affected:** A-04, A-05, A-06, A-07, A-10, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-23, A-24, A-25  
 **Facts that show it:** P-070, P-085, P-087, P-088, P-089, P-092  
 **Facts against:** P-086, P-090  
+**Other facts used:** P-132  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** PR.IR-01
 
@@ -725,12 +760,13 @@ Identities are proofed and bound to credentials and asserted in interactions
 
 Every new employee's identity is checked before the first day (P-054). Staff then sign in through single sign-on with a second factor (P-063).
 
-- Coverage fails. The shared station account does not say who used it (P-069). V-07 signs in with a supplier account (P-071). No fact shows identity checks for customers, who sign in with email and password (P-074).
+- Coverage fails. The shared station account does not say who used it (P-069). V-07 signs in with a supplier account (P-071). No fact shows identity checks for customers, who sign in with email and password (P-074), or how staff sign in to the office computers themselves.
 
 **Meets all four conditions:** A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-19, A-20, A-23, A-24  
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-14, A-17, A-18, A-21, A-22, A-25  
 **Facts that show it:** P-054, P-063, P-070, P-130  
 **Facts against:** P-069, P-071, P-074  
+**Other facts used:** P-062  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-018](threat-model.md#t-018-customer-account-taken-over)  
 **CSF 2.0:** PR.AA-02
 
@@ -742,12 +778,13 @@ Users, devices, and other assets are authenticated (e.g., single-factor, multi-f
 
 Staff need a second factor, and controllers and administrators need a hardware key (P-063). Every command is authenticated before it leaves mission control (P-084).
 
-- Coverage fails. The station has a shared password for the control server (P-069), a password-only supplier account (P-071) and no check on plugged-in devices (P-090). A second factor is optional for customers (P-074), and API keys do not expire (P-075).
+- Coverage fails. The station has a shared password for the control server (P-069), a password-only supplier account (P-071) and no check on plugged-in devices (P-090). A second factor is optional for customers (P-074), and API keys do not expire (P-075). No fact shows how staff sign in to the office computers themselves.
 
 **Meets all four conditions:** A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-19, A-20, A-22, A-23, A-24  
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-14, A-17, A-18, A-21, A-25  
 **Facts that show it:** P-016, P-063, P-070, P-073, P-084, P-089, P-092  
 **Facts against:** P-069, P-071, P-074, P-075, P-090  
+**Other facts used:** P-077, P-083  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-018](threat-model.md#t-018-customer-account-taken-over)  
 **CSF 2.0:** PR.AA-03
 
@@ -757,14 +794,15 @@ All users are informed and trained
 
 **Level 2, Repeatable.** Gap: **Low**.
 
-All staff are given a security course when they join and every year after that, and completion is recorded (P-055).
+All staff are given a security course when they join and every year after that, and completion is recorded (P-055). Two email accounts have been taken over through phishing since 2024 (P-149).
 
 - Coverage fails. Two of 35 people did not complete the 2026 course (P-055).
 
 **Facts that show it:** P-055  
-**Facts against:** P-055  
-**Other facts used:** P-060  
-**Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands)  
+**Facts against:** P-055, P-149  
+**Other facts used:** P-036, P-058, P-060  
+**Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over)  
+**Link dropped by hand:** T-023. A stolen laptop is not a matter of awareness training.  
 **CSF 2.0:** PR.AT-01
 
 ### PR.AT-2
@@ -779,6 +817,7 @@ Controllers are certified every year (P-056), and the three cloud administrators
 
 **Facts that show it:** P-039, P-056, P-057  
 **Facts against:** P-060  
+**Other facts used:** P-055, P-069, P-154  
 **Threats affected:** [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** PR.AT-02
 
@@ -794,6 +833,7 @@ One supplier contract sets security duties (P-163). No fact shows that the suppl
 
 **Facts that show it:** P-163  
 **Facts against:** P-059, P-164  
+**Other facts used:** P-071, P-161  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier)  
 **CSF 2.0:** PR.AT-01, PR.AT-02
 
@@ -808,6 +848,7 @@ The CEO, the CTO and the team leads get a briefing on their security duties ever
 - Evidence fails. No fact mentions a record of the briefing.
 
 **Facts that show it:** P-040, P-058, P-154  
+**Other facts used:** P-157  
 **Threats affected:** none linked  
 **CSF 2.0:** PR.AT-02
 
@@ -823,6 +864,7 @@ The IT and Security Lead's duties are in the job description (P-039) and in the 
 
 **Facts that show it:** P-037, P-039, P-148  
 **Facts against:** P-038, P-059  
+**Other facts used:** P-055, P-168  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen)  
 **CSF 2.0:** PR.AT-02
 
@@ -841,7 +883,11 @@ All cloud storage and backups are encrypted (P-093). Laptops and workstations ha
 **Left out:** A-04. The antennas and the radio chain store no data.  
 **Facts that show it:** P-018, P-078, P-079, P-093, P-094  
 **Facts against:** P-019, P-052, P-095, P-141  
-**Threats affected:** [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen)  
+**Other facts used:** P-050, P-053, P-122  
+**Threats affected:** [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen)  
+**Link dropped by hand:** T-011. The external disk (P-141) matters there for recovery, not for reading stored data.  
+**Link dropped by hand:** T-012. As for T-011.  
+**Link dropped by hand:** T-013. As for T-011.  
 **CSF 2.0:** PR.DS-01
 
 ### PR.DS-2
@@ -854,11 +900,11 @@ All connections to cloud systems are encrypted (P-093). Every command carries an
 
 - Coverage fails. Commands, telemetry and images of AO-1 are not encrypted on the radio links (P-020), and its data can be read at both stations (P-019). No fact shows it for the office network or the supplier-run office services.
 
-**Meets all four conditions:** A-09, A-10, A-12, A-13, A-14, A-19, A-20  
-**Affected:** A-04, A-05, A-06, A-07, A-08, A-11, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20  
+**Affected:** A-04, A-05, A-06, A-07, A-11, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-016, P-017, P-018, P-070, P-084, P-093  
 **Facts against:** P-019, P-020, P-021  
-**Other facts used:** P-083  
+**Other facts used:** P-083, P-099  
 **Threats affected:** [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station)  
 **CSF 2.0:** PR.DS-02
 
@@ -871,11 +917,13 @@ Assets are formally managed throughout removal, transfers, and disposition
 Retired laptops and workstations are wiped and the wipe is recorded (P-051). That is not the whole office: no fact shows it for network equipment or the engineering model.
 
 - Coverage fails. Disks from station computers are stored in a cabinet (P-052), and there is no procedure for wiping or destroying them (P-053). No fact shows how other station equipment or cloud resources are retired.
+- Content fails. The subcategory also asks about transfers, and no fact mentions them.
 
-**Meets all four conditions:** A-11, A-17  
-**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** none  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-046, P-051, P-052, P-061  
 **Facts against:** P-048, P-052, P-053  
+**Other facts used:** P-030, P-047, P-080  
 **Threats affected:** none linked  
 **CSF 2.0:** ID.AM-08, PR.PS-03
 
@@ -894,6 +942,7 @@ The portal adds servers when load rises and is load tested every year (P-091), b
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-026, P-027, P-091, P-163  
 **Facts against:** P-027, P-145  
+**Other facts used:** P-004, P-138, P-143  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station), [T-042](threat-model.md#t-042-backup-ground-station-unavailable)  
 **CSF 2.0:** PR.IR-04
 
@@ -912,7 +961,10 @@ IR 8401 counts access control, isolation and encryption as protection against le
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-13, A-14, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-018, P-063, P-076, P-078, P-087, P-093, P-097  
 **Facts against:** P-019, P-050, P-074, P-098, P-099  
-**Threats affected:** [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake)  
+**Other facts used:** P-021, P-053, P-094, P-095  
+**Threats affected:** [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake)  
+**Link dropped by hand:** T-032. The USB drives (P-099) matter there as a way to make a wrong change, not as a leak.  
+**Link dropped by hand:** T-012. The drives carry code in there. They take nothing out.  
 **CSF 2.0:** PR.DS-01, PR.DS-02, PR.DS-10
 
 ### PR.DS-6
@@ -929,24 +981,26 @@ A daily job compares every cloud system with its defined configuration (P-102). 
 **Meets all four conditions:** A-12, A-13  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-013, P-016, P-096, P-101, P-102, P-105, P-122  
-**Facts against:** P-014, P-104, P-105, P-106, P-112, P-167  
-**Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-005](threat-model.md#t-005-malicious-code-library-ends-up-in-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-028](threat-model.md#t-028-flight-software-update-goes-wrong), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
+**Facts against:** P-014, P-104, P-105, P-106, P-167  
+**Other facts used:** P-100, P-112  
+**Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-005](threat-model.md#t-005-malicious-code-library-ends-up-in-mission-control), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-028](threat-model.md#t-028-flight-software-update-goes-wrong), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** PR.DS-01, DE.CM-09
 
 ### PR.DS-7
 
 The development and testing environment(s) are separate from the production environment
 
-**Level 2, Repeatable.** Gap: **Medium**, one step up for the command path.
+**Level 1, Ad hoc.** Gap: **High**, one step up for the command path.
 
-Flight software is run on the engineering model for at least 72 hours before release (P-101). Cloud test systems have their own accounts (P-087).
+Flight software is run on the engineering model for at least 72 hours before release (P-101). Cloud test systems have their own accounts (P-087). Neither covers a whole site: no fact shows it for the key store, the log store, the backup storage or the rest of the office.
 
 - Coverage fails. No fact shows a test environment for the station. Changes to its equipment go straight in and need no approval (P-104).
 
-**Meets all four conditions:** A-08, A-09, A-12, A-13, A-14, A-16, A-18  
-**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-15, A-17, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** A-08, A-09, A-12, A-13, A-14, A-18  
+**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-15, A-16, A-17, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-087, P-100, P-101  
 **Facts against:** P-104  
+**Other facts used:** P-142  
 **Threats affected:** [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** PR.IR-01
 
@@ -956,11 +1010,10 @@ Integrity checking mechanisms are used to verify hardware integrity
 
 **Level 0, Absent.** Gap: **Critical**, one step up for the command path.
 
-Deliveries get a functional test (P-166). Nobody checks where the parts came from or whether the firmware is genuine (P-167). A functional test does not show that hardware is unaltered.
+Deliveries get a functional test (P-166). Nobody checks where the parts came from or whether the firmware is genuine (P-167). A functional test does not show that hardware is unaltered. No fact mentions a check at a supplier either.
 
 **Meets all four conditions:** none  
-**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-17, A-18, A-22, A-25  
-**Left out:** A-08, A-09, A-12, A-13, A-14, A-19, A-20, A-15, A-16, A-21, A-23, A-24. Acme Orbital has no equipment or premises there. The site and the hardware belong to the supplier.  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** none  
 **Facts against:** P-166, P-167  
 **Threats affected:** [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier)  
@@ -974,12 +1027,13 @@ A baseline configuration of information technology/industrial control systems is
 
 Cloud configuration is defined in code and compared with the running systems every day (P-102). Servers are built from a standard image with unused services removed (P-107).
 
-- Coverage fails. There is no reference configuration for the antennas, the modems or the station computers (P-104). No fact shows one for the office.
+- Coverage fails. There is no reference configuration for the antennas, the modems or the station computers (P-104). In the office, device management enforces disk encryption (P-094) and blocks USB storage (P-097), but no fact shows a full reference configuration.
 
 **Meets all four conditions:** A-08, A-09, A-12, A-14  
 **Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-046, P-085, P-087, P-102, P-107  
 **Facts against:** P-048, P-104, P-108  
+**Other facts used:** P-047, P-077, P-094, P-097, P-110  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** PR.PS-01
 
@@ -1016,6 +1070,7 @@ Code changes need review by a second developer and automated tests (P-100).
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-085, P-100, P-101, P-102, P-103  
 **Facts against:** P-102, P-103, P-104  
+**Other facts used:** P-109, P-112  
 **Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** ID.RA-07, PR.PS-01
 
@@ -1034,6 +1089,7 @@ The code repositories are copied every night, and a copy is restored once a year
 **Left out:** A-04. The antennas and the radio chain store no data.  
 **Facts that show it:** P-079, P-136, P-139, P-140, P-141  
 **Facts against:** P-140, P-141, P-142  
+**Other facts used:** P-122, P-138  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** PR.DS-11, RC.RP-03
 
@@ -1043,16 +1099,16 @@ Policy and regulations regarding the physical operating environment for organiza
 
 **Level 1, Ad hoc.** Gap: **High**, one step up for the command path.
 
-The station has temperature, smoke and power alarms (P-170), batteries and a generator (P-146). They do not cover the cameras, the weather sensor and the power controller, so the station is not complete.
+The station has temperature, smoke and power alarms (P-170), batteries and a generator (P-146). They do not cover the cameras, the weather sensor and the power controller, so the station is not complete. The fence and the guard (P-168) are about access and count in PR.AC-2.
 
-- Coverage fails. No fact shows fire, climate or power measures for the office.
+- Coverage fails. No fact shows fire, climate or power measures for the office or at the suppliers' sites.
 - Content fails. No fact names a policy or rule for the physical environment, so nothing shows that one is met. There is no list of rules that apply (P-044).
 
 **Meets all four conditions:** none  
-**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-17, A-18, A-22, A-25  
-**Left out:** A-08, A-09, A-12, A-13, A-14, A-19, A-20, A-15, A-16, A-21, A-23, A-24. Acme Orbital has no equipment or premises there. The site and the hardware belong to the supplier.  
-**Facts that show it:** P-146, P-168, P-170  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Facts that show it:** P-146, P-170  
 **Facts against:** P-044  
+**Other facts used:** P-024, P-168  
 **Threats affected:** none linked  
 **CSF 2.0:** PR.IR-02
 
@@ -1067,11 +1123,12 @@ Retired laptops and workstations are wiped and the wipe is recorded (P-051). V-0
 - Coverage fails. There is no procedure for disks from station computers (P-053). Accounts of former customers are kept with no end date (P-176).
 - Content fails. No fact shows a policy that says what is deleted and when.
 
-**Meets all four conditions:** A-11, A-17  
-**Affected:** A-05, A-06, A-07, A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** none  
+**Affected:** A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Left out:** A-04. The antennas and the radio chain store no data.  
 **Facts that show it:** P-030, P-051, P-176  
 **Facts against:** P-052, P-053, P-176  
+**Other facts used:** P-050, P-122, P-123  
 **Threats affected:** [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** ID.AM-08
 
@@ -1083,7 +1140,7 @@ Protection processes are improved
 
 Every outage, satellite fault and security incident gets a written review, and the actions are tracked to closure (P-155).
 
-- Content fails. Improvement follows events. The station has never been part of a security test (P-116), so nothing drives improvement there. One action from the February 2026 exercise is still open (P-154).
+- Content fails. Improvement follows events. The station has never been part of a security test (P-116), so no test results drive improvement there. One action from the February 2026 exercise is still open (P-154).
 
 **Facts that show it:** P-040, P-117, P-144, P-154, P-155  
 **Facts against:** P-116, P-127, P-154  
@@ -1114,10 +1171,11 @@ A runbook covers cloud, portal, email and laptop incidents and is reviewed every
 - Coverage fails. The runbook has no steps for the ground station or a satellite (P-151). The station has no recovery target (P-138).
 - Content fails. The runbook does not say when or how to tell customers or the people whose data is exposed (P-153). There is no arrangement for outside help (P-156).
 
-**Meets all four conditions:** A-08, A-14  
-**Affected:** A-04, A-05, A-06, A-07, A-09, A-10, A-11, A-12, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** none  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-137, P-143, P-144, P-147, P-148, P-152  
 **Facts against:** P-138, P-151, P-153, P-156  
+**Other facts used:** P-142, P-145  
 **Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-031](threat-model.md#t-031-station-equipment-fails), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station)  
 **CSF 2.0:** ID.IM-04
 
@@ -1136,6 +1194,7 @@ The switch to the backup station is tested every month with a real pass (P-143).
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-136, P-137, P-143, P-144, P-146, P-147, P-154  
 **Facts against:** P-142, P-151, P-154  
+**Other facts used:** P-138, P-139  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** ID.IM-02, ID.IM-04
 
@@ -1147,10 +1206,12 @@ Cybersecurity is included in human resources practices (e.g., deprovisioning, pe
 
 Every new employee is screened (P-054), and accounts are disabled on the day someone leaves (P-061).
 
-- Content fails. The leaver checklist misses the local account on the station control server (P-062). Most job descriptions do not mention security (P-039).
+- Coverage fails. The leaver checklist misses the local account on the station control server (P-062), so ground staff who leave are not fully covered.
+- Content fails. Most job descriptions do not mention security (P-039).
 
 **Facts that show it:** P-039, P-054, P-055, P-061  
 **Facts against:** P-039, P-062  
+**Other facts used:** P-069  
 **Threats affected:** [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** GV.RR-04
 
@@ -1168,6 +1229,7 @@ Weekly scan results become tickets with due dates (P-115), and critical fixes ar
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-105, P-109, P-110, P-111, P-113, P-115, P-117, P-120  
 **Facts against:** P-111, P-112, P-116, P-119  
+**Other facts used:** P-042, P-108, P-164  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-031](threat-model.md#t-031-station-equipment-fails)  
 **CSF 2.0:** ID.RA-01, PR.PS-02
 
@@ -1182,10 +1244,11 @@ Maintenance happens at most sites: monthly rebuilds of cloud servers (P-109), ye
 - Coverage fails. The modem firmware has not been updated since 2023 (P-112).
 - Content fails. At the station, changes are logged after they are made (P-103) and need no approval (P-104). USB drives carry the configuration files (P-099), and no fact shows any control over them.
 
-**Meets all four conditions:** A-04, A-07, A-08, A-09, A-12, A-14  
-**Affected:** A-05, A-06, A-10, A-11, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** A-08, A-09, A-12, A-14  
+**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-103, P-109, P-110, P-111, P-113, P-114, P-146  
 **Facts against:** P-099, P-103, P-104, P-112  
+**Other facts used:** P-060  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** ID.AM-08, PR.PS-03
 
@@ -1204,7 +1267,9 @@ Administrators request cloud rights for up to four hours with a reason, and the 
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-068, P-070, P-071, P-101, P-113  
 **Facts against:** P-068, P-071, P-072, P-123, P-124  
-**Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake)  
+**Other facts used:** P-069, P-126  
+**Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-036](threat-model.md#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake)  
+**Link dropped by hand:** T-012. That threat is about code carried in by hand, not remote maintenance.  
 **CSF 2.0:** ID.AM-08, PR.PS-02
 
 ### PR.PT-1
@@ -1222,6 +1287,7 @@ Logs from all cloud systems and the identity provider are kept for 400 days in a
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-022, P-122, P-123, P-125, P-126, P-130, P-171  
 **Facts against:** P-044, P-123, P-124, P-125, P-131  
+**Other facts used:** P-068, P-134  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** PR.PS-04
 
@@ -1233,13 +1299,13 @@ Removable media is protected and its use restricted according to policy
 
 USB storage is blocked on laptops and workstations (P-097). That is not the whole office.
 
-- Coverage fails. Ground staff move files between the station server and the modems on USB drives about once a month (P-099). No fact shows any check on those drives, or any rule for the external disk in the rack (P-141).
+- Coverage fails. Ground staff move files between the station server and the modems on USB drives about once a month (P-099). No fact shows any check on those drives, or any rule for the external disk in the rack (P-141). No fact shows it for the suppliers' sites.
 
 **Meets all four conditions:** A-11, A-17  
-**Affected:** A-04, A-05, A-06, A-07, A-10, A-18, A-22, A-25  
-**Left out:** A-08, A-09, A-12, A-13, A-14, A-19, A-20, A-15, A-16, A-21, A-23, A-24. Acme Orbital has no equipment or premises there. The site and the hardware belong to the supplier.  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-052, P-097  
 **Facts against:** P-052, P-099, P-141  
+**Other facts used:** P-079, P-080, P-119  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment)  
 **CSF 2.0:** PR.DS-01, PR.PS-01
 
@@ -1257,6 +1323,7 @@ Cloud servers are built without unused services, following a checklist that is r
 **Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-085, P-087, P-092, P-107  
 **Facts against:** P-086, P-108  
+**Other facts used:** P-077, P-090, P-104  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** PR.PS-01
 
@@ -1274,6 +1341,7 @@ All connections to cloud systems are encrypted (P-093), and only listed connecti
 **Affected:** A-04, A-05, A-06, A-07, A-10, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-23, A-24, A-25  
 **Facts that show it:** P-016, P-017, P-018, P-029, P-070, P-084, P-085, P-087, P-088, P-089, P-091, P-092, P-093  
 **Facts against:** P-020, P-023, P-086, P-090, P-132  
+**Other facts used:** P-019, P-022  
 **Threats affected:** [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-009](threat-model.md#t-009-ao-1-imagery-and-telemetry-read-by-someone-else), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-016](threat-model.md#t-016-station-clock-misled)  
 **CSF 2.0:** PR.AA-06, PR.IR-01
 
@@ -1285,14 +1353,15 @@ Mechanisms (e.g., failsafe, load balancing, hot swap) are implemented to achieve
 
 Commanding can move to the backup station in about 4 hours, and this is tested every month (P-143). The station has a second data link (P-029) and its own power (P-146).
 
-- Coverage fails. There is no spare modem or front-end computer, and a replacement takes about 14 weeks (P-145). No fact shows a fallback for the identity provider or the key store.
+- Coverage fails. There is no spare modem or front-end computer, and a replacement takes about 14 weeks (P-145). Staff reach all cloud systems through one sign-on service (P-063), and no fact shows a fallback for it. For the key store there is an offline copy of the keys (P-079), but no fact shows that using it has been tried.
 - Content fails. The station has no target to measure its fallback against (P-138), and the backup brings down only about a third of the imagery (P-027).
 
-**Meets all four conditions:** A-11, A-14  
-**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
-**Facts that show it:** P-011, P-026, P-027, P-029, P-091, P-136, P-143, P-144, P-146, P-147  
-**Facts against:** P-027, P-138, P-142, P-145  
-**Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station), [T-042](threat-model.md#t-042-backup-ground-station-unavailable)  
+**Meets all four conditions:** A-14  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Facts that show it:** P-011, P-026, P-027, P-029, P-079, P-091, P-136, P-143, P-144, P-146, P-147  
+**Facts against:** P-027, P-063, P-138, P-142, P-145  
+**Other facts used:** P-137  
+**Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station), [T-041](threat-model.md#t-041-sign-in-service-unavailable), [T-042](threat-model.md#t-042-backup-ground-station-unavailable)  
 **CSF 2.0:** PR.IR-03
 
 ## Detect
@@ -1312,6 +1381,7 @@ Parts exist as by-products: a data-flow diagram (P-049), a list of allowed conne
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-049, P-087, P-129  
 **Facts against:** P-132  
+**Other facts used:** P-022, P-126  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** ID.AM-03
 
@@ -1330,6 +1400,7 @@ The IT and Security Lead handles the alerts from all cloud systems and the ident
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-126, P-130, P-155  
 **Facts against:** P-123, P-128, P-131, P-156  
+**Other facts used:** P-022, P-122  
 **Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over)  
 **CSF 2.0:** DE.AE-02
 
@@ -1365,6 +1436,7 @@ A written review follows every outage, satellite fault and security incident (P-
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-129, P-155  
 **Facts against:** P-131  
+**Other facts used:** P-045, P-148, P-151  
 **Threats affected:** [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter)  
 **CSF 2.0:** DE.AE-04
 
@@ -1382,6 +1454,7 @@ About 25 alert rules run on the logs of all cloud systems (P-126). Telemetry has
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-11, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-126, P-129, P-170  
 **Facts against:** P-131, P-132  
+**Other facts used:** P-022, P-023, P-128  
 **Threats affected:** [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** DE.AE-08
 
@@ -1391,16 +1464,17 @@ The network is monitored to detect potential cybersecurity events
 
 **Level 1, Ad hoc.** Gap: **High**, one step up for the command path.
 
-Alert rules look for unusual sign-ins and administrator changes in the logs (P-126), and the portal has traffic filtering (P-091). No fact shows that network traffic itself is monitored at any whole site.
+Alert rules look for unusual sign-ins and administrator changes in the logs (P-126), and the portal has traffic filtering (P-091). Telemetry is checked automatically (P-129) and commands are counted after every pass (P-130). No fact shows that network traffic itself is monitored at any whole site.
 
 - Coverage fails. Traffic at the station is not monitored (P-132). No fact shows it for the office.
-- Content fails. IR 8401 includes the radio link. Signal quality is looked at only after a failed pass (P-022), and nothing watches for interference (P-023).
+- Content fails. For a ground segment, IR 8401 counts telemetry, commands and the radio link as part of the network. The number of rejected commands has no alarm (P-131). Signal quality is looked at only after a failed pass (P-022), and nothing watches for interference (P-023).
 
 **Meets all four conditions:** none  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
-**Facts that show it:** P-022, P-088, P-091, P-126  
-**Facts against:** P-022, P-023, P-132  
-**Threats affected:** [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-016](threat-model.md#t-016-station-clock-misled)  
+**Facts that show it:** P-022, P-088, P-091, P-126, P-129, P-130  
+**Facts against:** P-022, P-023, P-131, P-132  
+**Other facts used:** P-085, P-122, P-123, P-124  
+**Threats affected:** [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-016](threat-model.md#t-016-station-clock-misled)  
 **CSF 2.0:** DE.CM-01
 
 ### DE.CM-2
@@ -1411,14 +1485,14 @@ The physical environment is monitored to detect potential cybersecurity events
 
 A guard is on site at all hours, cameras record for 30 days, and the visitor register is checked every month (P-168).
 
-- Coverage fails. Office door entries are logged (P-171), but no fact shows that anyone looks at them.
-- Content fails. No fact shows who enters the station equipment room (P-169). IR 8401 also asks for the radio environment to be watched, and nothing does that (P-023).
+- Coverage fails. Office door entries are logged (P-171), but no fact shows that anyone looks at them. No fact shows it for the suppliers' sites.
+- Content fails. No fact shows who enters the station equipment room (P-169). For a ground segment, IR 8401 counts the radio environment as part of the physical one, and nothing watches it (P-023).
 
 **Meets all four conditions:** A-25  
-**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-17, A-18, A-22  
-**Left out:** A-08, A-09, A-12, A-13, A-14, A-19, A-20, A-15, A-16, A-21, A-23, A-24. Acme Orbital has no equipment or premises there. The site and the hardware belong to the supplier.  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24  
 **Facts that show it:** P-168, P-170, P-171  
 **Facts against:** P-023, P-169  
+**Other facts used:** P-024, P-025  
 **Threats affected:** [T-008](threat-model.md#t-008-radio-link-jammed-on-purpose), [T-010](threat-model.md#t-010-false-ao-1-telemetry-sent-to-the-station), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-016](threat-model.md#t-016-station-clock-misled)  
 **CSF 2.0:** DE.CM-02
 
@@ -1436,6 +1510,7 @@ Sign-ins and administrator changes in all cloud systems are logged and checked b
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-068, P-122, P-126, P-130, P-171  
 **Facts against:** P-069, P-123, P-125  
+**Other facts used:** P-067  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** DE.CM-03
 
@@ -1452,8 +1527,9 @@ Laptops and workstations run endpoint protection that reports to the IT and Secu
 **Meets all four conditions:** A-11, A-17  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-105, P-118  
-**Facts against:** P-119  
-**Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
+**Facts against:** P-105, P-119  
+**Other facts used:** P-102, P-126  
+**Threats affected:** [T-005](threat-model.md#t-005-malicious-code-library-ends-up-in-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** DE.CM-01, DE.CM-09
 
 ### DE.CM-5
@@ -1468,7 +1544,7 @@ No fact mentions mobile code, such as scripts and macros. Endpoint protection on
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** none  
 **Facts against:** P-119  
-**Other facts used:** P-118  
+**Other facts used:** P-118, P-126  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** DE.CM-01, DE.CM-09
 
@@ -1487,6 +1563,7 @@ Acme Orbital can ask V-02 for access logs (P-163) and look at the logs of V-10 a
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-125, P-163, P-165  
 **Facts against:** P-072, P-125  
+**Other facts used:** P-071, P-122  
 **Threats affected:** [T-004](threat-model.md#t-004-flight-software-for-ao-1-altered-at-the-build-service), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** DE.CM-06
 
@@ -1498,12 +1575,13 @@ Monitoring for unauthorized personnel, connections, devices, and software is per
 
 Alert rules cover unusual sign-ins in all cloud systems (P-126), and a daily job reports differences from the defined configuration (P-102).
 
-- Coverage fails. At the station nothing detects an unknown device (P-090), traffic is not monitored (P-132), and nobody has reviewed which services run (P-108). No fact shows it for most supplier-run services.
+- Coverage fails. At the station nothing detects an unknown device (P-090), traffic is not monitored (P-132), and nobody has reviewed which services run (P-108). In the office there is a device list (P-047) and unknown devices are kept off the network (P-089), but no fact shows that anyone watches for either. No fact shows it for most supplier-run services.
 
-**Meets all four conditions:** A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-17, A-19, A-20, A-22  
-**Affected:** A-04, A-05, A-06, A-07, A-15, A-16, A-18, A-21, A-23, A-24, A-25  
+**Meets all four conditions:** A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20  
+**Affected:** A-04, A-05, A-06, A-07, A-11, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-047, P-089, P-102, P-118, P-126, P-168  
 **Facts against:** P-072, P-090, P-108, P-132  
+**Other facts used:** P-119, P-169, P-171  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** PR.PS-05, DE.CM-01, DE.CM-03, DE.CM-06, DE.CM-09
 
@@ -1521,6 +1599,7 @@ An automated scan covers all cloud systems every week, and its results become ti
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-15, A-16, A-17, A-18, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-115, P-117  
 **Facts against:** P-116  
+**Other facts used:** P-105, P-108, P-112  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** ID.RA-01
 
@@ -1539,6 +1618,7 @@ The IT and Security Lead handles the alerts of all cloud systems (P-126), and se
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-037, P-039, P-121, P-126, P-129, P-130  
 **Facts against:** P-038, P-123, P-128, P-131  
+**Other facts used:** P-118, P-170  
 **Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over)  
 **CSF 2.0:** GV.RR-02
 
@@ -1554,7 +1634,7 @@ There is no list of the log-keeping rules that apply (P-044), so no fact shows t
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** none  
 **Facts against:** P-044, P-123  
-**Other facts used:** P-122, P-125  
+**Other facts used:** P-122, P-124, P-125, P-126  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** DE.AE
 
@@ -1566,13 +1646,14 @@ Detection processes are tested
 
 An alert rule is tested when it is written (P-127), and the station's temperature, smoke and power alarms are tested every 3 months (P-170). Neither covers a whole site.
 
-- Coverage fails. No fact shows a detection test at the station, which has never been part of a security test (P-116).
+- Coverage fails. No fact shows a test of security detection at the station, which has never been part of a security test (P-116).
 - Content fails. Alert rules are not tested again after they are written (P-127).
 
 **Meets all four conditions:** none  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-088, P-127, P-170  
 **Facts against:** P-116, P-127  
+**Other facts used:** P-117, P-154  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** ID.IM-02
 
@@ -1591,6 +1672,7 @@ Alerts from all cloud systems go to the IT and Security Lead (P-126), who report
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-040, P-126, P-129, P-150, P-168, P-170  
 **Facts against:** P-128, P-131, P-159  
+**Other facts used:** P-118, P-121, P-152  
 **Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over)  
 **CSF 2.0:** DE.AE-06
 
@@ -1602,13 +1684,14 @@ Detection processes are continuously improved
 
 New alert rules are added (P-126) and incident reviews produce actions (P-155). Better detection can come out of that, but as a by-product. No fact shows a regular review of detection.
 
-- Coverage fails. The station has no detection to improve (P-132).
+- Coverage fails. No fact shows any improvement of detection at the station, where network traffic is not monitored (P-132).
 - Content fails. Existing rules are not tested again (P-127).
 
 **Meets all four conditions:** none  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-120, P-126, P-155  
 **Facts against:** P-127, P-132  
+**Other facts used:** P-154  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand)  
 **CSF 2.0:** ID.IM, ID.IM-03
 
@@ -1628,6 +1711,7 @@ The runbook was followed in all three recorded incidents: two email accounts and
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-24, A-25  
 **Facts that show it:** P-148, P-149, P-150, P-155  
 **Facts against:** P-151  
+**Other facts used:** P-143, P-144, P-154, P-156  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** RS.MA-01
 
@@ -1644,6 +1728,7 @@ The runbook gives roles, contact numbers and steps, and is reviewed every year (
 
 **Facts that show it:** P-148, P-152, P-154, P-157  
 **Facts against:** P-038, P-151  
+**Other facts used:** P-058, P-059, P-143, P-144, P-147, P-149  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** PR.AT-01
 
@@ -1655,10 +1740,11 @@ Incidents are reported consistent with established criteria
 
 The runbook has the CERT-In form and the 6-hour time limit (P-152), and the two email incidents were reported within it (P-150).
 
-- Content fails. There are no criteria for telling customers or the people whose data is exposed (P-153).
+- Content fails. The laptop theft was not reported (P-150), and no fact shows how that was decided. There are no criteria for telling customers or the people whose data is exposed (P-153).
 
 **Facts that show it:** P-040, P-150, P-152, P-155  
-**Facts against:** P-153, P-164  
+**Facts against:** P-150, P-153, P-164  
+**Other facts used:** P-121, P-151, P-157, P-163  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** RS.CO-02, RC.CO-04
 
@@ -1674,6 +1760,7 @@ Leadership hears about open incidents every month (P-040), and the CERT-In conta
 
 **Facts that show it:** P-040, P-152, P-157  
 **Facts against:** P-153, P-158, P-164  
+**Other facts used:** P-148, P-149, P-150, P-151, P-163  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** RS.CO-02, RS.CO-03
 
@@ -1689,6 +1776,7 @@ The runbook has contact numbers (P-148), and V-02 must report incidents (P-163).
 
 **Facts that show it:** P-148, P-152, P-157, P-163  
 **Facts against:** P-153, P-156, P-164  
+**Other facts used:** P-150, P-158, P-160  
 **Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** RS.MA-01, RS.MA-04
 
@@ -1721,6 +1809,7 @@ The IT and Security Lead handles the alerts of all cloud systems on working days
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-118, P-126, P-129, P-130, P-155  
 **Facts against:** P-123, P-128, P-131  
+**Other facts used:** P-156  
 **Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-007](threat-model.md#t-007-forged-or-repeated-commands-from-another-transmitter), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over)  
 **CSF 2.0:** RS.MA-02
 
@@ -1728,16 +1817,17 @@ The IT and Security Lead handles the alerts of all cloud systems on working days
 
 The impact of the incident is understood
 
-**Level 2, Repeatable.** Gap: **Medium**, one step up for the command path.
+**Level 1, Ad hoc.** Gap: **High**, one step up for the command path.
 
-Every security incident gets a written review within 10 working days (P-155).
+Every security incident gets a written review within 10 working days (P-155). Impact can come up there, but as a by-product. No fact shows that anyone works it out.
 
-- Content fails. No fact shows that the review works out which customers, data or satellites were affected. The runbook has no step for exposed personal data (P-153), and there are no forensic skills to support it (P-156).
+- Content fails. No fact shows a step that establishes which customers, data or satellites were affected. The runbook has no step for exposed personal data (P-153), and there are no forensic skills to support it (P-156).
 
 **Meets all four conditions:** none  
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-155  
 **Facts against:** P-151, P-153, P-156  
+**Other facts used:** P-123, P-124, P-149  
 **Threats affected:** [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** RS.MA-02, RS.MA-03, RS.MA-04, RS.AN-08
 
@@ -1772,6 +1862,7 @@ The runbook is divided by type of incident: cloud, portal, email and laptop (P-1
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-148  
 **Facts against:** P-151  
+**Other facts used:** P-152, P-155  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** RS.MA-03
 
@@ -1789,6 +1880,7 @@ Reports from outside are logged and answered (P-121), and advisories are read ev
 **Affected:** A-04, A-05, A-06, A-07, A-11, A-16, A-17, A-18, A-21, A-22, A-24, A-25  
 **Facts that show it:** P-105, P-115, P-117, P-120, P-121  
 **Facts against:** P-112, P-116, P-164  
+**Other facts used:** P-165  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-015](threat-model.md#t-015-tampered-parts-or-software-from-a-supplier), [T-031](threat-model.md#t-031-station-equipment-fails)  
 **CSF 2.0:** ID.RA-08
 
@@ -1806,6 +1898,7 @@ The runbook has steps to contain an incident (P-148) and was followed in the thr
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-24, A-25  
 **Facts that show it:** P-061, P-071, P-148, P-149  
 **Facts against:** P-086, P-128, P-151, P-156  
+**Other facts used:** P-143  
 **Threats affected:** [T-001](threat-model.md#t-001-outsider-takes-over-a-controllers-session-and-sends-commands), [T-003](threat-model.md#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control), [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in), [T-022](threat-model.md#t-022-staff-mailbox-or-shared-folder-taken-over)  
 **CSF 2.0:** RS.MI-01
 
@@ -1823,6 +1916,7 @@ The runbook has steps to recover (P-148) and was followed in the three recorded 
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-24, A-25  
 **Facts that show it:** P-148, P-149, P-155  
 **Facts against:** P-142, P-145, P-151  
+**Other facts used:** P-136, P-143  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station)  
 **CSF 2.0:** RS.MI-02
 
@@ -1837,10 +1931,11 @@ Scan results become tickets with due dates (P-115), and critical fixes are appli
 - Coverage fails. At the station, vulnerabilities are not looked for (P-116), and the modem firmware has not been updated since 2023 (P-112).
 - Content fails. A weakness that stays open cannot be recorded as accepted, because nobody is named who may accept a risk (P-042).
 
-**Meets all four conditions:** A-08, A-09, A-12, A-14  
-**Affected:** A-04, A-05, A-06, A-07, A-10, A-11, A-13, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
+**Meets all four conditions:** none  
+**Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-17, A-18, A-19, A-20, A-21, A-22, A-23, A-24, A-25  
 **Facts that show it:** P-105, P-109, P-110, P-111, P-113, P-115, P-117, P-120  
 **Facts against:** P-042, P-111, P-112, P-116, P-119  
+**Other facts used:** P-095  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-031](threat-model.md#t-031-station-equipment-fails)  
 **CSF 2.0:** ID.RA-06
 
@@ -1848,14 +1943,15 @@ Scan results become tickets with due dates (P-115), and critical fixes are appli
 
 Response plans incorporate lessons learned
 
-**Level 2, Repeatable.** Gap: **Low**.
+**Level 1, Ad hoc.** Gap: **Medium**.
 
-Every security incident gets a written review with tracked actions (P-155), and the runbook is reviewed every year (P-148).
+Every security incident gets a written review with tracked actions (P-155), and the runbook is reviewed every year (P-148). Lessons can reach the runbook that way, but as a by-product.
 
 - Content fails. No fact shows that lessons from incidents or from the exercise were written into the runbook. One action from the exercise is still open (P-154).
 
 **Facts that show it:** P-148, P-154, P-155  
 **Facts against:** P-151, P-154  
+**Other facts used:** P-040, P-149  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** ID.IM-03, ID.IM-04
 
@@ -1865,13 +1961,13 @@ Response strategies are updated
 
 **Level 2, Repeatable.** Gap: **Low**.
 
-The runbook is reviewed every year, last in February 2026 (P-148).
+The runbook is reviewed every year, last in February 2026 (P-148). That review is the practice this row asks for, so it reaches level 2. RS.IM-1 asks for lessons in the plan, which no fact shows.
 
 - Content fails. The review has left out the ground station and the satellites (P-151).
 
 **Facts that show it:** P-148, P-155  
 **Facts against:** P-151  
-**Other facts used:** P-154  
+**Other facts used:** P-040, P-149, P-154  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused)  
 **CSF 2.0:** ID.IM-03
 
@@ -1891,6 +1987,7 @@ The runbook, which has steps to recover, was followed in the three recorded inci
 **Affected:** A-04, A-05, A-06, A-07, A-08, A-09, A-10, A-11, A-12, A-13, A-14, A-15, A-16, A-18, A-19, A-20, A-21, A-22, A-24, A-25  
 **Facts that show it:** P-136, P-143, P-144, P-148, P-149  
 **Facts against:** P-138, P-142, P-151  
+**Other facts used:** P-137, P-141, P-145  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station)  
 **CSF 2.0:** RS.MA-05, RC.RP-01, RC.RP-02
 
@@ -1906,6 +2003,7 @@ The cloud recovery plan is practised every year and updated with what the team l
 
 **Facts that show it:** P-143, P-144, P-155  
 **Facts against:** P-138, P-142, P-151  
+**Other facts used:** P-136  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-032](threat-model.md#t-032-wrong-change-to-station-equipment), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station)  
 **CSF 2.0:** ID.IM-03, ID.IM-04
 
@@ -1921,6 +2019,7 @@ The cloud recovery plan is updated every year (P-144), and its targets are check
 
 **Facts that show it:** P-137, P-144, P-155  
 **Facts against:** P-138, P-145  
+**Other facts used:** P-136, P-142  
 **Threats affected:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-012](threat-model.md#t-012-malicious-code-brought-into-the-station-by-hand), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-014](threat-model.md#t-014-station-equipment-damaged-or-stolen), [T-031](threat-model.md#t-031-station-equipment-fails), [T-033](threat-model.md#t-033-station-loses-power-or-both-network-links), [T-034](threat-model.md#t-034-storm-flood-or-lightning-damages-the-station)  
 **CSF 2.0:** ID.IM-03
 
@@ -1933,9 +2032,11 @@ Public relations are managed
 Only the CEO speaks to the press and regulators (P-157). This happens when needed, with no set event or procedure.
 
 - Content fails. There are no prepared messages (P-158).
+- Evidence fails. No fact mentions a record.
 
 **Facts that show it:** P-157  
 **Facts against:** P-158  
+**Other facts used:** P-152, P-153  
 **Threats affected:** none linked  
 **CSF 2.0:** RC.CO-04
 
@@ -1965,6 +2066,7 @@ Leadership gets open incidents and overdue actions every month, and the minutes 
 
 **Facts that show it:** P-040, P-155  
 **Facts against:** P-153, P-158  
+**Other facts used:** P-148, P-157  
 **Threats affected:** [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in)  
 **CSF 2.0:** RC.CO-03
 

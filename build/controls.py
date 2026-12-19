@@ -252,14 +252,17 @@ def page(a: Assessment) -> str:
         f"- Severity comes from the distance to the target. It goes up one step when a system on the command path is affected, which happened in {steps} of the {len(gaps)} gaps.",
         "**My own readings.** The methodology leaves these open, so I state them here:",
         "- What a subcategory asks for is its own CSF text. I use the IR 8401 text to see what that means for a ground segment, not as extra requirements.\n"
+        "- A content gap can apply to only some systems. The others can still meet all four conditions. If it concerns the whole company, no system meets them.\n"
+        "- The profile describes some data flows as encrypted. A flow is not a fact with its own ID, so it does not count as evidence.\n"
         "- A fact that says a system \"has\" something counts as evidence only if it mentions a record or the system enforces it.\n"
         "- A gap is linked to a threat when a fact that shows the gap is also one of the threat's \"facts for\". The build makes these links. A gap "
         "without a link can still matter: the threat model does not use its facts. I dropped a link by hand only where the row says so.",
         "**Limits.**",
-        f"- The rules are strict. One system that is not covered keeps a row at level 2, however good the rest is. That is why {n['levels'][2]} rows have the same level. "
+        f"- The rules are strict. One condition that fails keeps a row below level 3, however good the rest is. {n['levels'][2]} rows are at level 2 and {sum(n['levels'][TARGET:])} reach the target. "
         f"{len(part)} rows are at level 1 although some systems meet all four conditions, because no site is complete: {', '.join(link(r['id']) for r in part)}.\n"
         "- Severity measures distance from my target, not danger. A Critical gap here, such as the one on mobile code, can matter less than a Medium one that opens a route to the station. "
         "The risk register will set the order of work.\n"
+        "- A [second rating](controls-second-rating.md) of 15 rows by an AI reviewer gave the same levels as my first scores, but it does not make them independent. That page also lists the levels I changed later.\n"
         "- The levels are my judgement. IR 8401 is voluntary, gives no rating scale and does not ask for level 3.\n"
         "- The satellites are not scored, because IR 8401 is about the ground segment.",
         "## Gaps by severity",

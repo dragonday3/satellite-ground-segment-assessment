@@ -1,0 +1,86 @@
+# Second rating of 15 subcategories by an AI reviewer, and how I settled the differences.
+#
+# FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. The second rater is an AI model, not an independent assessor.
+# answers: the rater's file, unedited. mine: my ratings as they stood in first_commit, before the second rating.
+
+first_commit: "31f06bddfb46f55229b326cd8dea15eeb09b4426"
+seed: "7633ae01ccc20df81b9cec0c367f8bb5d5e4ab79"
+date: 2026-12-19
+pushed: "2026-12-19 15:40:12 UTC"      # when GitHub received first_commit
+answers: research/notes/phase5-second-rating/answers.yml
+
+mine:
+  - {id: ID.AM-5, level: 2, fails: [coverage, content], left_out: [], covered: [], facts: [P-045, P-050]}
+  - {id: ID.GV-2, level: 2, fails: [coverage], left_out: [], covered: [], facts: [P-037, P-038, P-039, P-040, P-059, P-163, P-164]}
+  - {id: ID.RA-1, level: 2, fails: [coverage], left_out: [], covered: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], facts: [P-105, P-108, P-112, P-115, P-116, P-117, P-120, P-165]}
+  - {id: ID.RA-3, level: 2, fails: [content], left_out: [], covered: [], facts: [P-041, P-135, P-151, P-154]}
+  - {id: ID.RM-3, level: 0, fails: [], left_out: [], covered: [], facts: [P-042, P-159]}
+  - {id: PR.AC-2, level: 2, fails: [coverage, content], left_out: [A-08, A-09, A-12, A-13, A-14, A-15, A-16, A-19, A-20, A-21, A-23, A-24], covered: [A-04, A-10, A-11, A-22, A-25], facts: [P-025, P-059, P-079, P-149, P-168, P-169, P-171]}
+  - {id: PR.DS-3, level: 1, fails: [coverage], left_out: [], covered: [A-11, A-17], facts: [P-046, P-048, P-051, P-052, P-053, P-061]}
+  - {id: PR.IP-11, level: 2, fails: [content], left_out: [], covered: [], facts: [P-039, P-054, P-055, P-061, P-062]}
+  - {id: DE.CM-4, level: 1, fails: [coverage], left_out: [], covered: [A-11, A-17], facts: [P-105, P-118, P-119]}
+  - {id: DE.DP-2, level: 0, fails: [], left_out: [], covered: [], facts: [P-044, P-122, P-123, P-125]}
+  - {id: RS.CO-1, level: 2, fails: [coverage, content], left_out: [], covered: [], facts: [P-038, P-148, P-151, P-152, P-154, P-157]}
+  - {id: RS.CO-3, level: 2, fails: [content], left_out: [], covered: [], facts: [P-040, P-152, P-153, P-157, P-158, P-164]}
+  - {id: RS.AN-2, level: 2, fails: [content], left_out: [], covered: [], facts: [P-151, P-153, P-155, P-156]}
+  - {id: RC.CO-1, level: 1, fails: [content], left_out: [], covered: [], facts: [P-157, P-158]}
+  - {id: RC.CO-3, level: 2, fails: [content], left_out: [], covered: [], facts: [P-040, P-153, P-155, P-158]}
+
+# One row for every list that differs. settled is the value now in data/controls.yml.
+settled:
+  - {id: ID.GV-2, field: fails, settled: [coverage], why: "We name the same missing suppliers and job descriptions. A missing supplier or role is a coverage gap, so I keep one condition."}
+  - {id: ID.RA-1, field: covered, settled: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], why: "The second rater counts the identity provider and email as covered, because advisories from V-06 are read and ticketed (P-120). It also says a stricter reader would drop them. I take the lower reading."}
+  - {id: PR.AC-2, field: fails, settled: [coverage, content], why: "The second rater says content could also be said to fail. I keep it, because nothing records who goes into the equipment room (P-169), and T-014 rests on that."}
+  - {id: PR.AC-2, field: left_out, settled: [], why: "The second rater is right. The methodology leaves an asset out only if the subject does not exist there. A supplier's site also has physical access. I had left out hosted systems in four more rows (PR.DS-8, PR.IP-5, PR.PT-2 and DE.CM-2) and put them back in all five."}
+  - {id: PR.AC-2, field: covered, settled: [A-04, A-11, A-22, A-25], why: "I take its point on the key store: only the offline copy is shown to be protected. I do not count the equipment in the station room, for the reason above."}
+  - {id: PR.DS-3, field: fails, settled: [coverage, content], why: "The second rater is right. The subcategory also asks about transfers, and no fact mentions them."}
+  - {id: PR.DS-3, field: covered, settled: [], why: "Follows from the line above."}
+  - {id: PR.IP-11, field: fails, settled: [coverage, content], why: "The missing station account is a coverage gap, as the second rater says. The job descriptions that do not mention security are a gap in content. I name both."}
+  - {id: RS.CO-1, field: fails, settled: [coverage, content], why: "The second rater says the missing station steps could also be called a content failure. I keep both, because nobody is named to take over from the IT and Security Lead (P-038)."}
+  - {id: RC.CO-1, field: fails, settled: [content, evidence], why: "The second rater is right. No fact mentions a record."}
+
+units: "The methodology accepts the company as the unit only if the practice is company-wide. For ID.GV-2 and RS.CO-1 I had named the company, although coverage fails there. The second rater named a supplier and a team, which fits the rule better. I corrected both, and PR.IP-11, RC.IM-1 and RC.IM-2 for the same reason."
+
+# Levels I changed after the second rating. A second AI reviewer read all 108 rows against the facts and found rows
+# with the same evidence at different levels.
+later:
+  - {id: ID.GV-1, first: 3, now: 2, why: "PR.AT-4 fails on evidence because no fact mentions a record. The same is true here: no fact mentions a record that staff were told about the policy."}
+  - {id: PR.DS-7, first: 2, now: 1, why: "I had counted the build service as a whole unit, but the fact is about tests on the engineering model. PR.AC-5 rests on the same cloud fact (P-087) and is at level 1."}
+  - {id: RS.AN-2, first: 2, now: 1, why: "DE.AE-4 rests on the same fact (P-155) and was at level 1. Neither row has a fact that shows impact being worked out. The second rater had also called level 1 close."}
+  - {id: RS.IM-1, first: 2, now: 1, why: "No fact shows that a lesson reached the runbook, which is what the row asks for. DE.DP-5 and ID.RA-6 are at level 1 for the same reason."}
+
+# Every level in first_commit, in the order of the subcategory numbers. The check uses it to find a change missing from "later".
+first_levels:
+  ID.AM: [2, 1, 2, 2, 2, 2]
+  ID.BE: [1, 0, 2, 2, 1]
+  ID.GV: [3, 2, 2, 2]
+  ID.RA: [2, 2, 2, 1, 1, 1]
+  ID.RM: [2, 0, 0]
+  ID.SC: [2, 2, 2, 2, 2]
+  PR.AC: [2, 2, 2, 2, 1, 2, 2]
+  PR.AT: [2, 2, 1, 2, 2]
+  PR.DS: [2, 2, 1, 1, 2, 2, 2, 0]
+  PR.IP: [2, 2, 2, 2, 1, 1, 2, 0, 2, 2, 2, 2]
+  PR.MA: [1, 2]
+  PR.PT: [2, 1, 1, 2, 2]
+  DE.AE: [1, 2, 2, 1, 2]
+  DE.CM: [1, 2, 2, 1, 0, 1, 2, 2]
+  DE.DP: [2, 0, 1, 2, 1]
+  RS.RP: [2]
+  RS.CO: [2, 2, 2, 1, 0]
+  RS.AN: [2, 2, 0, 1, 2]
+  RS.MI: [2, 2, 2]
+  RS.IM: [2, 2]
+  RC.RP: [2]
+  RC.IM: [2, 2]
+  RC.CO: [1, 0, 2]
+
+# Places where the second rater found the rules unclear. I have not changed the methodology.
+unclear:
+  - {about: "PR.IP-11, RS.CO-1, RS.CO-3, ID.RA-3", text: "When something is missing for one system or one kind of incident, either coverage or content could fail. The level is the same either way, but the recorded reason is not."}
+  - {about: "DE.CM-4, PR.DS-3", text: "The level depends on whether the engineering model and the office network count as part of the office. We both kept them in and scored 1. Without them the office would be complete, and DE.CM-4 would reach 2."}
+  - {about: "ID.AM-5", text: "One supplier system is enough for level 2. The second rater finds that generous. So do I, but it is the rule."}
+  - {about: "PR.AC-2", text: "Where a supplier does the work, the rule keeps the system in scope. That makes level 3 very hard to reach."}
+  - {about: "RC.CO-1", text: "It is unclear whether \"when needed\" is a defined event. We both took the lower level."}
+  - {about: "RS.AN-2, ID.RA-3, RC.CO-3", text: "It is unclear when a related practice is a side effect (level 1) and when it is part of the practice (level 2). We both scored 2 at first, and the second rater called 1 close or possible each time. I have since lowered RS.AN-2."}
+  - {about: "DE.DP-2", text: "Keeping logs for 400 days may meet a rule that nobody has identified. That could be level 1 as a side effect. We both took 0."}
