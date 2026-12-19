@@ -34,3 +34,9 @@ They stay under The Aerospace Corporation's licence:
   Aerospace's copyright designation and this license in any such copy."
 
 Source: https://sparta.aerospace.org/terms-of-service
+
+The NIST Cybersecurity Framework subcategory texts and the CSF 1.1 to CSF 2.0
+mapping, in data/csf.yml, docs/controls-assessment.md and any report generated from
+them, are the work of the National Institute of Standards and Technology. They are
+not under CC BY 4.0. NIST states that its works are not subject to copyright in the
+United States and may be protected in other countries.

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import sys
 
+import controls
 import diagrams
 import second_rating
 import threats
@@ -123,6 +124,9 @@ def outputs() -> dict:
     out[ROOT / "docs" / "img" / "threat-matrix.svg"] = threats.matrix(data["threats"])
     out[ROOT / "docs" / "second-rating.md"] = second_rating.page(*second_rating.load(), data["threats"])
     out[ROOT / "docs" / "threat-model.md"] = threats.page(profile, system, data, sparta)
+    a = controls.load()
+    out[ROOT / "docs" / "img" / "maturity.svg"] = controls.chart(a)
+    out[ROOT / "docs" / "controls-assessment.md"] = controls.page(a)
     return out
 
 

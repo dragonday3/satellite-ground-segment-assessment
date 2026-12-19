@@ -104,8 +104,8 @@ sources:
       - claim: The profile is voluntary and is not a compliance checklist.
         locator: Executive Summary, p. 1
         status: verified
-      - claim: The profile has a table row for each of the 108 CSF 1.1 subcategories; the PDF prints PR.AC-1 as "AC-1:". NIST states no total itself.
-        locator: Tables 1-5, row labels, matched against the 108 identifiers in S-08
+      - claim: 'The profile has a table row for each of the 108 CSF 1.1 subcategories; the PDF prints PR.AC-1 as "AC-1:". The document gives the same total: "The 108 Subcategories". Corrected on 2026-12-19, because an earlier version of this entry said NIST states no total.'
+        locator: 'Tables 1-5, row labels, matched against the 108 identifiers in S-08; total: text that introduces Fig. 3'
         status: verified
 
   - id: S-04

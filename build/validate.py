@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate the assessment data. Grows phase by phase; today it checks data/sources.yml,
-data/profile.yml, data/system.yml, data/threats.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
+data/profile.yml, data/system.yml, data/threats.yml, data/controls.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
 
 Usage:
     py -3.10 build/validate.py
@@ -381,11 +381,13 @@ def validate(generated: bool = True) -> list[str]:
     known = {x.get("id") for x in sources or []} | {x.get("id") for k in PROFILE_IDS for x in profile.get(k) or []}
     known |= {x.get("id") for k in ("elements", "boundaries") for x in (load("system.yml") or {}).get(k) or []}
     if not errors:
-        import second_rating   # imported here because these two import this module
+        import controls        # imported here because these three import this module
+        import second_rating
         import threats
         data = load("threats.yml")
         errors += threats.check(profile, load("system.yml"), data, load("sparta.yml"))
         errors += [] if errors else second_rating.check(*second_rating.load(), data["threats"])
+        errors += [] if errors else controls.load().check()
         known |= {x["id"] for k in ("threats", "cases") for x in data[k]}
     for md in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
         errors += validate_refs(md.read_text(encoding="utf-8"), md.name, known)
@@ -397,8 +399,12 @@ def validate(generated: bool = True) -> list[str]:
 
 def counts() -> str:
     s, p, m = load("sources.yml")["sources"], load("profile.yml"), load("system.yml")
+    import controls
     import threats
     t = load("threats.yml")["threats"]
+    a = controls.load()
+    rows = [r for r in map(a.rate, a.rows) if r]
+    c = controls.tally(rows)
     live = [x for x in t if threats.rate(x)]
     kinds = [f["kind"] for f in p["facts"]]
     return (f"{len(s)} sources, {len(p['facts'])} profile facts ({kinds.count('context')} context, "
@@ -408,7 +414,9 @@ def counts() -> str:
             f"{sum(map(bool, crossings(p, m).values()))} flows cross a boundary, "
             f"{sum(bool(f.get('command_path')) for f in m['flows'])} flows on the command path\n"
             f"{len(t)} threats: {len(live)} rated ({', '.join(f'{k} {v}' for k, v in threats.tally(t).items())}), "
-            f"{len(t) - len(live)} not applicable; {len(load('sparta.yml')['techniques'])} SPARTA techniques used")
+            f"{len(t) - len(live)} not applicable; {len(load('sparta.yml')['techniques'])} SPARTA techniques used\n"
+            f"{len(a.rows)} subcategories: {len(rows)} scored (level {', level '.join(f'{k}: {v}' for k, v in enumerate(c['levels']))}), "
+            f"{len(a.rows) - len(rows)} not applicable; {sum(c['gaps'].values())} gaps ({', '.join(f'{k} {v}' for k, v in c['gaps'].items())})")
 
 
 if __name__ == "__main__":

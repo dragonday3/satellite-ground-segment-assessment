@@ -31,6 +31,14 @@ The thick lines show the command path: the route commands, keys and flight softw
 
 An AI second rater rated ten of the threats without seeing my ratings. [`docs/second-rating.md`](docs/second-rating.md) shows where we agreed, where we did not and how I settled it. It is a check on how clear my rules are, not an independent assessment.
 
+## Controls
+
+![Maturity level of each NIST IR 8401 subcategory, one line per category, with the level as a number in every square](docs/img/maturity.svg)
+
+[`docs/controls-assessment.md`](docs/controls-assessment.md) scores all 108 subcategories of NIST IR 8401 from 0 to 5 and lists the gaps by severity. Each row cites the facts for and against it, names the systems it affects, links to the threats that rest on the same facts and gives the matching CSF 2.0 subcategories. The build works out every level and severity from the judgements in [`data/controls.yml`](data/controls.yml).
+
+The scale and the target are mine. IR 8401 is voluntary and has no rating scale. My rules are strict: one system without a control keeps the whole row below the target.
+
 ## Status
 
 Work in progress. Sources are recorded in [`data/sources.yml`](data/sources.yml): each entry has its official URL, version, publication date and the date I checked it. Notes with locators and short quotes are in [`research/notes/phase1-sources/`](research/notes/phase1-sources/). Anything I could not confirm from the official text is marked unverified, with the reason.
@@ -39,7 +47,7 @@ The operator profile is in [`data/profile.yml`](data/profile.yml) and the scorin
 
 The system model is done. It only restates the profile, so the profile has not changed since the tag.
 
-The threat model is done, with the methodology unchanged since the tag. Controls, gaps, legal duties and the risk register come next.
+The threat model is done. My scores for the controls assessment are done too, and a second rating of 15 of its rows comes next. The methodology has not changed since the tag. Legal duties and the risk register follow.
 
 ## How it is built
 
@@ -52,9 +60,10 @@ py -3.10 build/validate.py        # checks the data, the IDs in the documents an
 py -3.10 build/test_validate.py
 py -3.10 build/test_build.py      # checks the system model and the diagram layout
 py -3.10 build/test_threats.py    # checks the rating rules against the methodology, and the second rating
+py -3.10 build/test_controls.py   # checks the scoring rules, the links to threats and the chart
 ```
 
-`build/sparta.py` checks every SPARTA technique ID against the official v4.0.1 dataset, which you download from the address in [`data/sparta.yml`](data/sparta.yml).
+`build/sparta.py` checks every SPARTA technique ID against the official v4.0.1 dataset, which you download from the address in [`data/sparta.yml`](data/sparta.yml). `build/csf.py` reads the subcategory texts and the CSF 2.0 mapping from a NIST workbook (S-08 in [`data/sources.yml`](data/sources.yml)) and writes [`data/csf.yml`](data/csf.yml).
 
 ## Related work
 

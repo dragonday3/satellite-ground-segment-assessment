@@ -1,0 +1,1007 @@
+# Controls assessment against NIST IR 8401 (S-03), one row for each of the 108 CSF 1.1 subcategories.
+#
+# FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. NOT A CERTIFICATION OR COMPLIANCE AUDIT.
+#
+# The rules are in docs/methodology.md, sections 4 and 5. This file holds judgements only. build/controls.py works out
+# the maturity level, the shortfall, the severity, the affected assets and the links to threats. Never type them here.
+#
+# shows:    facts that show the practice being done. Empty means level 0.
+# against:  facts that show it missing, partial or avoidable. A fact can be in both lists.
+#           A gap is linked to a threat when one of these facts also makes that threat possible or worse.
+# also:     other facts that bear on the row as background. They create no link.
+# unlink:   a link the shared fact creates by accident, with the reason for dropping it.
+# unit:     the whole unit of the scope that meets level 2 (a site, one supplier asset, a team, a supplier or the company).
+#           No unit means level 1. The build checks that the facts in "shows" name who does it and cover the whole unit.
+# why:      why the row reaches its level and not the next one.
+# fails:    the conditions of section 4.3 that fail, with the reason.
+# out:      groups of assets left out of an asset-scope row. The reasons are in "exclusions".
+# covered:  assets that meet all four conditions, with the facts that show it. Every other asset in scope counts as affected.
+
+exclusions:
+  supplier-system: {assets: [supplier], why: "The supplier's own system. It is assessed under ID.AM-4."}
+  own-system: {assets: [station, cloud, office], why: "Acme Orbital's own system. It is assessed under ID.AM-1 and ID.AM-2."}
+  hosted: {assets: [A-08, A-09, A-12, A-13, A-14, A-19, A-20, supplier], why: "Acme Orbital has no equipment or premises there. The site and the hardware belong to the supplier."}
+  antenna: {assets: [A-04], why: "The antennas and the radio chain store no data."}
+
+# A short reading of each function. Numbers are left out on purpose, because the build counts them.
+summaries:
+  ID: "Acme Orbital knows its services, its suppliers and its cloud systems. It has a policy that leadership approves and reviews. What is missing is the step from knowing to deciding: nobody has said how much risk is acceptable, and the risk register hardly covers cyber security. Supplier checks began in 2025 and have not reached the suppliers of the satellites and the station equipment."
+  PR: "The cloud, the laptops and the command keys are protected well for a company of this size. The ground station is not. It has a shared administrator account, one undivided network, no change approval and no tested restore. Because the station is on the command path, most gaps here go up one step."
+  DE: "Detection works in the cloud during working days. The station has almost none: its logs stay there and are soon overwritten, and nobody watches its network. No alert is handled at night or on weekends."
+  RS: "The incident runbook was followed each time it was needed, and incidents are reviewed afterwards. It covers the cloud and the office only. There are no steps for the ground station or a satellite, no forensic skills or outside help, and no rule on when to tell customers."
+  RC: "The cloud can be restored and this is tested. For the station there is no recovery target and no restore that has been tried, although commanding can move to the rented station. Nothing is prepared for telling customers, the press or regulators."
+
+rows:
+  # ---------------------------------------------------------------- Identify
+  - id: ID.AM-1
+    shows: [P-046, P-047, P-048]
+    against: [P-048]
+    unit: cloud
+    why: "The list of cloud resources is exported every day (P-046), and device management lists laptops and workstations (P-047)."
+    fails:
+      coverage: "No list covers the office network, the engineering model, or the station's cameras, weather sensor and power controller."
+      currency: "The station list is updated by hand with no fixed interval (P-048)."
+    out: [supplier-system]
+    covered:
+      - {assets: [cloud], facts: [P-046]}
+      - {assets: [A-11, A-17], facts: [P-047]}
+
+  - id: ID.AM-2
+    shows: [P-046, P-047, P-106]
+    against: [P-046, P-048, P-106]
+    why: "Only laptops and workstations have a list of installed software (P-047), and they are not a whole site. The cloud list names resources, not software (P-046). The component list for flight software leaves out the supplier's base software and AO-1 (P-106)."
+    fails:
+      coverage: "No software list for the station, where not even firmware versions are recorded (P-048), or for cloud systems."
+    out: [supplier-system]
+    covered:
+      - {assets: [A-11, A-17], facts: [P-047]}
+
+  - id: ID.AM-3
+    shows: [P-049, P-087]
+    against: []
+    unit: A-21
+    why: "A diagram shows how data moves between the satellites, both stations and the cloud. It is updated when a connection changes (P-049)."
+    fails:
+      coverage: "No fact shows the office, the supplier-run services, the station's support devices or the customer side on it. The cloud has a list of allowed connections (P-087), which is not a map of the data that uses them."
+    covered:
+      - {assets: [A-04, A-05, A-06, A-07, A-08, A-21], facts: [P-049]}
+
+  - id: ID.AM-4
+    shows: [P-045, P-160]
+    against: []
+    unit: A-21
+    why: "A supplier list with owner, contract date and contact is reviewed every year (P-160), and a second document names the supplier behind each important service (P-045)."
+    fails:
+      content: "The list names suppliers. No fact shows that it names their systems, what data they hold or how they connect."
+    out: [own-system]
+
+  - id: ID.AM-5
+    shows: [P-045]
+    against: [P-050]
+    unit: A-21
+    why: "A one-page document ranks the services the mission depends on and is reviewed every year (P-045)."
+    fails:
+      coverage: "The document ranks services. It does not reach the station computers, the key store, the office or most cloud systems."
+      content: "Nothing is ranked by classification, because there are no classification labels (P-050)."
+
+  - id: ID.AM-6
+    shows: [P-037, P-039, P-163]
+    against: [P-038, P-039, P-059, P-164]
+    unit: IT and security
+    why: "Security duties are in three job descriptions, which are updated when a role changes (P-039)."
+    fails:
+      coverage: "Other job descriptions do not mention security (P-039), and nobody is named as deputy for the IT and Security Lead (P-038)."
+      content: "Suppliers are part of the subcategory. Guards and support engineers get no security instructions (P-059), and two supplier contracts have no security terms (P-164)."
+
+  - id: ID.BE-1
+    shows: [P-045, P-160]
+    against: []
+    why: "Acme Orbital knows which suppliers it depends on (P-045, P-160). That is a by-product of other lists. No fact shows that it has described its own place between its suppliers and its customers."
+    fails:
+      content: "The company's own role, towards customers as well as suppliers, is not described or communicated."
+
+  - id: ID.BE-2
+    shows: []
+    against: [P-003, P-044, P-159]
+    why: "No fact shows that the company has looked at its place in its sector or in critical infrastructure. It has state-government users (P-003), has no list of the rules that apply to it (P-044) and is in no industry group (P-159)."
+
+  - id: ID.BE-3
+    shows: [P-004, P-045]
+    against: []
+    unit: company
+    why: "The services are written down in order of importance, with satellite safety first, and reviewed every year (P-045). Contracts set the delivery time (P-004)."
+    fails:
+      content: "No fact shows that the order is communicated to staff."
+
+  - id: ID.BE-4
+    shows: [P-029, P-045, P-146]
+    against: []
+    unit: company
+    why: "The critical services and the supplier behind each are documented and reviewed every year (P-045)."
+    fails:
+      content: "No fact shows that dependencies other than suppliers are in the document, such as power or time from navigation satellites."
+
+  - id: ID.BE-5
+    shows: [P-137]
+    against: [P-138]
+    why: "Recovery targets exist for mission control and the portal only (P-137), which is not a whole site."
+    fails:
+      coverage: "There is no target for the ground station (P-138) or for any other system."
+      content: "The targets describe recovery. No fact shows requirements for normal operation or for operation under attack."
+
+  - id: ID.GV-1
+    shows: [P-036, P-055]
+    against: []
+    unit: company
+    why: "A security policy covers the whole company, is approved by the CEO, is open to all staff and was reviewed in April 2026 (P-036). All four conditions are met. No fact shows that anyone measures whether it is followed, so it does not reach level 4."
+
+  - id: ID.GV-2
+    shows: [P-037, P-039, P-040, P-163]
+    against: [P-038, P-059, P-164]
+    unit: company
+    why: "Duties are in three job descriptions (P-039), and the monthly leadership meeting follows up security work (P-040). The contract with V-02 sets duties for that supplier (P-163)."
+    fails:
+      coverage: "Only one supplier is shown to have security duties. The contracts with V-03 and V-07 have none (P-164), and guards get no instructions (P-059)."
+
+  - id: ID.GV-3
+    shows: [P-043, P-152, P-175]
+    against: [P-044, P-153, P-175, P-176, P-177]
+    also: [P-172, P-174]
+    unit: company
+    why: "Licence dates are checked every month (P-043), and the incident report to CERT-In is prepared and has an owner (P-152)."
+    fails:
+      content: "Nobody has listed the security, privacy and log-keeping rules that apply (P-044). Telling people about a data breach, deleting old accounts and the status of image products are open points (P-153, P-176, P-177)."
+      currency: "The privacy notice has not been reviewed since 2024 (P-175)."
+
+  - id: ID.GV-4
+    shows: [P-040, P-041]
+    against: [P-041, P-042]
+    unit: company
+    why: "Security is on the agenda of the monthly leadership meeting (P-040), and the company risk register is reviewed every quarter (P-041)."
+    fails:
+      content: "The register has only two cyber security entries, and neither is about the ground station or commanding (P-041). Nobody is named who may accept a risk (P-042)."
+
+  - id: ID.RA-1
+    shows: [P-105, P-115, P-117, P-120, P-165]
+    against: [P-108, P-112, P-116]
+    unit: cloud
+    why: "A weekly scan covers all cloud systems, and its results become tickets (P-115). The portal also has a yearly penetration test (P-117)."
+    fails:
+      coverage: "The station is not scanned and has never been tested (P-116). Nobody follows the modem maker's notices (P-112) or has reviewed the station's running services (P-108). No fact shows it for office devices."
+    covered:
+      - {assets: [cloud], facts: [P-115]}
+
+  - id: ID.RA-2
+    shows: [P-120]
+    against: [P-112, P-159]
+    unit: company
+    why: "The IT and Security Lead reads advisories from CERT-In and two suppliers every week and opens tickets (P-120)."
+    fails:
+      content: "No source covers the space sector or the station equipment. The company is in no sharing group (P-159), and nobody follows the modem maker's notices (P-112)."
+
+  - id: ID.RA-3
+    shows: [P-041, P-135, P-154]
+    against: [P-041, P-151]
+    unit: company
+    why: "Two cyber security entries are in a register that is reviewed every quarter (P-041)."
+    fails:
+      content: "The two entries are a portal outage and a laptop theft (P-041). No fact shows that insiders, the ground station, commanding or suppliers were looked at as a source of threats."
+
+  - id: ID.RA-4
+    shows: [P-045, P-137]
+    against: [P-041]
+    why: "Services are ranked (P-045), and two recovery targets exist (P-137). These are by-products of other work. No fact shows that the entries in the risk register have an estimated impact or likelihood (P-041)."
+    fails:
+      content: "No likelihood is recorded anywhere."
+
+  - id: ID.RA-5
+    shows: [P-041]
+    against: [P-041, P-042]
+    why: "A register with 14 risks exists (P-041). No fact shows how a risk gets its size, or that vulnerabilities found in scans and tests feed into it."
+    fails:
+      content: "There is no stated way to turn a threat, a vulnerability, a likelihood and an impact into a risk."
+
+  - id: ID.RA-6
+    shows: [P-040, P-115, P-155]
+    against: [P-042]
+    why: "Responses exist where an incident review or a scan produces an action (P-115, P-155). That is a by-product of those activities. No fact shows a planned response for the entries in the risk register."
+    fails:
+      content: "Nobody is named who may accept a risk (P-042), and no fact shows how responses are put in order."
+
+  - id: ID.RM-1
+    shows: [P-040, P-041]
+    against: [P-042]
+    unit: company
+    why: "The CTO reviews the risk register every quarter (P-041), and leadership discusses security every month (P-040)."
+    fails:
+      content: "The process itself is not described, and who may accept a risk is not agreed (P-042)."
+
+  - id: ID.RM-2
+    shows: []
+    against: [P-042]
+    why: "The company has not written down how much risk it is willing to accept (P-042)."
+
+  - id: ID.RM-3
+    shows: []
+    against: [P-042, P-159]
+    why: "There is no risk tolerance (P-042), so nothing in the sector could have informed it."
+
+  - id: ID.SC-1
+    shows: [P-160, P-161, P-163, P-165]
+    against: [P-161, P-162, P-164, P-167]
+    unit: V-02
+    why: "Suppliers that handle company data fill in a security form before a contract is signed or renewed (P-161). V-02 has done so."
+    fails:
+      coverage: "Nine of the eleven suppliers have not completed the form, because their contracts are older (P-162)."
+      content: "The process asks about company data. It does not cover suppliers of satellites and station equipment (P-164), or where their parts come from (P-167)."
+
+  - id: ID.SC-2
+    shows: [P-045, P-160, P-161, P-165]
+    against: [P-162, P-167]
+    unit: V-02
+    why: "All suppliers are listed (P-160), the ones behind important services are named in order (P-045), and V-02 and V-06 have been assessed with the form (P-161)."
+    fails:
+      coverage: "Nine suppliers have not been assessed with the form (P-162). The audit report of one of them, V-01, is read every year (P-165)."
+
+  - id: ID.SC-3
+    shows: [P-163]
+    against: [P-140, P-162, P-164]
+    unit: V-02
+    why: "The contract with V-02 sets incident reporting, data separation and access to logs, and is renewed every two years (P-163)."
+    fails:
+      coverage: "The contracts with V-03 and V-07 have no security terms (P-164). V-11 works under its standard terms (P-140). No fact shows security terms for the others."
+
+  - id: ID.SC-4
+    shows: [P-114, P-165, P-166]
+    against: [P-072, P-140, P-162, P-167]
+    unit: V-02
+    why: "The audit reports of V-01, V-02 and V-06 are read every year, and concerns are recorded (P-165)."
+    fails:
+      coverage: "The other eight suppliers are not assessed on security. For V-07, only the delivered function and the service visits are checked (P-114, P-166)."
+
+  - id: ID.SC-5
+    shows: [P-143, P-144, P-146, P-163]
+    against: [P-140, P-151, P-156]
+    unit: V-02
+    why: "Moving commanding to V-02 is tested every month with a real pass (P-143)."
+    fails:
+      coverage: "No fact shows joint planning or tests with V-07, V-10 or V-11, whose backups have never been tested (P-140)."
+      content: "The tests are about recovery. No fact shows a security incident practised with a supplier."
+
+  # ---------------------------------------------------------------- Protect
+  - id: PR.AC-1
+    shows: [P-047, P-061, P-063, P-064, P-067, P-068, P-070, P-073, P-076, P-077, P-078]
+    against: [P-062, P-069, P-072, P-075, P-082]
+    also: [P-081, P-083]
+    unit: cloud
+    why: "Staff accounts are issued through single sign-on (P-063), disabled on the day someone leaves (P-061), and reviewed every quarter for the cloud and the code repositories (P-067)."
+    fails:
+      coverage: "On the station server four people share one account (P-069), and the leaver checklist does not mention it (P-062). Nobody checks that V-07's account is off after a support session (P-072). Customer API keys never expire (P-075). Command keys have no schedule and no procedure for changing them (P-082). No fact shows a regular review for the identity provider, email or the operations room."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-13, A-16, A-19, A-20], facts: [P-061, P-063, P-067]}
+      - {assets: [A-24], facts: [P-061, P-063, P-076]}
+
+  - id: PR.AC-2
+    shows: [P-079, P-168, P-169, P-171]
+    against: [P-059, P-149, P-169]
+    also: [P-025]
+    unlink:
+      T-004: "Shares only the phishing part of P-149."
+      T-021: "Shares only the phishing part of P-149."
+      T-022: "Shares only the phishing part of P-149."
+    unit: station
+    why: "The station has a fence, cameras and a guard at all hours (P-168). The office has badge entry, with shorter lists for the operations room and the safe room (P-171)."
+    fails:
+      coverage: "No fact shows physical protection for laptops, and one has been stolen (P-149). The same goes for the engineering model."
+      content: "The station equipment room has an ordinary lock. Five people hold a key, one of them at the guard company, and no fact shows a record of who goes in (P-169). Acme Orbital's own staff are there about twice a week (P-025)."
+    out: [hosted]
+    covered:
+      - {assets: [A-04, A-25], facts: [P-168]}
+      - {assets: [A-10], facts: [P-079, P-171]}
+      - {assets: [A-11, A-22], facts: [P-171]}
+
+  - id: PR.AC-3
+    shows: [P-063, P-068, P-070, P-071, P-085, P-092, P-147]
+    against: [P-071, P-072, P-074]
+    unit: cloud
+    why: "Staff reach every cloud system through single sign-on with a second factor (P-063). Mission control and planning can only be reached after a check at the edge of the network (P-092)."
+    fails:
+      coverage: "At the station, V-07's VPN account uses only a password (P-071), and nobody checks that it is switched off again (P-072). Customers can sign in with a password alone (P-074). No fact shows how V-02 manages remote access."
+    covered:
+      - {assets: [A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-19, A-20, A-23, A-24], facts: [P-063]}
+
+  - id: PR.AC-4
+    shows: [P-035, P-064, P-065, P-066, P-067, P-068, P-076, P-079, P-080, P-100]
+    against: [P-062, P-065, P-068, P-069]
+    unit: cloud
+    why: "Cloud administrator rights are requested for up to four hours (P-068), and access is reviewed every quarter (P-067). Hazardous commands need a second controller (P-065)."
+    fails:
+      coverage: "All four ground staff share one administrator account on the station server (P-069). No fact shows it for the office or the identity provider."
+      content: "Duties are not separated for cloud administrators. The same three people's rights cover the live systems, the logs and the backups (P-068)."
+    covered:
+      - {assets: [A-16], facts: [P-067, P-100]}
+      - {assets: [A-24], facts: [P-076]}
+
+  - id: PR.AC-5
+    shows: [P-070, P-085, P-087, P-088, P-089, P-092]
+    against: [P-086, P-090]
+    why: "Mission systems, the portal and test systems run in separate cloud accounts (P-087), and the operations room has its own network segment (P-088). Neither the cloud nor the office is complete: no fact shows separation for the key store, the log store, the backup storage or the engineering model."
+    fails:
+      coverage: "The station has one network for everything, with nothing separating the control server from the cameras (P-086). An unknown device plugged in there is not blocked (P-090)."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-13, A-14], facts: [P-087]}
+      - {assets: [A-11, A-22], facts: [P-088]}
+
+  - id: PR.AC-6
+    shows: [P-054, P-063, P-070, P-130]
+    against: [P-069, P-071, P-074]
+    unit: cloud
+    why: "Every new employee's identity is checked before the first day (P-054). Staff then sign in through single sign-on with a second factor (P-063)."
+    fails:
+      coverage: "The shared station account does not say who used it (P-069). V-07 signs in with a supplier account (P-071). No fact shows identity checks for customers, who sign in with email and password (P-074)."
+    covered:
+      - {assets: [A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-19, A-20, A-23, A-24], facts: [P-054, P-063]}
+
+  - id: PR.AC-7
+    shows: [P-016, P-063, P-070, P-073, P-084, P-089, P-092]
+    against: [P-069, P-071, P-074, P-075, P-090]
+    unit: cloud
+    why: "Staff need a second factor, and controllers and administrators need a hardware key (P-063). Every command is authenticated before it leaves mission control (P-084)."
+    fails:
+      coverage: "The station has a shared password for the control server (P-069), a password-only supplier account (P-071) and no check on plugged-in devices (P-090). A second factor is optional for customers (P-074), and API keys do not expire (P-075)."
+    covered:
+      - {assets: [A-08, A-09, A-10, A-12, A-13, A-15, A-16, A-19, A-20, A-23, A-24], facts: [P-063]}
+      - {assets: [A-22], facts: [P-089]}
+
+  - id: PR.AT-1
+    shows: [P-055]
+    against: [P-055]
+    also: [P-060]
+    unit: company
+    why: "All staff are given a security course when they join and every year after that, and completion is recorded (P-055)."
+    fails:
+      coverage: "Two of 35 people did not complete the 2026 course (P-055)."
+
+  - id: PR.AT-2
+    shows: [P-039, P-056, P-057]
+    against: [P-060]
+    unit: Mission operations
+    why: "Controllers are certified every year (P-056), and the three cloud administrators complete a yearly course with certificates on file (P-057)."
+    fails:
+      coverage: "The four ground staff have administrator rights on the station server but no training in securing it (P-060). No fact shows training for the administrators of other systems."
+
+  - id: PR.AT-3
+    shows: [P-163]
+    against: [P-059, P-164]
+    why: "One supplier contract sets security duties (P-163). No fact shows that the supplier's staff know them."
+    fails:
+      coverage: "The guards from V-08 and the support engineers from V-07 get no security instructions (P-059). The contracts with V-03 and V-07 have no security terms (P-164)."
+
+  - id: PR.AT-4
+    shows: [P-040, P-058, P-154]
+    against: []
+    unit: Leadership (CEO and CTO)
+    why: "The CEO, the CTO and the team leads get a briefing on their security duties every year, last in January 2026 (P-058)."
+    fails:
+      evidence: "No fact mentions a record of the briefing."
+
+  - id: PR.AT-5
+    shows: [P-037, P-039, P-148]
+    against: [P-038, P-059]
+    unit: IT and security
+    why: "The IT and Security Lead's duties are in the job description (P-039) and in the incident runbook (P-148)."
+    fails:
+      coverage: "The guards are the physical security staff, and they get no security instructions (P-059). No deputy is named for the IT and Security Lead (P-038)."
+
+  - id: PR.DS-1
+    shows: [P-018, P-078, P-079, P-093, P-094]
+    against: [P-019, P-052, P-095, P-141]
+    unit: cloud
+    why: "All cloud storage and backups are encrypted (P-093). Laptops and workstations have full-disk encryption, enforced by device management (P-094)."
+    fails:
+      coverage: "The station control server's disk is not encrypted (P-095), and a copy of its configuration is on an external disk in the same rack (P-141). Images and telemetry from AO-1 can be read at both stations and in V-02's storage (P-019). No fact shows it for the supplier-run office services."
+    out: [antenna]
+    covered:
+      - {assets: [cloud], facts: [P-093]}
+      - {assets: [A-11, A-17], facts: [P-094]}
+
+  - id: PR.DS-2
+    shows: [P-016, P-017, P-018, P-070, P-084, P-093]
+    against: [P-019, P-020, P-021]
+    also: [P-083]
+    unit: cloud
+    why: "All connections to cloud systems are encrypted (P-093). Every command carries an authentication code and a counter (P-016)."
+    fails:
+      coverage: "Commands, telemetry and images of AO-1 are not encrypted on the radio links (P-020), and its data can be read at both stations (P-019). No fact shows it for the office network or the supplier-run office services."
+    covered:
+      - {assets: [A-09, A-10, A-12, A-13, A-14, A-19, A-20], facts: [P-093]}
+
+  - id: PR.DS-3
+    shows: [P-046, P-051, P-052, P-061]
+    against: [P-048, P-052, P-053]
+    why: "Retired laptops and workstations are wiped and the wipe is recorded (P-051). That is not the whole office: no fact shows it for network equipment or the engineering model."
+    fails:
+      coverage: "Disks from station computers are stored in a cabinet (P-052), and there is no procedure for wiping or destroying them (P-053). No fact shows how other station equipment or cloud resources are retired."
+    covered:
+      - {assets: [A-11, A-17], facts: [P-051]}
+
+  - id: PR.DS-4
+    shows: [P-026, P-027, P-091, P-163]
+    against: [P-027, P-145]
+    why: "The portal adds servers when load rises and is load tested every year (P-091), but it is one system of a site. The backup station has enough passes to command all satellites (P-027). No fact shows that anyone reviews whether that is still enough."
+    fails:
+      coverage: "No fact shows capacity planning for the company's own station, mission control or the image pipeline."
+      content: "With the own station down, only about a third of the normal imagery can come down (P-027)."
+    covered:
+      - {assets: [A-14], facts: [P-091]}
+
+  - id: PR.DS-5
+    shows: [P-018, P-063, P-076, P-078, P-087, P-093, P-097]
+    against: [P-019, P-050, P-074, P-098, P-099]
+    unit: cloud
+    why: "IR 8401 counts access control, isolation and encryption as protection against leaks. All cloud systems have sign-in with a second factor and encryption (P-063, P-093)."
+    fails:
+      coverage: "Outgoing email and shared folders are not checked (P-098). USB drives are in use at the station (P-099). Data from AO-1 can be read at both stations (P-019)."
+      content: "Without classification labels, staff rely on the contract to know what is confidential (P-050)."
+    covered:
+      - {assets: [A-08, A-09, A-10, A-12, A-19, A-20], facts: [P-063, P-093]}
+
+  - id: PR.DS-6
+    shows: [P-013, P-016, P-096, P-101, P-102, P-105, P-122]
+    against: [P-014, P-104, P-105, P-106, P-112, P-167]
+    unit: cloud
+    why: "A daily job compares every cloud system with its defined configuration (P-102). Images are checked with a checksum on arrival and before delivery (P-096)."
+    fails:
+      coverage: "The station has no reference configuration to compare with (P-104), and nobody checks whether its firmware is genuine (P-167). No fact shows it for the office."
+      content: "For most systems only the configuration is checked. Flight software for AO-1 is not signed, so the satellite can check it only with a checksum (P-014)."
+    covered:
+      - {assets: [A-12, A-13], facts: [P-096, P-102]}
+
+  - id: PR.DS-7
+    shows: [P-087, P-100, P-101]
+    against: [P-104]
+    unit: A-16
+    why: "Flight software is run on the engineering model for at least 72 hours before release (P-101). Cloud test systems have their own accounts (P-087)."
+    fails:
+      coverage: "No fact shows a test environment for the station. Changes to its equipment go straight in and need no approval (P-104)."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-13, A-14], facts: [P-087]}
+      - {assets: [A-16, A-18], facts: [P-101]}
+
+  - id: PR.DS-8
+    shows: []
+    against: [P-166, P-167]
+    why: "Deliveries get a functional test (P-166). Nobody checks where the parts came from or whether the firmware is genuine (P-167). A functional test does not show that hardware is unaltered."
+    out: [hosted]
+
+  - id: PR.IP-1
+    shows: [P-046, P-085, P-087, P-102, P-107]
+    against: [P-048, P-104, P-108]
+    unit: cloud
+    why: "Cloud configuration is defined in code and compared with the running systems every day (P-102). Servers are built from a standard image with unused services removed (P-107)."
+    fails:
+      coverage: "There is no reference configuration for the antennas, the modems or the station computers (P-104). No fact shows one for the office."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-14], facts: [P-102, P-107]}
+
+  - id: PR.IP-2
+    shows: [P-100, P-101, P-105, P-106, P-107, P-109]
+    against: [P-104, P-106, P-112]
+    also: [P-028, P-032]
+    unit: A-16
+    why: "Every code change is reviewed and tested before release (P-100), and flight software has its own release process with written approval (P-101)."
+    fails:
+      coverage: "No fact shows a life cycle for the station, where modem firmware has not been updated since 2023 (P-112) and changes need no approval (P-104)."
+      content: "The facts cover building, testing and updating. None shows security requirements at the start or a plan for the end of a system's life."
+
+  - id: PR.IP-3
+    shows: [P-085, P-100, P-101, P-102, P-103]
+    against: [P-102, P-103, P-104]
+    unit: A-16
+    why: "Code changes need review by a second developer and automated tests (P-100)."
+    fails:
+      coverage: "Changes to station equipment need no approval (P-104) and are written down afterwards (P-103). In the cloud, a change made outside the code is reported only afterwards (P-102)."
+    covered:
+      - {assets: [A-16], facts: [P-100, P-101]}
+
+  - id: PR.IP-4
+    shows: [P-079, P-136, P-139, P-140, P-141]
+    against: [P-140, P-141, P-142]
+    unit: A-16
+    why: "The code repositories are copied every night, and a copy is restored once a year (P-139). Mission control, planning, the archive and the portal are backed up daily and restored twice a year as a test (P-136)."
+    fails:
+      coverage: "Restoring the station control server has never been tried (P-142), and its copy is in the same rack (P-141). Nobody has tested V-11's backups (P-140). No fact shows tested backups for the image pipeline, the key store, the log store, email or the office."
+    out: [antenna]
+    covered:
+      - {assets: [A-08, A-09, A-13, A-14, A-20], facts: [P-136]}
+      - {assets: [A-16], facts: [P-139]}
+
+  - id: PR.IP-5
+    shows: [P-146, P-168, P-170]
+    against: [P-044]
+    why: "The station has temperature, smoke and power alarms (P-170), batteries and a generator (P-146). They do not cover the cameras, the weather sensor and the power controller, so the station is not complete."
+    fails:
+      coverage: "No fact shows fire, climate or power measures for the office."
+      content: "No fact names a policy or rule for the physical environment, so nothing shows that one is met. There is no list of rules that apply (P-044)."
+    out: [hosted]
+
+  - id: PR.IP-6
+    shows: [P-030, P-051, P-176]
+    against: [P-052, P-053, P-176]
+    why: "Retired laptops and workstations are wiped and the wipe is recorded (P-051). V-02 deletes its copies after 7 days (P-030). Neither shows a whole site or a policy of Acme Orbital."
+    fails:
+      coverage: "There is no procedure for disks from station computers (P-053). Accounts of former customers are kept with no end date (P-176)."
+      content: "No fact shows a policy that says what is deleted and when."
+    out: [antenna]
+    covered:
+      - {assets: [A-11, A-17], facts: [P-051]}
+
+  - id: PR.IP-7
+    shows: [P-040, P-117, P-144, P-154, P-155]
+    against: [P-116, P-127, P-154]
+    unit: company
+    why: "Every outage, satellite fault and security incident gets a written review, and the actions are tracked to closure (P-155)."
+    fails:
+      content: "Improvement follows events. The station has never been part of a security test (P-116), so nothing drives improvement there. One action from the February 2026 exercise is still open (P-154)."
+
+  - id: PR.IP-8
+    shows: []
+    against: [P-159]
+    why: "The company exchanges no security information with other satellite companies or an industry group (P-159)."
+
+  - id: PR.IP-9
+    shows: [P-137, P-143, P-144, P-147, P-148, P-152]
+    against: [P-138, P-151, P-153, P-156]
+    unit: A-15
+    why: "A runbook covers cloud, portal, email and laptop incidents and is reviewed every year (P-148). A recovery plan covers loss of the main cloud region (P-144)."
+    fails:
+      coverage: "The runbook has no steps for the ground station or a satellite (P-151). The station has no recovery target (P-138)."
+      content: "The runbook does not say when or how to tell customers or the people whose data is exposed (P-153). There is no arrangement for outside help (P-156)."
+    covered:
+      - {assets: [A-08, A-14], facts: [P-144, P-148]}
+
+  - id: PR.IP-10
+    shows: [P-136, P-137, P-143, P-144, P-146, P-147, P-154]
+    against: [P-142, P-151, P-154]
+    unit: A-21
+    why: "The switch to the backup station is tested every month with a real pass (P-143). The cloud recovery plan is practised every year (P-144)."
+    fails:
+      coverage: "Restoring the station server has never been tried (P-142), and there is no station incident plan to test (P-151)."
+      content: "The incident runbook was practised once, with no interval set (P-154)."
+
+  - id: PR.IP-11
+    shows: [P-039, P-054, P-055, P-061]
+    against: [P-039, P-062]
+    unit: company
+    why: "Every new employee is screened (P-054), and accounts are disabled on the day someone leaves (P-061)."
+    fails:
+      content: "The leaver checklist misses the local account on the station control server (P-062). Most job descriptions do not mention security (P-039)."
+
+  - id: PR.IP-12
+    shows: [P-105, P-109, P-110, P-111, P-113, P-115, P-117, P-120]
+    against: [P-111, P-112, P-116, P-119]
+    unit: cloud
+    why: "Weekly scan results become tickets with due dates (P-115), and critical fixes are applied within 7 days (P-109)."
+    fails:
+      coverage: "The station is not scanned (P-116), its computers are updated about twice a year (P-111), and the modem firmware has not been updated since 2023 (P-112). No fact shows it for the office network or the engineering model."
+    covered:
+      - {assets: [cloud], facts: [P-115]}
+
+  - id: PR.MA-1
+    shows: [P-103, P-109, P-110, P-111, P-113, P-114, P-146]
+    against: [P-099, P-103, P-104, P-112]
+    why: "Maintenance happens at most sites: monthly rebuilds of cloud servers (P-109), yearly service of the dish (P-114), monthly firewall updates (P-113). No site is complete. For the station, no fact shows it for the cameras, the weather sensor and the power controller. For the cloud, none shows it for the key store, the archive, the log store or the backup storage."
+    fails:
+      coverage: "The modem firmware has not been updated since 2023 (P-112)."
+      content: "At the station, changes are logged after they are made (P-103) and need no approval (P-104). USB drives carry the configuration files (P-099), and no fact shows any control over them."
+    covered:
+      - {assets: [A-04], facts: [P-114]}
+      - {assets: [A-07], facts: [P-113]}
+      - {assets: [A-08, A-09, A-12, A-14], facts: [P-109]}
+
+  - id: PR.MA-2
+    shows: [P-068, P-070, P-071, P-101, P-113]
+    against: [P-068, P-071, P-072, P-123, P-124]
+    unit: cloud
+    why: "Administrators request cloud rights for up to four hours with a reason, and the request is logged (P-068). Ground staff switch on V-07's remote access for each support session (P-071)."
+    fails:
+      coverage: "Nobody checks that V-07's account is off again (P-072), and it uses only a password (P-071). Station logs stay on the station and are overwritten after about 30 days (P-123). No fact shows it for the office or supplier-run systems."
+      content: "Cloud administrators give a reason, but no fact shows that somebody else approves the request (P-068)."
+
+  - id: PR.PT-1
+    shows: [P-022, P-122, P-123, P-125, P-126, P-130, P-171]
+    against: [P-044, P-123, P-124, P-125, P-131]
+    unit: cloud
+    why: "Logs from all cloud systems and the identity provider are kept for 400 days in a store that cannot be edited (P-122), and alert rules run on them (P-126)."
+    fails:
+      coverage: "Station logs are overwritten after about 30 days and read only during fault-finding (P-123). The modems keep none (P-124). The logs of V-10 and V-11 are looked at only when needed (P-125)."
+      content: "No fact shows a policy that says what to log and how long to keep it, and there is no list of log-keeping rules (P-044)."
+
+  - id: PR.PT-2
+    shows: [P-052, P-097]
+    against: [P-052, P-099, P-141]
+    why: "USB storage is blocked on laptops and workstations (P-097). That is not the whole office."
+    fails:
+      coverage: "Ground staff move files between the station server and the modems on USB drives about once a month (P-099). No fact shows any check on those drives, or any rule for the external disk in the rack (P-141)."
+    out: [hosted]
+    covered:
+      - {assets: [A-11, A-17], facts: [P-097]}
+
+  - id: PR.PT-3
+    shows: [P-085, P-087, P-092, P-107]
+    against: [P-086, P-108]
+    why: "Cloud servers are built without unused services, following a checklist that is reviewed every year (P-107). This does not cover the whole cloud: no fact shows it for the key store, the archive, the log store or the backup storage."
+    fails:
+      coverage: "Nobody has reviewed which services run on the station control server and the front-end computer (P-108). No fact shows it for the office."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-14], facts: [P-107]}
+
+  - id: PR.PT-4
+    shows: [P-016, P-017, P-018, P-029, P-070, P-084, P-085, P-087, P-088, P-089, P-091, P-092, P-093]
+    against: [P-020, P-023, P-086, P-090, P-132]
+    unit: cloud
+    why: "All connections to cloud systems are encrypted (P-093), and only listed connections between cloud accounts are allowed (P-087)."
+    fails:
+      coverage: "The station network is not divided (P-086), does not block unknown devices (P-090) and is not monitored (P-132). Links to AO-1 are not encrypted (P-020)."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-13, A-14], facts: [P-087, P-093]}
+      - {assets: [A-11, A-22], facts: [P-088]}
+
+  - id: PR.PT-5
+    shows: [P-011, P-026, P-027, P-029, P-091, P-136, P-143, P-144, P-146, P-147]
+    against: [P-027, P-138, P-142, P-145]
+    unit: A-21
+    why: "Commanding can move to the backup station in about 4 hours, and this is tested every month (P-143). The station has a second data link (P-029) and its own power (P-146)."
+    fails:
+      coverage: "There is no spare modem or front-end computer, and a replacement takes about 14 weeks (P-145). No fact shows a fallback for the identity provider or the key store."
+      content: "The station has no target to measure its fallback against (P-138), and the backup brings down only about a third of the imagery (P-027)."
+    covered:
+      - {assets: [A-11], facts: [P-147]}
+      - {assets: [A-14], facts: [P-091]}
+
+  # ---------------------------------------------------------------- Detect
+  - id: DE.AE-1
+    shows: [P-049, P-087, P-129]
+    against: [P-132]
+    why: "Parts exist as by-products: a data-flow diagram (P-049), a list of allowed connections between cloud accounts (P-087) and limits for telemetry (P-129). No fact shows a record of what normal network traffic looks like at any site."
+    fails:
+      coverage: "Nobody has recorded what normal traffic at the station looks like (P-132)."
+      content: "The diagram and the list show what may connect. They do not show normal operation."
+
+  - id: DE.AE-2
+    shows: [P-126, P-130, P-155]
+    against: [P-123, P-128, P-131, P-156]
+    unit: cloud
+    why: "The IT and Security Lead handles the alerts from all cloud systems and the identity provider (P-126), and every security incident gets a written review (P-155)."
+    fails:
+      coverage: "Station logs are read only during fault-finding (P-123). Nobody is asked to look at the count of rejected commands (P-131)."
+      content: "The company has no forensic skills to work out an attacker's methods (P-156). Alerts wait until the next working day (P-128)."
+
+  - id: DE.AE-3
+    shows: [P-122, P-126, P-130]
+    against: [P-123, P-124, P-125, P-134]
+    also: [P-133, P-168, P-171]
+    unit: cloud
+    why: "Logs from all cloud systems and the identity provider go to one store (P-122), and about 25 rules run across them (P-126)."
+    fails:
+      coverage: "Station logs (P-124) and the logs of V-10 and V-11 (P-125) do not reach the store. Nobody compares the station's time with the cloud's (P-134), so events from the two would be hard to put in order. No fact shows that office devices or door entries do."
+    covered:
+      - {assets: [cloud, A-15], facts: [P-122, P-126]}
+
+  - id: DE.AE-4
+    shows: [P-129, P-155]
+    against: [P-131]
+    why: "A written review follows every outage, satellite fault and security incident (P-155). No fact shows a way to judge what an event affects when it is detected."
+    fails:
+      content: "No fact mentions impact, for the ground systems or for the satellites behind them."
+
+  - id: DE.AE-5
+    shows: [P-126, P-129, P-170]
+    against: [P-131, P-132]
+    unit: cloud
+    why: "About 25 alert rules run on the logs of all cloud systems (P-126). Telemetry has limits that page the on-call controller (P-129)."
+    fails:
+      coverage: "The count of rejected commands has no alarm limit (P-131). At the station only temperature, smoke and power have one (P-170). No fact shows thresholds for the office."
+    covered:
+      - {assets: [A-09, A-10, A-12, A-13, A-14, A-15, A-19, A-20], facts: [P-126]}
+
+  - id: DE.CM-1
+    shows: [P-022, P-088, P-091, P-126]
+    against: [P-022, P-023, P-132]
+    why: "Alert rules look for unusual sign-ins and administrator changes in the logs (P-126), and the portal has traffic filtering (P-091). No fact shows that network traffic itself is monitored at any whole site."
+    fails:
+      coverage: "Traffic at the station is not monitored (P-132). No fact shows it for the office."
+      content: "IR 8401 includes the radio link. Signal quality is looked at only after a failed pass (P-022), and nothing watches for interference (P-023)."
+
+  - id: DE.CM-2
+    shows: [P-168, P-170, P-171]
+    against: [P-023, P-169]
+    unit: station
+    why: "A guard is on site at all hours, cameras record for 30 days, and the visitor register is checked every month (P-168)."
+    fails:
+      coverage: "Office door entries are logged (P-171), but no fact shows that anyone looks at them."
+      content: "No fact shows who enters the station equipment room (P-169). IR 8401 also asks for the radio environment to be watched, and nothing does that (P-023)."
+    out: [hosted]
+    covered:
+      - {assets: [A-25], facts: [P-168]}
+
+  - id: DE.CM-3
+    shows: [P-068, P-122, P-126, P-130, P-171]
+    against: [P-069, P-123, P-125]
+    unit: cloud
+    why: "Sign-ins and administrator changes in all cloud systems are logged and checked by alert rules (P-122, P-126). Mission control records who sent each command (P-130)."
+    fails:
+      coverage: "The shared station account hides who did what (P-069), and station logs are read only during fault-finding (P-123). The logs of V-10 and V-11 are looked at only when needed (P-125)."
+    covered:
+      - {assets: [cloud, A-15], facts: [P-122, P-126]}
+
+  - id: DE.CM-4
+    shows: [P-105, P-118]
+    against: [P-119]
+    why: "Laptops and workstations run endpoint protection that reports to the IT and Security Lead (P-118). That is not the whole office."
+    fails:
+      coverage: "The station control server has no malware protection (P-119). No fact shows detection on cloud servers or in email. The build pipeline looks for known vulnerabilities in libraries, not for malicious code (P-105)."
+    covered:
+      - {assets: [A-11, A-17], facts: [P-118]}
+
+  - id: DE.CM-5
+    shows: []
+    against: [P-119]
+    also: [P-118]
+    why: "No fact mentions mobile code, such as scripts and macros. Endpoint protection on laptops may catch malicious ones (P-118), but the profile does not say so. The station control server has no protection at all (P-119)."
+
+  - id: DE.CM-6
+    shows: [P-125, P-163, P-165]
+    against: [P-072, P-125]
+    why: "Acme Orbital can ask V-02 for access logs (P-163) and look at the logs of V-10 and V-11 when needed (P-125). No fact shows anyone doing this regularly for any supplier."
+    fails:
+      coverage: "Nobody checks that V-07's account is off after a support session (P-072). No fact shows monitoring of what V-01, V-02 or V-06 do."
+      content: "Audit reports are read once a year (P-165). They describe a supplier's controls, not its activity."
+
+  - id: DE.CM-7
+    shows: [P-047, P-089, P-102, P-118, P-126, P-168]
+    against: [P-072, P-090, P-108, P-132]
+    unit: cloud
+    why: "Alert rules cover unusual sign-ins in all cloud systems (P-126), and a daily job reports differences from the defined configuration (P-102)."
+    fails:
+      coverage: "At the station nothing detects an unknown device (P-090), traffic is not monitored (P-132), and nobody has reviewed which services run (P-108). No fact shows it for most supplier-run services."
+    covered:
+      - {assets: [cloud], facts: [P-102, P-126]}
+      - {assets: [A-11, A-17], facts: [P-047]}
+      - {assets: [A-22], facts: [P-089]}
+
+  - id: DE.CM-8
+    shows: [P-115, P-117]
+    against: [P-116]
+    unit: cloud
+    why: "An automated scan covers all cloud systems every week, and its results become tickets (P-115)."
+    fails:
+      coverage: "Station systems are not scanned (P-116). No fact shows scans of the office or the supplier-run services."
+    covered:
+      - {assets: [cloud], facts: [P-115]}
+
+  - id: DE.DP-1
+    shows: [P-037, P-039, P-121, P-126, P-129, P-130]
+    against: [P-038, P-123, P-128, P-131]
+    unit: cloud
+    why: "The IT and Security Lead handles the alerts of all cloud systems (P-126), and security duties are in the job description (P-039)."
+    fails:
+      coverage: "Nobody is asked to check the count of rejected commands (P-131). No fact names anyone for detection at the station, where logs are read only during fault-finding (P-123)."
+      content: "No deputy is named (P-038), and nobody handles alerts at night or on weekends (P-128)."
+
+  - id: DE.DP-2
+    shows: []
+    against: [P-044, P-123]
+    also: [P-122, P-125]
+    why: "There is no list of the log-keeping rules that apply (P-044), so no fact shows that detection is checked against any requirement. Logs are kept for 400 days in the cloud (P-122), 180 days at two suppliers (P-125) and about 30 days at the station (P-123), and no fact says why."
+
+  - id: DE.DP-3
+    shows: [P-088, P-127, P-170]
+    against: [P-116, P-127]
+    why: "An alert rule is tested when it is written (P-127), and the station's temperature, smoke and power alarms are tested every 3 months (P-170). Neither covers a whole site."
+    fails:
+      coverage: "No fact shows a detection test at the station, which has never been part of a security test (P-116)."
+      content: "Alert rules are not tested again after they are written (P-127)."
+
+  - id: DE.DP-4
+    shows: [P-040, P-126, P-129, P-150, P-168, P-170]
+    against: [P-128, P-131, P-159]
+    unit: cloud
+    why: "Alerts from all cloud systems go to the IT and Security Lead (P-126), who reports open incidents to leadership every month (P-040)."
+    fails:
+      coverage: "No fact shows how a security event at the station computers would be passed on. The count of rejected commands is shown but nobody is told to act on it (P-131)."
+      content: "Security alerts page nobody at night or on weekends (P-128)."
+
+  - id: DE.DP-5
+    shows: [P-120, P-126, P-155]
+    against: [P-127, P-132]
+    why: "New alert rules are added (P-126) and incident reviews produce actions (P-155). Better detection can come out of that, but as a by-product. No fact shows a regular review of detection."
+    fails:
+      coverage: "The station has no detection to improve (P-132)."
+      content: "Existing rules are not tested again (P-127)."
+
+  # ---------------------------------------------------------------- Respond
+  - id: RS.RP-1
+    shows: [P-148, P-149, P-150, P-155]
+    against: [P-151]
+    unit: A-23
+    why: "The runbook was followed in all three recorded incidents: two email accounts and one laptop (P-149)."
+    fails:
+      coverage: "There is no response plan to follow at the ground station or for a satellite (P-151). For the other systems no incident has shown that the plan works."
+    covered:
+      - {assets: [A-17, A-23], facts: [P-148, P-149]}
+
+  - id: RS.CO-1
+    shows: [P-148, P-152, P-154, P-157]
+    against: [P-038, P-151]
+    unit: company
+    why: "The runbook gives roles, contact numbers and steps, and is reviewed every year (P-148). Leadership, operations and platform staff have practised it once (P-154)."
+    fails:
+      coverage: "No fact shows that the ground and flight software teams know their part. The runbook has no steps for a station or satellite incident (P-151)."
+      content: "Nobody is named to take over when the IT and Security Lead is away (P-038)."
+
+  - id: RS.CO-2
+    shows: [P-040, P-150, P-152, P-155]
+    against: [P-153, P-164]
+    unit: company
+    why: "The runbook has the CERT-In form and the 6-hour time limit (P-152), and the two email incidents were reported within it (P-150)."
+    fails:
+      content: "There are no criteria for telling customers or the people whose data is exposed (P-153)."
+
+  - id: RS.CO-3
+    shows: [P-040, P-152, P-157]
+    against: [P-153, P-158, P-164]
+    unit: company
+    why: "Leadership hears about open incidents every month (P-040), and the CERT-In contact details are checked every year (P-152)."
+    fails:
+      content: "The plan does not say what to tell customers and when (P-153). V-03 and V-07 do not have to report security problems (P-164)."
+
+  - id: RS.CO-4
+    shows: [P-148, P-152, P-157, P-163]
+    against: [P-153, P-156, P-164]
+    why: "The runbook has contact numbers (P-148), and V-02 must report incidents (P-163). No fact shows who coordinates with suppliers and customers during an incident, or how."
+    fails:
+      content: "Customers are not in the plan (P-153). There is no arrangement with an outside response firm (P-156)."
+
+  - id: RS.CO-5
+    shows: []
+    against: [P-159]
+    also: [P-121, P-150]
+    why: "The company exchanges no security information with other satellite companies or an industry group (P-159). It receives reports from outside (P-121) and reports incidents to CERT-In (P-150), but neither is voluntary sharing."
+
+  - id: RS.AN-1
+    shows: [P-118, P-126, P-129, P-130, P-155]
+    against: [P-123, P-128, P-131]
+    unit: cloud
+    why: "The IT and Security Lead handles the alerts of all cloud systems on working days (P-126). A controller explains every difference in the command count (P-130)."
+    fails:
+      coverage: "The station computers produce no security alerts, and their logs are read only during fault-finding (P-123). Nobody has to look at rejected commands (P-131)."
+      evidence: "No fact mentions a record of how an alert was investigated."
+
+  - id: RS.AN-2
+    shows: [P-155]
+    against: [P-151, P-153, P-156]
+    unit: cloud
+    why: "Every security incident gets a written review within 10 working days (P-155)."
+    fails:
+      content: "No fact shows that the review works out which customers, data or satellites were affected. The runbook has no step for exposed personal data (P-153), and there are no forensic skills to support it (P-156)."
+
+  - id: RS.AN-3
+    shows: []
+    against: [P-123, P-124, P-156]
+    also: [P-122]
+    why: "The company has no forensic skills and no contract with a response firm (P-156). Cloud logs would support an investigation (P-122). Station logs are gone after about 30 days (P-123), and the modems keep none (P-124)."
+
+  - id: RS.AN-4
+    shows: [P-148]
+    against: [P-151]
+    why: "The runbook is divided by type of incident: cloud, portal, email and laptop (P-148). No fact shows that incidents are put into categories when they happen."
+    fails:
+      coverage: "Incidents at the ground station or on a satellite have no category (P-151)."
+      content: "No fact mentions levels of severity."
+
+  - id: RS.AN-5
+    shows: [P-105, P-115, P-117, P-120, P-121]
+    against: [P-112, P-116, P-164]
+    unit: cloud
+    why: "Reports from outside are logged and answered (P-121), and advisories are read every week and turned into tickets (P-120)."
+    fails:
+      coverage: "Nobody follows the modem maker's notices (P-112), and V-03 and V-07 do not have to report problems in what they delivered (P-164). No fact shows it for other station, office or supplier-run systems beyond the public reporting address."
+    covered:
+      - {assets: [cloud, A-15, A-23], facts: [P-120, P-121]}
+
+  - id: RS.MI-1
+    shows: [P-061, P-071, P-148, P-149]
+    against: [P-086, P-128, P-151, P-156]
+    unit: A-23
+    why: "The runbook has steps to contain an incident (P-148) and was followed in the three recorded incidents (P-149)."
+    fails:
+      coverage: "There are no steps for the ground station or a satellite (P-151), and the station's single network makes it hard to isolate one system (P-086). For the other systems no incident has shown containment."
+    covered:
+      - {assets: [A-17, A-23], facts: [P-148, P-149]}
+
+  - id: RS.MI-2
+    shows: [P-148, P-149, P-155]
+    against: [P-142, P-145, P-151]
+    unit: A-23
+    why: "The runbook has steps to recover (P-148) and was followed in the three recorded incidents (P-149). Review actions are tracked to closure (P-155)."
+    fails:
+      coverage: "There are no steps for the ground station or a satellite (P-151). A station server has never been restored (P-142), and there is no spare modem (P-145). For the other systems no incident has shown it."
+    covered:
+      - {assets: [A-17, A-23], facts: [P-148, P-149]}
+
+  - id: RS.MI-3
+    shows: [P-105, P-109, P-110, P-111, P-113, P-115, P-117, P-120]
+    against: [P-042, P-111, P-112, P-116, P-119]
+    unit: cloud
+    why: "Scan results become tickets with due dates (P-115), and critical fixes are applied within 7 days (P-109)."
+    fails:
+      coverage: "At the station, vulnerabilities are not looked for (P-116), and the modem firmware has not been updated since 2023 (P-112)."
+      content: "A weakness that stays open cannot be recorded as accepted, because nobody is named who may accept a risk (P-042)."
+    covered:
+      - {assets: [A-08, A-09, A-12, A-14], facts: [P-109, P-115]}
+
+  - id: RS.IM-1
+    shows: [P-148, P-154, P-155]
+    against: [P-151, P-154]
+    unit: company
+    why: "Every security incident gets a written review with tracked actions (P-155), and the runbook is reviewed every year (P-148)."
+    fails:
+      content: "No fact shows that lessons from incidents or from the exercise were written into the runbook. One action from the exercise is still open (P-154)."
+
+  - id: RS.IM-2
+    shows: [P-148, P-155]
+    against: [P-151]
+    also: [P-154]
+    unit: company
+    why: "The runbook is reviewed every year, last in February 2026 (P-148)."
+    fails:
+      content: "The review has left out the ground station and the satellites (P-151)."
+
+  # ---------------------------------------------------------------- Recover
+  - id: RC.RP-1
+    shows: [P-136, P-143, P-144, P-148, P-149]
+    against: [P-138, P-142, P-151]
+    unit: A-23
+    why: "The runbook, which has steps to recover, was followed in the three recorded incidents (P-149). Restores and the switch to the backup station are practised (P-136, P-143), but no incident has needed them."
+    fails:
+      coverage: "The station has no recovery plan for an incident (P-151), no recovery target (P-138) and a restore that has never been tried (P-142). For the cloud, only exercises show it."
+    covered:
+      - {assets: [A-17, A-23], facts: [P-148, P-149]}
+
+  - id: RC.IM-1
+    shows: [P-143, P-144, P-155]
+    against: [P-138, P-142, P-151]
+    unit: company
+    why: "The cloud recovery plan is practised every year and updated with what the team learned (P-144)."
+    fails:
+      coverage: "The plan covers loss of the main cloud region. For the station server there is no restore to learn from (P-142) and no recovery target (P-138)."
+
+  - id: RC.IM-2
+    shows: [P-137, P-144, P-155]
+    against: [P-138, P-145]
+    unit: company
+    why: "The cloud recovery plan is updated every year (P-144), and its targets are checked at every restore test (P-137)."
+    fails:
+      coverage: "No fact shows a recovery strategy for the station's own equipment. It has no target (P-138) and no spare parts for its modems (P-145)."
+
+  - id: RC.CO-1
+    shows: [P-157]
+    against: [P-158]
+    why: "Only the CEO speaks to the press and regulators (P-157). This happens when needed, with no set event or procedure."
+    fails:
+      content: "There are no prepared messages (P-158)."
+
+  - id: RC.CO-2
+    shows: []
+    against: [P-153, P-158]
+    also: [P-157]
+    why: "No fact shows any plan to win back trust after an incident. There are no prepared messages (P-158) and no rule on when to tell customers (P-153). That only the CEO speaks to the press (P-157) is about control, not repair."
+
+  - id: RC.CO-3
+    shows: [P-040, P-155]
+    against: [P-153, P-158]
+    unit: company
+    why: "Leadership gets open incidents and overdue actions every month, and the minutes are kept (P-040)."
+    fails:
+      content: "No fact shows how customers or suppliers learn about a recovery. There are no prepared messages (P-158), and the runbook does not say when to tell customers (P-153)."

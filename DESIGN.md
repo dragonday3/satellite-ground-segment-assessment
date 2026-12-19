@@ -15,6 +15,13 @@ severity:
   medium: {fill: "#EBC85E", text: "#1B2430"}
   high: {fill: "#B5531F", text: "#FFFFFF"}
   critical: {fill: "#6E0F24", text: "#FFFFFF"}
+maturity:   # level 0 to 5
+  - {fill: "#FFFFFF", text: "#1B2430"}
+  - {fill: "#E4E9EE", text: "#1B2430"}
+  - {fill: "#A9B6C3", text: "#1B2430"}
+  - {fill: "#5B6B7B", text: "#FFFFFF"}
+  - {fill: "#37444F", text: "#FFFFFF"}
+  - {fill: "#1B2430", text: "#FFFFFF"}
 type:
   family: "'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif"
   title: 18
@@ -32,7 +39,7 @@ svg:
 
 # Design
 
-One style for everything in this project that has something to look at: the system diagrams and the threat matrix now, and later the heat map and the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
+One style for everything in this project that has something to look at: the system diagrams, the threat matrix and the maturity chart now, and later the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
 
 ## Character
 
@@ -43,6 +50,7 @@ A technical document that prints well. White paper, dark ink, thin rules, one ac
 - **Ink and neutrals** do almost all the work. Text is `ink` or `muted`. Both pass WCAG AA on `paper`, `surface`, `surface-strong` and `accent-soft`.
 - **Accent** has one meaning in the diagrams: the command path. In the report it may also mark links. It is never decoration.
 - **Severity** colours mark the level of a threat, and later of a gap or a risk. They get darker from low to critical, so the order survives greyscale. A severity is always written as a word next to its colour.
+- **Maturity** levels use greys, from white for level 0 to ink for level 5. They are not severity colours, because a level is not a severity, and not the accent, which means the command path.
 
 Colour never carries a meaning alone.
 
@@ -68,6 +76,10 @@ Pages and the report use the spacing steps in `space`. Diagram positions are set
 ## Threat matrix
 
 Drawn by `build/threats.py`, with the same width, background and border as the diagrams. Every cell says its level as a word, including the empty ones. Only cells that hold a threat are filled with the level's colour.
+
+## Maturity chart
+
+Drawn by `build/controls.py`, with the same width, background and border as the diagrams. One row for each category and one square for each subcategory. The level is a number in every square, and the key gives its name.
 
 ## Print
 

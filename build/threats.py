@@ -47,6 +47,11 @@ def rate(t: dict) -> dict | None:
     return {**best, "impact": impact, "score": score, "level": level(score)}
 
 
+def anchor(tid: str, title: str) -> str:
+    """GitHub's anchor for the threat's heading."""
+    return re.sub(r"[^\w\- ]", "", f"{tid} {title}".lower()).replace(" ", "-")
+
+
 def uncovered(system: dict, threats: list) -> set:
     return {e["id"] for e in system["elements"]} - {e for t in threats for e in t.get("elements", [])}
 
@@ -170,8 +175,7 @@ def page(profile: dict, system: dict, data: dict, sparta: dict) -> str:
     tech = {x["id"]: x for x in sparta["techniques"]}
     order = sorted(live, key=lambda t: (-rated[t["id"]]["score"], -rated[t["id"]]["impact"], t["id"]))
     n, kinds = tally(threats), {k: sum(t["kind"] == k for t in live) for k in KINDS}
-    anchor = lambda t: re.sub(r"[^\w\- ]", "", f"{t['id']} {t['title']}".lower()).replace(" ", "-")  # noqa: E731
-    link = lambda t: f"[{t['id']}](#{anchor(t)})"  # noqa: E731
+    link = lambda t: f"[{t['id']}](#{anchor(t['id'], t['title'])})"  # noqa: E731
     sp = lambda t: ", ".join(f"[{i}]({tech[i]['url']}) {tech[i]['name']}" for i in t["sparta"]) or "no matching technique"  # noqa: E731
     cc = lambda t: ", ".join(f"{i} {CCSDS[i]}" for i in t["ccsds"])  # noqa: E731
 
