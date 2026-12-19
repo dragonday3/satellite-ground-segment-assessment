@@ -62,7 +62,7 @@ Each `build/test_*.py` runs by itself, for example `py -3.10 build/test_report.p
 
 ## AI assistance
 
-I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase.
+I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase. I read the report and the scoring rules, checked a sample of the citations against the official texts myself, and approved the release.
 
 ## License
 

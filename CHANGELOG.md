@@ -4,7 +4,7 @@
 
 Changes to the company profile and the scoring rules have [their own log](docs/profile-changelog.md). Commits in brackets.
 
-## 1.0.0, not released yet
+## 1.0.0, 2026-12-20
 
 ### Added
 
@@ -19,7 +19,7 @@ Changes to the company profile and the scoring rules have [their own log](docs/p
 
 ### Corrected before the release
 
-- **AI disclosure.** The README and the report said that AI helped to draft and that I checked every citation and reviewed each change. AI did far more than that. The disclosure now says what it did. Other lines that said I had opened, read or checked something now say only that it was done.
+- **AI disclosure.** The README and the report said that AI helped to draft and that I checked every citation and reviewed each change. AI did far more than that. The disclosure now says what it did and what I reviewed myself. Other lines that said I had opened, read or checked something now say only that it was done.
 - **Threats.** A review found that insiders were treated unevenly. The ratings outside the second rater's sample were corrected, and one threat became Critical (`7409c41`).
 - **Controls.** A review after the second rating lowered four levels: ID.GV-1, PR.DS-7, RS.AN-2 and RS.IM-1 (`b2f63be`).
 - **Sources.** Three sources were marked verified on thin evidence and were checked again (`7f740db`).

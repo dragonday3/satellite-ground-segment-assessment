@@ -1,11 +1,11 @@
-# Release notes for v1.0.0 (draft, not released yet)
+# Release notes for v1.0.0, 20 December 2026
 
 A cybersecurity assessment of a small satellite operator, from the company profile to a risk register and a roadmap.
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
 > "Acme Orbital" does not exist. This is not legal advice.
 
-**Start here:** the [report as PDF](https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/out/report.pdf). Its first page is a summary.
+**Start here:** the [report as PDF](https://github.com/dragonday3/satellite-ground-segment-assessment/blob/v1.0.0/out/report.pdf). Its first page is a summary.
 
 ## Key numbers
 
@@ -41,7 +41,7 @@ A cybersecurity assessment of a small satellite operator, from the company profi
 
 ## AI assistance
 
-I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase.
+I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase. I read the report and the scoring rules, checked a sample of the citations against the official texts myself, and approved the release.
 
 ## Licences
 
@@ -49,4 +49,4 @@ Code: MIT. Text and data: CC BY 4.0. SPARTA technique IDs, titles and tactics st
 
 > The Aerospace Corporation. This work is reproduced and distributed with the permission of The Aerospace Corporation.
 
-The [changelog](https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/CHANGELOG.md) lists the steps and the corrections.
+The [changelog](https://github.com/dragonday3/satellite-ground-segment-assessment/blob/v1.0.0/CHANGELOG.md) lists the steps and the corrections.
