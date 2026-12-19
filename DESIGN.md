@@ -32,7 +32,7 @@ svg:
 
 # Design
 
-One style for everything in this project that has something to look at: the system diagrams now, and later the threat matrix, the heat map and the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
+One style for everything in this project that has something to look at: the system diagrams and the threat matrix now, and later the heat map and the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
 
 ## Character
 
@@ -42,7 +42,7 @@ A technical document that prints well. White paper, dark ink, thin rules, one ac
 
 - **Ink and neutrals** do almost all the work. Text is `ink` or `muted`. Both pass WCAG AA on `paper`, `surface`, `surface-strong` and `accent-soft`.
 - **Accent** has one meaning in the diagrams: the command path. In the report it may also mark links. It is never decoration.
-- **Severity** colours are set here for the later phases and are not used yet. They get darker from low to critical, so the order survives greyscale. A severity is always written as a word next to its colour.
+- **Severity** colours mark the level of a threat, and later of a gap or a risk. They get darker from low to critical, so the order survives greyscale. A severity is always written as a word next to its colour.
 
 Colour never carries a meaning alone.
 
@@ -64,6 +64,10 @@ Pages and the report use the spacing steps in `space`. Diagram positions are set
 - **Outside party:** square corners and a grey fill.
 - Labels sit beside lines, never on them. No label may touch another label, a box or a line. `build/test_build.py` checks this.
 - Each drawing has a title and a text description for screen readers. The tables in `docs/system-model.md` give the same content as text.
+
+## Threat matrix
+
+Drawn by `build/threats.py`, with the same width, background and border as the diagrams. Every cell says its level as a word, including the empty ones. Only cells that hold a threat are filled with the level's colour.
 
 ## Print
 

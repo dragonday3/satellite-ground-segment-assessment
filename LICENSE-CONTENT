@@ -20,3 +20,17 @@ publications (SPARTA by The Aerospace Corporation, CCSDS publications, NIST
 publications, and Indian laws, rules and directions) are referenced by
 identifier and cited with their source. They are not reproduced beyond brief, cited
 quotations, and are not covered by this license.
+
+SPARTA technique IDs, titles and tactics, in data/sparta.yml, data/threats.yml,
+docs/threat-model.md and any report generated from them, are not under CC BY 4.0.
+They stay under The Aerospace Corporation's licence:
+
+  "The Aerospace Corporation. This work is reproduced and distributed with the
+  permission of The Aerospace Corporation."
+
+  "The Aerospace Corporation hereby grants you a non-exclusive, royalty-free
+  license to use SPARTA for research, development, and commercial purposes. Any
+  copy you make for such purposes is authorized provided that you reproduce
+  Aerospace's copyright designation and this license in any such copy."
+
+Source: https://sparta.aerospace.org/terms-of-service

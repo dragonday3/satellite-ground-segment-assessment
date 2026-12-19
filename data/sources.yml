@@ -38,12 +38,14 @@ sources:
         status: verified
       - claim: The v4.0.1 website lists 87 techniques, 133 sub-techniques and 90 countermeasures.
         locator: counted from home page and /countermeasures/SPARTA links
-        status: unverified
-        unverified_reason: Counted from website links, not from the STIX dataset; the threat-model phase recounts from the pinned STIX file.
+        status: verified
+      - claim: The v4.0.1 STIX dataset has the same 87 techniques and 133 sub-techniques, plus 6 techniques marked as deprecated (IMP-0001 to IMP-0006).
+        locator: attack-pattern objects in sparta_data_v4.0.1.json, counted by script; SV- threat entries left out
+        status: verified
       - claim: The exact "copyright designation" wording the licence asks copies to reproduce.
         locator: /terms-of-service
         status: unverified
-        unverified_reason: The terms page gives an attribution string and the licence text but no separate copyright line.
+        unverified_reason: The terms page gives an attribution string and the licence text but no separate copyright line, and the v4.0.1 STIX dataset has none either.
 
   - id: S-02
     title: Security Threats against Space Missions (Informational Report)

@@ -1,0 +1,163 @@
+# SPARTA technique IDs, titles and tactics used in data/threats.yml. Written by build/sparta.py from the official
+# dataset. Do not edit by hand. Only the entries used here are copied, without their descriptions.
+#
+# This file is a partial copy of SPARTA and stays under The Aerospace Corporation's licence, not CC BY 4.0.
+# The terms ask for Aerospace's copyright designation. Neither the terms page nor the dataset gives a separate
+# copyright line, so I reproduce the attribution and the licence text as they stand on the terms page.
+attribution: The Aerospace Corporation. This work is reproduced and distributed with the permission of The Aerospace Corporation.
+licence: The Aerospace Corporation hereby grants you a non-exclusive, royalty-free license to use SPARTA for research, development,
+  and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce Aerospace's copyright
+  designation and this license in any such copy.
+terms: https://sparta.aerospace.org/terms-of-service
+version: v4.0.1
+dataset: https://sparta.aerospace.org/download/STIX?f=sparta_data_v4.0.1.json
+sha256: c99e65daa091fb7494add5e70cd485c8c1661f97812a33d4183163f2d1703250
+techniques:
+- id: DE-0002
+  name: Disrupt or Deceive Downlink
+  tactic: Defense Evasion
+  url: https://sparta.aerospace.org/technique/DE-0002/
+- id: DE-0002.01
+  name: Inhibit Ground System Functionality
+  tactic: Defense Evasion
+  url: https://sparta.aerospace.org/technique/DE-0002/01/
+- id: DE-0011
+  name: Credentialed Evasion
+  tactic: Defense Evasion
+  url: https://sparta.aerospace.org/technique/DE-0011/
+- id: EX-0001.01
+  name: Command Packets
+  tactic: Execution
+  url: https://sparta.aerospace.org/technique/EX-0001/01/
+- id: EX-0012.07
+  name: Propulsion Subsystem
+  tactic: Execution
+  url: https://sparta.aerospace.org/technique/EX-0012/07/
+- id: EX-0016.01
+  name: Uplink Jamming
+  tactic: Execution
+  url: https://sparta.aerospace.org/technique/EX-0016/01/
+- id: EX-0016.02
+  name: Downlink Jamming
+  tactic: Execution
+  url: https://sparta.aerospace.org/technique/EX-0016/02/
+- id: EX-0017
+  name: Kinetic Physical Attack
+  tactic: Execution
+  url: https://sparta.aerospace.org/technique/EX-0017/
+- id: EX-0018
+  name: Non-Kinetic Physical Attack
+  tactic: Execution
+  url: https://sparta.aerospace.org/technique/EX-0018/
+- id: EXF-0003.02
+  name: Downlink Exfiltration
+  tactic: Exfiltration
+  url: https://sparta.aerospace.org/technique/EXF-0003/02/
+- id: EXF-0007
+  name: Compromised Ground System
+  tactic: Exfiltration
+  url: https://sparta.aerospace.org/technique/EXF-0007/
+- id: EXF-0009
+  name: Compromised Partner Site
+  tactic: Exfiltration
+  url: https://sparta.aerospace.org/technique/EXF-0009/
+- id: IA-0001.01
+  name: Software Dependencies & Development Tools
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0001/01/
+- id: IA-0001.02
+  name: Software Supply Chain
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0001/02/
+- id: IA-0001.03
+  name: Hardware Supply Chain
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0001/03/
+- id: IA-0003
+  name: Crosslink via Compromised Neighbor
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0003/
+- id: IA-0004.02
+  name: Receiver
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0004/02/
+- id: IA-0007.01
+  name: Compromise On-Orbit Update
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0007/01/
+- id: IA-0007.02
+  name: Malicious Commanding via Valid GS
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0007/02/
+- id: IA-0008.01
+  name: Rogue Ground Station
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0008/01/
+- id: IA-0008.03
+  name: ASAT/Counterspace Weapon
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0008/03/
+- id: IA-0009.02
+  name: Vendor
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0009/02/
+- id: IA-0009.03
+  name: User Segment
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0009/03/
+- id: IA-0011
+  name: Auxiliary Device Compromise
+  tactic: Initial Access
+  url: https://sparta.aerospace.org/technique/IA-0011/
+- id: IMP-0007
+  name: Native Functionality Abuse
+  tactic: Impact
+  url: https://sparta.aerospace.org/technique/IMP-0007/
+- id: LM-0003
+  name: Constellation Hopping via Crosslink
+  tactic: Lateral Movement
+  url: https://sparta.aerospace.org/technique/LM-0003/
+- id: LM-0006
+  name: Launch Vehicle Interface
+  tactic: Lateral Movement
+  url: https://sparta.aerospace.org/technique/LM-0006/
+- id: LM-0007
+  name: Credentialed Traversal
+  tactic: Lateral Movement
+  url: https://sparta.aerospace.org/technique/LM-0007/
+- id: PER-0002.01
+  name: Hardware Backdoor
+  tactic: Persistence
+  url: https://sparta.aerospace.org/technique/PER-0002/01/
+- id: PER-0003
+  name: Ground System Presence
+  tactic: Persistence
+  url: https://sparta.aerospace.org/technique/PER-0003/
+- id: PER-0005
+  name: Credentialed Persistence
+  tactic: Persistence
+  url: https://sparta.aerospace.org/technique/PER-0005/
+- id: RD-0002.01
+  name: Mission-Operated Ground System
+  tactic: Resource Development
+  url: https://sparta.aerospace.org/technique/RD-0002/01/
+- id: RD-0003.02
+  name: Cryptographic Keys
+  tactic: Resource Development
+  url: https://sparta.aerospace.org/technique/RD-0003/02/
+- id: REC-0003.04
+  name: Valid Credentials
+  tactic: Reconnaissance
+  url: https://sparta.aerospace.org/technique/REC-0003/04/
+- id: REC-0004
+  name: Gather Launch Information
+  tactic: Reconnaissance
+  url: https://sparta.aerospace.org/technique/REC-0004/
+- id: REC-0005.02
+  name: Downlink Intercept
+  tactic: Reconnaissance
+  url: https://sparta.aerospace.org/technique/REC-0005/02/
+- id: REC-0009
+  name: Gather Mission Information
+  tactic: Reconnaissance
+  url: https://sparta.aerospace.org/technique/REC-0009/

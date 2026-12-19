@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate the assessment data. Grows phase by phase; today it checks data/sources.yml,
-data/profile.yml, data/system.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
+data/profile.yml, data/system.yml, data/threats.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
 
 Usage:
     py -3.10 build/validate.py
@@ -132,7 +132,7 @@ BANNED = {
     "email address": re.compile(r"[\w.+-]+@[\w-]+\.\w+"),
     "exact frequency": re.compile(r"\b\d+(?:\.\d+)?\s?[kMG]Hz\b", re.I),
 }
-REF = re.compile(r"\b(?:P-\d{3}|S-\d{2}|DF-\d{2}|A-\d{2}|V-\d{2}|EXT-\d{2}|E-\d{2}|TB-\d{2}|ROLE-[A-Z]+)\b")
+REF = re.compile(r"\b(?:P-\d{3}|S-\d{2}|DF-\d{2}|A-\d{2}|V-\d{2}|EXT-\d{2}|E-\d{2}|TB-\d{2}|T-\d{3}|CASE-\d{2}|ROLE-[A-Z]+)\b")
 SITES = {"orbit", "station", "cloud", "office", "supplier"}
 PROFILE_IDS = {"segments": r"[a-z]+", "roles": r"ROLE-[A-Z]+", "suppliers": r"V-\d{2}", "external": r"EXT-\d{2}",
                "assets": r"A-\d{2}", "data_flows": r"DF-\d{2}", "facts": r"P-\d{3}"}
@@ -380,6 +380,11 @@ def validate(generated: bool = True) -> list[str]:
         errors += validate_system(profile, load("system.yml") or {})
     known = {x.get("id") for x in sources or []} | {x.get("id") for k in PROFILE_IDS for x in profile.get(k) or []}
     known |= {x.get("id") for k in ("elements", "boundaries") for x in (load("system.yml") or {}).get(k) or []}
+    if not errors:
+        import threats   # imported here because threats.py imports this module
+        data = load("threats.yml")
+        errors += threats.check(profile, load("system.yml"), data, load("sparta.yml"))
+        known |= {x["id"] for k in ("threats", "cases") for x in data[k]}
     for md in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
         errors += validate_refs(md.read_text(encoding="utf-8"), md.name, known)
     if generated and not errors:
@@ -390,13 +395,18 @@ def validate(generated: bool = True) -> list[str]:
 
 def counts() -> str:
     s, p, m = load("sources.yml")["sources"], load("profile.yml"), load("system.yml")
+    import threats
+    t = load("threats.yml")["threats"]
+    live = [x for x in t if threats.rate(x)]
     kinds = [f["kind"] for f in p["facts"]]
     return (f"{len(s)} sources, {len(p['facts'])} profile facts ({kinds.count('context')} context, "
             f"{kinds.count('control')} control), {len(p['assets'])} assets, {len(p['data_flows'])} data flows, "
             f"{len(p['suppliers'])} suppliers, {len(p['roles'])} roles\n"
             f"{len(m['elements'])} system elements, {len(m['boundaries'])} trust boundaries, "
             f"{sum(map(bool, crossings(p, m).values()))} flows cross a boundary, "
-            f"{sum(bool(f.get('command_path')) for f in m['flows'])} flows on the command path")
+            f"{sum(bool(f.get('command_path')) for f in m['flows'])} flows on the command path\n"
+            f"{len(t)} threats: {len(live)} rated ({', '.join(f'{k} {v}' for k, v in threats.tally(t).items())}), "
+            f"{len(t) - len(live)} not applicable; {len(load('sparta.yml')['techniques'])} SPARTA techniques used")
 
 
 if __name__ == "__main__":

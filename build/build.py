@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the committed outputs from the YAML data: docs/img/*.svg and docs/system-model.md.
+"""Generate the committed outputs from the YAML data: docs/img/*.svg and the pages in docs/ that say so on their first line.
 
 Usage:
     py -3.10 build/build.py            # write the files
@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 
 import diagrams
+import threats
 import validate
 
 ROOT = validate.ROOT
@@ -117,6 +118,9 @@ def outputs() -> dict:
     m = diagrams.Model(profile, system)
     out = {ROOT / "docs" / "img" / f"{n}.svg": diagrams.render(n, m) for n in diagrams.DIAGRAMS}
     out[ROOT / "docs" / "system-model.md"] = system_model(profile, system)
+    data, sparta = validate.load("threats.yml"), validate.load("sparta.yml")
+    out[ROOT / "docs" / "img" / "threat-matrix.svg"] = threats.matrix(data["threats"])
+    out[ROOT / "docs" / "threat-model.md"] = threats.page(profile, system, data, sparta)
     return out
 
 

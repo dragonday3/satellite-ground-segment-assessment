@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="479" viewBox="0 0 840 479" role="img" aria-labelledby="tm-t tm-d">
+<title id="tm-t">Threats by likelihood and impact (fictional organisation)</title>
+<desc id="tm-d">High, likelihood 4, impact 4: T-021; High, likelihood 4, impact 3: T-009, T-011, T-012, T-013, T-022; Medium, likelihood 4, impact 2: T-018; High, likelihood 3, impact 5: T-003, T-004, T-014, T-015, T-024, T-025, T-030, T-031; High, likelihood 3, impact 4: T-028, T-036; Medium, likelihood 3, impact 3: T-002; Medium, likelihood 3, impact 2: T-008, T-010, T-016, T-029, T-032, T-033, T-035; High, likelihood 2, impact 5: T-001, T-005, T-006, T-027, T-034; Medium, likelihood 2, impact 4: T-017, T-019; Medium, likelihood 2, impact 3: T-023, T-026; Low, likelihood 2, impact 2: T-020; Medium, likelihood 1, impact 5: T-007.</desc>
+<style>text{font-family:'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;font-size:12px;fill:#1B2430}.title{font-size:18px;font-weight:600}.name{font-size:13px;font-weight:600}.muted{fill:#4F5B69}</style>
+<rect x="0.5" y="0.5" width="839" height="478" fill="#FFFFFF" stroke="#C3CBD4"/>
+<text class="title" text-anchor="start"><tspan x="24" y="32">Threats by likelihood and impact</tspan></text>
+<text class="muted" text-anchor="end"><tspan x="816" y="32">Fictional organisation</tspan></text>
+<text class="muted" text-anchor="start"><tspan x="24" y="82">Likelihood</tspan></text>
+<text class="muted" text-anchor="start"><tspan x="140" y="64">Impact</tspan></text>
+<text class="name" text-anchor="start"><tspan x="140" y="82">1</tspan></text><text class="name" text-anchor="start"><tspan x="277.6" y="82">2</tspan></text><text class="name" text-anchor="start"><tspan x="415.2" y="82">3</tspan></text><text class="name" text-anchor="start"><tspan x="552.8" y="82">4</tspan></text><text class="name" text-anchor="start"><tspan x="690.4" y="82">5</tspan></text>
+<text class="name" text-anchor="start"><tspan x="24" y="112">5</tspan></text><text class="muted" text-anchor="start"><tspan x="40" y="112">Almost certain</tspan></text>
+<rect x="132" y="92" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="140" y="110" style="fill:#4F5B69;font-weight:600">Medium 5</text>
+<rect x="269.6" y="92" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="277.6" y="110" style="fill:#4F5B69;font-weight:600">High 10</text>
+<rect x="407.2" y="92" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="415.2" y="110" style="fill:#4F5B69;font-weight:600">High 15</text>
+<rect x="544.8" y="92" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="552.8" y="110" style="fill:#4F5B69;font-weight:600">Critical 20</text>
+<rect x="682.4" y="92" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="690.4" y="110" style="fill:#4F5B69;font-weight:600">Critical 25</text>
+<text class="name" text-anchor="start"><tspan x="24" y="167">4</tspan></text><text class="muted" text-anchor="start"><tspan x="40" y="167">Likely</tspan></text>
+<rect x="132" y="147" width="133.6" height="68" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="140" y="165" style="fill:#4F5B69;font-weight:600">Low 4</text>
+<rect x="269.6" y="147" width="133.6" height="68" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="277.6" y="165" style="fill:#1B2430;font-weight:600">Medium 8</text>
+<text x="277.6" y="185" style="fill:#1B2430">T-018</text>
+<rect x="407.2" y="147" width="133.6" height="68" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="415.2" y="165" style="fill:#FFFFFF;font-weight:600">High 12</text>
+<text x="415.2" y="185" style="fill:#FFFFFF">T-009</text>
+<text x="454.4" y="185" style="fill:#FFFFFF">T-011</text>
+<text x="493.6" y="185" style="fill:#FFFFFF">T-012</text>
+<text x="415.2" y="202" style="fill:#FFFFFF">T-013</text>
+<text x="454.4" y="202" style="fill:#FFFFFF">T-022</text>
+<rect x="544.8" y="147" width="133.6" height="68" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="552.8" y="165" style="fill:#FFFFFF;font-weight:600">High 16</text>
+<text x="552.8" y="185" style="fill:#FFFFFF">T-021</text>
+<rect x="682.4" y="147" width="133.6" height="68" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="690.4" y="165" style="fill:#4F5B69;font-weight:600">Critical 20</text>
+<text class="name" text-anchor="start"><tspan x="24" y="239">3</tspan></text><text class="muted" text-anchor="start"><tspan x="40" y="239">Possible</tspan></text>
+<rect x="132" y="219" width="133.6" height="85" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="140" y="237" style="fill:#4F5B69;font-weight:600">Low 3</text>
+<rect x="269.6" y="219" width="133.6" height="85" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="277.6" y="237" style="fill:#1B2430;font-weight:600">Medium 6</text>
+<text x="277.6" y="257" style="fill:#1B2430">T-008</text>
+<text x="316.8" y="257" style="fill:#1B2430">T-010</text>
+<text x="356" y="257" style="fill:#1B2430">T-016</text>
+<text x="277.6" y="274" style="fill:#1B2430">T-029</text>
+<text x="316.8" y="274" style="fill:#1B2430">T-032</text>
+<text x="356" y="274" style="fill:#1B2430">T-033</text>
+<text x="277.6" y="291" style="fill:#1B2430">T-035</text>
+<rect x="407.2" y="219" width="133.6" height="85" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="415.2" y="237" style="fill:#1B2430;font-weight:600">Medium 9</text>
+<text x="415.2" y="257" style="fill:#1B2430">T-002</text>
+<rect x="544.8" y="219" width="133.6" height="85" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="552.8" y="237" style="fill:#FFFFFF;font-weight:600">High 12</text>
+<text x="552.8" y="257" style="fill:#FFFFFF">T-028</text>
+<text x="592" y="257" style="fill:#FFFFFF">T-036</text>
+<rect x="682.4" y="219" width="133.6" height="85" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="690.4" y="237" style="fill:#FFFFFF;font-weight:600">High 15</text>
+<text x="690.4" y="257" style="fill:#FFFFFF">T-003</text>
+<text x="729.6" y="257" style="fill:#FFFFFF">T-004</text>
+<text x="768.8" y="257" style="fill:#FFFFFF">T-014</text>
+<text x="690.4" y="274" style="fill:#FFFFFF">T-015</text>
+<text x="729.6" y="274" style="fill:#FFFFFF">T-024</text>
+<text x="768.8" y="274" style="fill:#FFFFFF">T-025</text>
+<text x="690.4" y="291" style="fill:#FFFFFF">T-030</text>
+<text x="729.6" y="291" style="fill:#FFFFFF">T-031</text>
+<text class="name" text-anchor="start"><tspan x="24" y="328">2</tspan></text><text class="muted" text-anchor="start"><tspan x="40" y="328">Unlikely</tspan></text>
+<rect x="132" y="308" width="133.6" height="68" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="140" y="326" style="fill:#4F5B69;font-weight:600">Low 2</text>
+<rect x="269.6" y="308" width="133.6" height="68" rx="3" fill="#DCE8E1" stroke="#DCE8E1"/>
+<text x="277.6" y="326" style="fill:#1B2430;font-weight:600">Low 4</text>
+<text x="277.6" y="346" style="fill:#1B2430">T-020</text>
+<rect x="407.2" y="308" width="133.6" height="68" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="415.2" y="326" style="fill:#1B2430;font-weight:600">Medium 6</text>
+<text x="415.2" y="346" style="fill:#1B2430">T-023</text>
+<text x="454.4" y="346" style="fill:#1B2430">T-026</text>
+<rect x="544.8" y="308" width="133.6" height="68" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="552.8" y="326" style="fill:#1B2430;font-weight:600">Medium 8</text>
+<text x="552.8" y="346" style="fill:#1B2430">T-017</text>
+<text x="592" y="346" style="fill:#1B2430">T-019</text>
+<rect x="682.4" y="308" width="133.6" height="68" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="690.4" y="326" style="fill:#FFFFFF;font-weight:600">High 10</text>
+<text x="690.4" y="346" style="fill:#FFFFFF">T-001</text>
+<text x="729.6" y="346" style="fill:#FFFFFF">T-005</text>
+<text x="768.8" y="346" style="fill:#FFFFFF">T-006</text>
+<text x="690.4" y="363" style="fill:#FFFFFF">T-027</text>
+<text x="729.6" y="363" style="fill:#FFFFFF">T-034</text>
+<text class="name" text-anchor="start"><tspan x="24" y="400">1</tspan></text><text class="muted" text-anchor="start"><tspan x="40" y="400">Rare</tspan></text>
+<rect x="132" y="380" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="140" y="398" style="fill:#4F5B69;font-weight:600">Low 1</text>
+<rect x="269.6" y="380" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="277.6" y="398" style="fill:#4F5B69;font-weight:600">Low 2</text>
+<rect x="407.2" y="380" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="415.2" y="398" style="fill:#4F5B69;font-weight:600">Low 3</text>
+<rect x="544.8" y="380" width="133.6" height="51" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="552.8" y="398" style="fill:#4F5B69;font-weight:600">Low 4</text>
+<rect x="682.4" y="380" width="133.6" height="51" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="690.4" y="398" style="fill:#1B2430;font-weight:600">Medium 5</text>
+<text x="690.4" y="418" style="fill:#1B2430">T-007</text>
+<text class="muted" text-anchor="start"><tspan x="24" y="453">Number of threats: Critical 0, High 21, Medium 14, Low 1. Grey cells hold no threat.</tspan></text>
+</svg>
