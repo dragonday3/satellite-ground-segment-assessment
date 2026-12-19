@@ -20,6 +20,46 @@ def errs(**change):
     return validate.validate_sources([s])
 
 
+def perrs(change):
+    """Errors after one change to a copy of the real profile."""
+    p = copy.deepcopy(validate.load("profile.yml"))
+    change(p)
+    return validate.validate_profile(p)
+
+
+def test_profile():
+    control = next(i for i, f in enumerate(validate.load("profile.yml")["facts"]) if f["kind"] == "control" and f["who"])
+    fact = lambda **kw: perrs(lambda p: p["facts"][control].update(kw))  # noqa: E731
+    assert fact() == []
+    assert len(fact(what="Maps to REC-0001.")) == 1               # SPARTA technique
+    assert len(fact(what="Maps to PR.AC-1.")) == 1                # NIST subcategory
+    assert len(fact(what="Maturity is 2.")) == 1                  # rating
+    assert fact(severity="High")                                  # extra field
+    assert len(fact(who=[])) == 1                                 # nobody assigned, yet done
+    assert len(fact(how_often="not done")) == 1                   # assigned, yet not done
+    assert fact(who=["ROLE-NOPE"])
+    assert fact(assets=["A-99"])
+    for bad in ("critical risk", "Rated 2/5", "level 2", "spoofing", "an attacker", "NIST IR 8401", "AC-2", "a@example.com",
+                "2045.5 MHz", "Risk: high", "High-risk", "Priority 1", "scored 2/5", "adversary", "rec-0001", "IR 8401",
+                "CVE-2024-1234", "see P-999", "see S-01"):
+        assert len(fact(what=bad)) == 1, bad
+    assert perrs(lambda p: p.update(threats=[{"id": "x"}]))       # unexpected section
+    assert perrs(lambda p: p["assets"][0].update(severity="High"))
+    assert perrs(lambda p: p["meta"].update(overall="High"))
+    assert perrs(lambda p: p["company"].update(priority="High"))
+    assert fact(area="High priority")
+    assert perrs(lambda p: p["assets"][0].update(name="REC-0001 target"))
+    assert perrs(lambda p: p["data_flows"][0].update(data="threat data"))
+    assert perrs(lambda p: p["assets"][0].update(site="moon"))
+    assert len(fact(how_often="")) == 1
+    assert len(perrs(lambda p: p["facts"].append(p["facts"][0]))) == 1            # duplicate id
+    assert len(perrs(lambda p: p["company"].update(staff=99))) == 1
+    assert perrs(lambda p: p["data_flows"][0].update(to=["A-99"]))
+    assert len(perrs(lambda p: p["assets"][0].update(command_path="yes"))) == 1
+    assert validate.validate_refs("see P-999 and S-01", "x.md", {"S-01"}) == ["x.md: unknown reference P-999"]
+    assert validate.validate_refs("see ROLE-NOPE", "x.md", set())
+
+
 def test_all():
     assert errs() == []
     assert errs(url="https://example.com/x")                      # unofficial host
@@ -43,5 +83,6 @@ def test_all():
 
 
 if __name__ == "__main__":
+    test_profile()
     test_all()
     print("ok")

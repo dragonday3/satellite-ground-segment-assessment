@@ -1,16 +1,16 @@
 # Satellite Ground Segment Security Assessment: Acme Orbital (fictional)
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> "Acme Orbital" does not exist. This repository is a self-directed space-sector threat modelling and governance, risk and compliance (GRC) exercise. It is not an accredited audit, it does not certify or claim compliance with any framework, and it is not legal advice.
+> "Acme Orbital" does not exist. I wrote the company, its systems and its control gaps for this exercise, so they say nothing about any real operator. This repository is a self-directed space-sector threat modelling and governance, risk and compliance (GRC) exercise. It is not an accredited audit, it does not certify or claim compliance with any framework, and it is not legal advice.
 
 ## What this is
 
-A cybersecurity assessment of a fictional small-satellite operator: Acme Orbital, based in Ahmedabad, India, runs three Earth-observation cubesats, one ground station in Gujarat and cloud-hosted mission operations, and sells imagery to customers.
+A cybersecurity assessment of a fictional small-satellite operator: Acme Orbital, based in Ahmedabad, India, runs three Earth-observation cubesats, its own ground station in Gujarat, a rented backup ground station abroad and cloud-hosted mission operations, and sells imagery to customers.
 
 I am building it in stages:
 
 1. **Sources.** Every framework fact used here is taken from the official publication and cited with its URL, version and the date I checked it.
-2. **Operator profile.** Mission, segments, assets, data flows and the security controls Acme Orbital says it has today. I commit and tag the profile before any assessment starts, so the findings cannot quietly reshape the facts they are judged against.
+2. **Operator profile.** Mission, segments, assets, data flows and the security controls Acme Orbital says it has today. I commit and tag the profile before any assessment starts, so the findings cannot quietly reshape the facts they are judged against. The scoring scales are fixed in the same commit.
 3. **System model.** Space, ground, link and user segments, a data-flow diagram and trust boundaries.
 4. **Threat model.** Threats per system element, drawn from SPARTA (Space Attack Research and Tactic Analysis, The Aerospace Corporation) and CCSDS 350.1-G-3, *Security Threats against Space Missions*, each with an ID.
 5. **Controls assessment.** Against NIST IR 8401, *Satellite Ground Segment: Applying the Cybersecurity Framework to Satellite Command and Control*, with NIST IR 8270, *Introduction to Cybersecurity for Commercial Satellite Operations*, as background.
@@ -19,7 +19,11 @@ I am building it in stages:
 
 ## Status
 
-Work in progress. Sources are recorded in [`data/sources.yml`](data/sources.yml): each entry has its official URL, version, publication date and the date I checked it. Notes with locators and short quotes are in [`research/notes/phase1-sources/`](research/notes/phase1-sources/). Anything I could not confirm from the official text is marked unverified, with the reason. Nothing has been assessed yet.
+Work in progress. Sources are recorded in [`data/sources.yml`](data/sources.yml): each entry has its official URL, version, publication date and the date I checked it. Notes with locators and short quotes are in [`research/notes/phase1-sources/`](research/notes/phase1-sources/). Anything I could not confirm from the official text is marked unverified, with the reason.
+
+The operator profile is in [`data/profile.yml`](data/profile.yml) and the scoring method is in [`docs/methodology.md`](docs/methodology.md). Both are tagged `profile-v1`. Any later change to the profile is logged in [`docs/profile-changelog.md`](docs/profile-changelog.md). The pushed tag shows that I published the profile and the method before any assessment. It does not make the assessment independent, because I wrote both.
+
+Nothing has been assessed yet: no threats, control ratings or risks.
 
 ## How it is built
 
@@ -27,7 +31,7 @@ Documents and data only: no lab, no containers. Python 3.10 with PyYAML and Jinj
 
 ```
 py -3.10 -m pip install -r requirements.txt
-py -3.10 build/validate.py        # checks data/sources.yml: official hosts, dates, reasons for anything unverified
+py -3.10 build/validate.py        # checks the sources and the profile, and prints their counts
 py -3.10 build/test_validate.py
 ```
 

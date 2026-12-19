@@ -1,0 +1,366 @@
+# Acme Orbital operator profile, v1 (pre-assessment).
+#
+# FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. NOT A CERTIFICATION OR COMPLIANCE AUDIT.
+# Acme Orbital does not exist. I invented the company, its systems and every control described
+# here, including the controls it lacks. Nothing here describes a real operator.
+#
+# Facts (P-NNN) stand in for what an assessor would learn from interviews, document review and
+# site visits. Later files must cite them as their basis. This file was committed and tagged
+# (profile-v1) before any threat, control or risk was assessed. Later changes are logged in
+# docs/profile-changelog.md.
+#
+# kind: context = a fact about the company or a system.
+# kind: control = a security-relevant practice, stated plainly: what exists, who does it, how often.
+#   who: the accountable roles or suppliers. Their teams do the work. An empty list means nobody is assigned.
+#   how_often: "not done" means the practice does not exist.
+# assets: the assets a fact is about. An empty list means the whole company.
+# The file holds no scores, ratings, threats or framework control IDs.
+
+meta:
+  version: "1"
+  date: 2026-12-19
+  label: "Fictional organisation. Portfolio exercise. Not a certification or compliance audit."
+  fiction: "Acme Orbital and its control gaps are fictional and were written by me for this exercise."
+
+company:
+  name: Acme Orbital (fictional)
+  base: Ahmedabad, Gujarat, India
+  founded: 2020
+  staff: 35
+  teams:
+    - {name: Mission operations, staff: 6}
+    - {name: Ground segment and radio, staff: 4}
+    - {name: Spacecraft and flight software, staff: 7}
+    - {name: Platform and cloud software, staff: 5}
+    - {name: Imagery products, staff: 4}
+    - {name: Sales and customer support, staff: 3}
+    - {name: "Finance, HR and administration", staff: 3}
+    - {name: IT and security, staff: 1}
+    - {name: Leadership (CEO and CTO), staff: 2}
+
+segments:
+  - {id: space, name: Space segment}
+  - {id: link, name: Link segment}
+  - {id: ground, name: Ground segment}
+  - {id: user, name: User segment}
+  - {id: corporate, name: Corporate IT supporting the mission}
+
+roles:
+  - {id: ROLE-CEO, title: Chief Executive Officer}
+  - {id: ROLE-CTO, title: Chief Technology Officer}
+  - {id: ROLE-OPS, title: Head of Mission Operations}
+  - {id: ROLE-GND, title: Ground Segment Lead}
+  - {id: ROLE-FSW, title: Flight Software Lead}
+  - {id: ROLE-PLAT, title: Platform Lead}
+  - {id: ROLE-IMG, title: Imagery Lead}
+  - {id: ROLE-SALES, title: Customer Lead}
+  - {id: ROLE-ADMIN, title: Finance and Administration Manager}
+  - {id: ROLE-SEC, title: IT and Security Lead}
+
+suppliers:
+  - {id: V-01, name: Public cloud provider, service: "Hosting for mission control, imagery and the customer portal", location: Two regions in India}
+  - {id: V-02, name: Ground-station-as-a-service provider, service: Rented backup antenna time, location: Europe}
+  - {id: V-03, name: Satellite bus manufacturer, service: "Satellite platforms, on-board computer and base flight software", location: Outside India}
+  - {id: V-04, name: Camera payload supplier, service: Imaging payloads, location: Outside India}
+  - {id: V-05, name: Launch broker, service: Rideshare launch slots, location: Outside India}
+  - {id: V-06, name: Identity and office software provider, service: "Single sign-on, email, documents and chat", location: Software as a service}
+  - {id: V-07, name: Ground station equipment integrator, service: "Antenna, modem and station software installation and support", location: India}
+  - {id: V-08, name: Site services contractor, service: Guards and site maintenance at the ground station, location: Gujarat}
+  - {id: V-09, name: Internet provider, service: Fibre and mobile data links to the ground station, location: India}
+  - {id: V-10, name: Code hosting and build provider, service: Source code repositories and the build pipeline, location: Software as a service}
+  - {id: V-11, name: Customer records and billing provider, service: "Customer contacts, orders and invoices", location: Software as a service}
+
+external:
+  - {id: EXT-01, name: Customers}
+  - {id: EXT-02, name: Public space-surveillance data service}
+
+# site: where the asset runs (orbit, station, cloud, office, or at a supplier).
+# command_path: true when telecommands, command keys, command schedules or flight software images
+# are created in, held for use in or pass through the asset on their way to a satellite. Backup
+# copies and test copies do not count. It says where commands go. It is not a rating.
+assets:
+  - {id: A-01, name: Satellite AO-1, segment: space, site: orbit, owner: ROLE-OPS, command_path: true}
+  - {id: A-02, name: Satellite AO-2, segment: space, site: orbit, owner: ROLE-OPS, command_path: true}
+  - {id: A-03, name: Satellite AO-3, segment: space, site: orbit, owner: ROLE-OPS, command_path: true}
+  - {id: A-04, name: Ground station antennas and radio chain, segment: ground, site: station, owner: ROLE-GND, command_path: true}
+  - {id: A-05, name: Ground station modems and front-end computer, segment: ground, site: station, owner: ROLE-GND, command_path: true}
+  - {id: A-06, name: Station control server, segment: ground, site: station, owner: ROLE-GND, command_path: true}
+  - {id: A-07, name: Station network and VPN gateway, segment: ground, site: station, owner: ROLE-GND, command_path: true}
+  - {id: A-08, name: Mission control system (cloud), segment: ground, site: cloud, owner: ROLE-OPS, command_path: true}
+  - {id: A-09, name: Mission planning and flight dynamics (cloud), segment: ground, site: cloud, owner: ROLE-OPS, command_path: true}
+  - {id: A-10, name: Key store (cloud key service and offline copy), segment: ground, site: cloud, owner: ROLE-FSW, command_path: true}
+  - {id: A-11, name: Operations room workstations, segment: ground, site: office, owner: ROLE-OPS, command_path: true}
+  - {id: A-12, name: Image processing pipeline (cloud), segment: ground, site: cloud, owner: ROLE-IMG, command_path: false}
+  - {id: A-13, name: Imagery archive (cloud), segment: ground, site: cloud, owner: ROLE-IMG, command_path: false}
+  - {id: A-14, name: Customer portal and API (cloud), segment: user, site: cloud, owner: ROLE-PLAT, command_path: false}
+  - {id: A-15, name: Identity provider, segment: corporate, site: supplier, owner: ROLE-SEC, command_path: false}
+  - {id: A-16, name: Source code repositories and build pipeline, segment: corporate, site: supplier, owner: ROLE-PLAT, command_path: true}
+  - {id: A-17, name: Staff laptops, segment: corporate, site: office, owner: ROLE-SEC, command_path: true}
+  - {id: A-18, name: Satellite engineering model (bench copy of AO-2), segment: ground, site: office, owner: ROLE-FSW, command_path: false}
+  - {id: A-19, name: Central log store (cloud), segment: ground, site: cloud, owner: ROLE-SEC, command_path: false}
+  - {id: A-20, name: Backup storage (second cloud region), segment: ground, site: cloud, owner: ROLE-PLAT, command_path: false}
+  - {id: A-21, name: Rented backup ground station service, segment: ground, site: supplier, owner: ROLE-GND, command_path: true}
+  - {id: A-22, name: Office network, segment: corporate, site: office, owner: ROLE-SEC, command_path: true}
+  - {id: A-23, name: "Email, documents and chat", segment: corporate, site: supplier, owner: ROLE-SEC, command_path: false}
+  - {id: A-24, name: Customer and billing records, segment: corporate, site: supplier, owner: ROLE-SALES, command_path: false}
+  - {id: A-25, name: "Station support devices (cameras, weather sensor, power controller)", segment: ground, site: station, owner: ROLE-GND, command_path: false}
+
+# The office network (A-22) carries the sessions that start from A-11, A-17 and A-18 in the office.
+data_flows:
+  - {id: DF-01, from: [A-11], to: [A-08], data: Controller sessions and command entry, channel: "Office network and internet, encrypted web session"}
+  - {id: DF-02, from: [A-09], to: [A-08], data: Pass plans and command schedules, channel: Cloud internal network}
+  - {id: DF-03, from: [A-10], to: [A-08, A-12], data: Use of command keys and data keys, channel: Cloud internal network}
+  - {id: DF-04, from: [A-08], to: [A-06], data: Protected command files, channel: Company VPN over fibre or mobile data}
+  - {id: DF-05, from: [A-06], to: [A-05], data: Command frames, channel: Station network}
+  - {id: DF-06, from: [A-05], to: [A-04], data: Modulated command signal, channel: Station radio cabling}
+  - {id: DF-07, from: [A-04], to: [A-01, A-02, A-03], data: Telecommands, channel: S-band uplink}
+  - {id: DF-08, from: [A-01, A-02, A-03], to: [A-04], data: Telemetry, channel: S-band downlink}
+  - {id: DF-09, from: [A-01, A-02, A-03], to: [A-04], data: Imagery, channel: X-band downlink}
+  - {id: DF-10, from: [A-01, A-02, A-03], to: [A-04], data: Health beacon, channel: UHF downlink}
+  - {id: DF-11, from: [A-04], to: [A-05], data: Received signals, channel: Station radio cabling}
+  - {id: DF-12, from: [A-05], to: [A-06], data: Received telemetry and imagery frames, channel: Station network}
+  - {id: DF-13, from: [A-06], to: [A-08], data: Telemetry, channel: Company VPN over fibre or mobile data}
+  - {id: DF-14, from: [A-06], to: [A-12], data: Raw imagery, channel: Company VPN over fibre or mobile data}
+  - {id: DF-15, from: [A-08], to: [A-21], data: Protected command files for backup passes, channel: "Internet, encrypted API"}
+  - {id: DF-16, from: [A-21], to: [A-01, A-02, A-03], data: Telecommands on backup passes, channel: S-band uplink}
+  - {id: DF-17, from: [A-01, A-02, A-03], to: [A-21], data: Telemetry and imagery on backup passes, channel: S-band and X-band downlink}
+  - {id: DF-18, from: [A-21], to: [A-08, A-12], data: Telemetry and raw imagery from backup passes, channel: "Internet, encrypted API"}
+  - {id: DF-19, from: [EXT-01], to: [A-14], data: Imaging requests and account details, channel: "Internet, encrypted web session or API"}
+  - {id: DF-20, from: [A-14], to: [A-09], data: Imaging requests, channel: Cloud internal network}
+  - {id: DF-21, from: [A-12], to: [A-13], data: Finished image products, channel: Cloud internal network}
+  - {id: DF-22, from: [A-13], to: [A-14], data: Image products for delivery, channel: Cloud internal network}
+  - {id: DF-23, from: [A-14], to: [EXT-01], data: Image products, channel: "Internet, encrypted download"}
+  - {id: DF-24, from: [EXT-02], to: [A-09], data: Orbit data and close-approach warnings, channel: "Internet, encrypted web session"}
+  - {id: DF-25, from: [A-16], to: [A-08], data: "Flight software images for upload (signed for AO-2 and AO-3)", channel: "Internet, encrypted web session"}
+  - {id: DF-26, from: [A-16], to: [A-08, A-09, A-12, A-14], data: Ground software releases, channel: "Internet, encrypted deployment pipeline"}
+  - {id: DF-27, from: [A-15], to: [A-07, A-08, A-09, A-10, A-12, A-13, A-14, A-16, A-19, A-20, A-23, A-24], data: Staff sign-in decisions, channel: "Internet, encrypted web session"}
+  - {id: DF-28, from: [A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-20], to: [A-19], data: System and sign-in logs, channel: "Cloud internal network, or encrypted API for A-15"}
+  - {id: DF-29, from: [A-08, A-09, A-13, A-14], to: [A-20], data: Backups, channel: Cloud provider network between regions}
+  - {id: DF-30, from: [A-23], to: [V-03], data: Telemetry extracts for fault support, channel: "Internet, shared folder"}
+  - {id: DF-31, from: [A-14], to: [A-24], data: Customer account and order details, channel: "Internet, encrypted API"}
+  - {id: DF-32, from: [V-07], to: [A-06, A-05], data: Remote support sessions, channel: Company VPN}
+  - {id: DF-33, from: [A-17], to: [A-08], data: On-call controller sessions and command entry, channel: "Internet, encrypted web session"}
+  - {id: DF-34, from: [A-17], to: [A-06], data: Remote operation and upkeep of the station by ground staff, channel: Company VPN}
+  - {id: DF-35, from: [A-17], to: [A-16], data: Source code changes, channel: "Internet, encrypted web session"}
+  - {id: DF-36, from: [A-16], to: [A-18], data: Flight software releases for testing, channel: "Internet and office network, encrypted download"}
+  - {id: DF-37, from: [A-25], to: [A-06], data: "Weather readings, power status and alarms", channel: Station network}
+  - {id: DF-38, from: [A-16], to: [A-20], data: Nightly copy of the code repositories, channel: "Internet, encrypted API"}
+  - {id: DF-39, from: [A-11, A-17], to: [A-09], data: Review and approval of the draft schedule, channel: "Office network and internet, encrypted web session"}
+
+facts:
+  # ---------- Company and mission ----------
+  - {id: P-001, area: company, kind: context, assets: [], text: "Acme Orbital is a private company founded in 2020. It has 35 staff and one office, in Ahmedabad. The ground station is its only other site."}
+  - {id: P-002, area: company, kind: context, assets: [], text: "The company earns about INR 22 crore a year. About 80 percent comes from imagery subscriptions and 20 percent from one-off image orders."}
+  - {id: P-003, area: company, kind: context, assets: [A-14], text: "It has 62 customers: 58 in India and 4 abroad. They are mostly farm-advisory, insurance, mining and state-government users. Nine of them are individual consultants, not companies."}
+  - {id: P-004, area: company, kind: context, assets: [A-14], text: "Contracts promise delivery of a new image within 48 hours of a request in clear weather. Customers get a service credit if that is missed."}
+  - {id: P-005, area: company, kind: context, assets: [], text: "The operations room is staffed by controllers from 08:00 to 20:00 every day."}
+  - {id: P-006, area: company, kind: context, assets: [A-08, A-17], text: "An on-call rota of four controllers and three platform engineers covers all other hours. One of each is on call at a time. The on-call engineer also covers weekend days. The on-call controller works from home on a managed laptop."}
+  - {id: P-007, area: company, kind: context, assets: [A-08], text: "About half of the satellite passes fall outside operations room hours. Mission control runs those passes by itself from the approved schedule. It pages the on-call controller if a pass fails."}
+
+  # ---------- Space segment ----------
+  - {id: P-008, area: space, kind: context, assets: [A-01, A-02, A-03], text: "The fleet is three 6U cubesats in sun-synchronous low Earth orbit, launched to about 520 km. AO-1 was launched in 2023 as a demonstrator. AO-2 and AO-3 were launched together in 2025."}
+  - {id: P-009, area: space, kind: context, assets: [A-01, A-02, A-03], text: "AO-1 takes images with a ground sampling distance of 5 m. AO-2 and AO-3 take images at 3 m. Finished products are located on the ground to within about 12 m."}
+  - {id: P-010, area: space, kind: context, assets: [A-01], text: "AO-1 is past its two-year design life and still works. It produces about 15 percent of the imagery sold."}
+  - {id: P-011, area: space, kind: context, assets: [A-01, A-02, A-03], text: "The satellites have no propulsion. Each enters a safe mode by itself after 72 hours without a valid command, and waits for ground contact."}
+  - {id: P-012, area: space, kind: context, assets: [A-01, A-02, A-03], text: "The satellite platforms and base flight software come from V-03. Acme Orbital writes the payload, scheduling and command-handling software that runs on top."}
+  - {id: P-013, area: space, kind: control, assets: [A-02, A-03], what: "AO-2 and AO-3 each store two flight software images. The satellite checks the signature of a new image before using it, and returns to the previous image if the new one fails to start.", who: [ROLE-FSW], how_often: At every flight software update}
+  - {id: P-014, area: space, kind: control, assets: [A-01], what: "AO-1 checks a new flight software image with a checksum only. Its boot software, supplied by V-03, has no signature check and cannot be replaced in orbit.", who: [ROLE-FSW], how_often: At every flight software update}
+
+  # ---------- Link segment ----------
+  - {id: P-015, area: link, kind: context, assets: [A-01, A-02, A-03, A-04], text: "Commands go up in S-band. Telemetry comes down in S-band, imagery in X-band, and a short health beacon in UHF. The satellites accept commands only in S-band."}
+  - {id: P-016, area: link, kind: control, assets: [A-01, A-02, A-03, A-08], what: "Every command to every satellite carries a cryptographic authentication code and an increasing counter. The satellite rejects a command whose code is wrong or whose counter has already been used.", who: [ROLE-FSW, ROLE-OPS], how_often: On every command}
+  - {id: P-017, area: link, kind: control, assets: [A-02, A-03], what: "Commands, telemetry and imagery are encrypted on the S-band and X-band links of AO-2 and AO-3.", who: [ROLE-FSW], how_often: On every pass}
+  - {id: P-018, area: link, kind: control, assets: [A-04, A-05, A-06, A-08, A-10, A-12, A-21], what: "Telemetry and imagery from AO-2 and AO-3 stay encrypted through both ground stations and V-02's cloud storage. They are decrypted only in mission control and the image pipeline.", who: [ROLE-FSW, ROLE-PLAT], how_often: "On every pass"}
+  - {id: P-019, area: link, kind: context, assets: [A-01, A-04, A-05, A-06, A-21], text: "Telemetry and imagery from AO-1 can be read at both ground stations and in V-02's cloud storage, because AO-1 sends them unencrypted."}
+  - {id: P-020, area: link, kind: control, assets: [A-01], what: "Commands, telemetry and imagery on AO-1 are not encrypted on the radio links. Its on-board computer has no spare capacity for it.", who: [], how_often: not done}
+  - {id: P-021, area: link, kind: context, assets: [A-01, A-02, A-03], text: "The UHF beacon of all three satellites is unencrypted. It carries battery voltage, temperature and mode, and its format is published."}
+  - {id: P-022, area: link, kind: control, assets: [A-04, A-05], what: "Signal strength and error rate are recorded for each pass. Ground staff look at them when a pass fails or loses data.", who: [ROLE-GND], how_often: "Recorded every pass, looked at after a failed pass"}
+  - {id: P-023, area: link, kind: control, assets: [A-04], what: "The station has no equipment or service that watches the radio spectrum for interfering signals.", who: [], how_often: not done}
+
+  # ---------- Ground station ----------
+  - {id: P-024, area: ground, kind: context, assets: [A-04, A-05, A-06, A-07], text: "The company's own ground station is on leased land in rural Gujarat, about 45 km from the office. It has one 3.7 m dish for S-band and X-band and one UHF antenna."}
+  - {id: P-025, area: ground, kind: context, assets: [A-04, A-06], text: "The station runs without Acme Orbital staff on site. It is operated remotely from the office. Ground staff visit about twice a week."}
+  - {id: P-026, area: ground, kind: context, assets: [A-04, A-21], text: "The company's own station handles about 85 percent of passes. The rented backup station in Europe (V-02) handles the rest, mainly extra imagery downloads."}
+  - {id: P-027, area: ground, kind: context, assets: [A-21], text: "The contract with V-02 allows up to six passes a day. That is enough to command all three satellites, and to bring down about a third of the normal amount of imagery."}
+  - {id: P-028, area: ground, kind: context, assets: [A-05, A-06], text: "The modems, front-end computer and station control server were installed by V-07 in 2022 and 2023. The station control software is a commercial product supported by V-07."}
+  - {id: P-029, area: ground, kind: context, assets: [A-07], text: "The station connects to the cloud over a fibre line, with a mobile data link as standby. The switch between them is automatic."}
+  - {id: P-030, area: ground, kind: context, assets: [A-21], text: "Telemetry and imagery received by V-02 pass through V-02's cloud storage in Europe. V-02 deletes them after 7 days."}
+
+  # ---------- Cloud and user segment ----------
+  - {id: P-031, area: cloud, kind: context, assets: [A-08, A-09, A-12, A-13, A-14, A-20], text: "Mission control, planning, image processing, the archive and the customer portal run at V-01 in a region in India. Backups go to V-01's second region in India."}
+  - {id: P-032, area: cloud, kind: context, assets: [A-08], text: "The mission control system is an open-source product that the platform team adapted. The team maintains the adaptations itself."}
+  - {id: P-033, area: user, kind: context, assets: [A-14, A-24], text: "The customer portal has about 240 user accounts. Each holds a name, work email address and phone number. Individual customers also have a billing address on file."}
+  - {id: P-034, area: user, kind: context, assets: [A-09, A-14], text: "Customers submit imaging requests in the portal or through its API. The planning system turns accepted requests into a draft schedule."}
+  - {id: P-035, area: user, kind: control, assets: [A-08, A-09], what: "A controller checks and approves the draft schedule before it is sent to mission control. Customer requests never reach a satellite without this step.", who: [ROLE-OPS], how_often: Every day}
+
+  # ---------- Governance ----------
+  - {id: P-036, area: governance, kind: control, assets: [], what: "A four-page information security policy covers the whole company. The CEO approved it, and all staff can read it on the internal site.", who: [ROLE-SEC, ROLE-CEO], how_often: "Reviewed every year, last in April 2026"}
+  - {id: P-037, area: governance, kind: control, assets: [], what: "One full-time IT and Security Lead reports to the CTO. About half of the role's time goes to IT support.", who: [ROLE-SEC], how_often: Continuous}
+  - {id: P-038, area: governance, kind: control, assets: [], what: "No deputy is named for the IT and Security Lead.", who: [], how_often: not done}
+  - {id: P-039, area: governance, kind: control, assets: [], what: "Security duties are written into the job descriptions of the IT and Security Lead, the Platform Lead and the Head of Mission Operations. Other job descriptions do not mention security.", who: [ROLE-ADMIN], how_often: Updated when a role changes}
+  - {id: P-040, area: governance, kind: control, assets: [], what: "Security is a standing item in the monthly leadership meeting. The IT and Security Lead reports open incidents, test findings and overdue actions, and the minutes are kept.", who: [ROLE-SEC, ROLE-CEO], how_often: Every month}
+  - {id: P-041, area: governance, kind: control, assets: [], what: "A company risk register in a spreadsheet has 14 entries on launch, finance, satellite health, staffing and cyber security. The two cyber security entries are a portal outage and a laptop theft.", who: [ROLE-CTO], how_often: Reviewed every quarter}
+  - {id: P-042, area: governance, kind: control, assets: [], what: "The company has not written down how much risk it is willing to accept, or who may accept it.", who: [], how_often: not done}
+  - {id: P-043, area: governance, kind: control, assets: [], what: "Licence and authorisation renewal dates are kept in a shared calendar.", who: [ROLE-ADMIN], how_often: Calendar checked every month}
+  - {id: P-044, area: governance, kind: control, assets: [], what: "There is no list of the security, privacy and log-keeping rules that apply to the company.", who: [], how_often: not done}
+  - {id: P-045, area: governance, kind: control, assets: [A-01, A-02, A-03, A-04, A-08, A-13, A-14, A-21], what: "A one-page document lists the services the mission depends on, in order of importance: satellite safety, commanding, imagery download, customer delivery. It names the supplier behind each.", who: [ROLE-OPS], how_often: "Reviewed every year, last in March 2026"}
+
+  # ---------- Assets ----------
+  - {id: P-046, area: assets, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "Every cloud resource carries an owner tag and a purpose tag. Deployment fails without them, and the list of resources is exported automatically.", who: [ROLE-PLAT], how_often: "Enforced at every deployment, exported daily"}
+  - {id: P-047, area: assets, kind: control, assets: [A-11, A-17], what: "All laptops and operations room workstations are enrolled in device management, which keeps a current list of devices and installed software.", who: [ROLE-SEC], how_often: Continuous}
+  - {id: P-048, area: assets, kind: control, assets: [A-04, A-05, A-06, A-07], what: "Ground station equipment is listed in a spreadsheet with model and serial number. The list does not record software or firmware versions.", who: [ROLE-GND], how_often: "Updated by hand with no fixed interval, last in November 2025"}
+  - {id: P-049, area: assets, kind: control, assets: [A-04, A-05, A-06, A-07, A-08, A-21], what: "A diagram shows how data moves between the satellites, both ground stations and the cloud.", who: [ROLE-PLAT, ROLE-GND], how_often: "Updated when a connection between sites changes, last in September 2026"}
+  - {id: P-050, area: assets, kind: control, assets: [A-13, A-23, A-24], what: "There are no data classification labels. Staff rely on the contract to know whether an image is confidential to a customer.", who: [], how_often: not done}
+  - {id: P-051, area: assets, kind: control, assets: [A-11, A-17], what: "Retired laptops and workstations are wiped through device management and the wipe is recorded.", who: [ROLE-SEC], how_often: At every retirement}
+  - {id: P-052, area: assets, kind: control, assets: [A-05, A-06], what: "Disks removed from station computers are kept in a locked cabinet at the office.", who: [ROLE-GND], how_often: When a disk is replaced}
+  - {id: P-053, area: assets, kind: control, assets: [A-05, A-06], what: "There is no procedure for wiping or destroying disks from station computers.", who: [], how_often: not done}
+
+  # ---------- People ----------
+  - {id: P-054, area: people, kind: control, assets: [], what: "An outside agency verifies identity, past employment and criminal record for every new employee before the first day.", who: [ROLE-ADMIN], how_often: At every hire}
+  - {id: P-055, area: people, kind: control, assets: [], what: "All staff take a one-hour online security course when they join and once a year after that. In 2026, 33 of 35 completed it.", who: [ROLE-SEC], how_often: "At joining, then every year"}
+  - {id: P-056, area: people, kind: control, assets: [A-08, A-11, A-17], what: "Only certified controllers may send commands. Certification includes a supervised simulator session and a written test on command rules, and it lapses after 12 months.", who: [ROLE-OPS], how_often: Every year for each controller}
+  - {id: P-057, area: people, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "The three cloud administrators complete V-01's security course for administrators, and the certificates are kept on file.", who: [ROLE-PLAT], how_often: "Every year"}
+  - {id: P-058, area: people, kind: control, assets: [], what: "The IT and Security Lead gives the CEO, the CTO and the team leads a one-hour briefing on their security duties.", who: [ROLE-SEC], how_often: "Every year, last in January 2026"}
+  - {id: P-059, area: people, kind: control, assets: [A-04, A-05, A-06, A-07, A-25], what: "The company gives no security instructions to the guards from V-08 or the support engineers from V-07.", who: [], how_often: not done}
+  - {id: P-060, area: people, kind: control, assets: [A-04, A-05, A-06, A-07], what: "Ground staff have had no training in securing the station equipment. V-07 trained them to operate it in 2023.", who: [], how_often: not done}
+  - {id: P-061, area: people, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-17, A-19, A-20, A-23, A-24], what: "When someone leaves, HR raises a ticket and the person's single sign-on account is disabled the same day. The checklist covers laptops, badges and cloud access.", who: [ROLE-ADMIN, ROLE-SEC], how_often: At every departure}
+  - {id: P-062, area: people, kind: control, assets: [A-06], what: "The leaver checklist does not mention the local account on the station control server.", who: [], how_often: not done}
+
+  # ---------- Access ----------
+  - {id: P-063, area: access, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-15, A-16, A-19, A-20, A-23, A-24], what: "Staff reach all cloud systems, source code, office software and customer records through single sign-on with a second factor. Controllers and administrators must use a hardware security key. Others use a phone app.", who: [ROLE-SEC], how_often: At every sign-in}
+  - {id: P-064, area: access, kind: control, assets: [A-08], what: "The mission control system has separate viewer, controller and administrator roles. Six people hold the controller role and two hold the administrator role.", who: [ROLE-OPS], how_often: Continuous}
+  - {id: P-065, area: access, kind: control, assets: [A-08], what: "Commands on a hazardous list, such as transmitter off or software upload, need approval from a second certified controller. The system enforces it.", who: [ROLE-OPS], how_often: On every hazardous command}
+  - {id: P-066, area: access, kind: control, assets: [A-08, A-17], what: "Hazardous commands are planned only for passes during operations room hours. In a satellite emergency at night, the on-call controller phones a second certified controller, who approves from a managed laptop.", who: [ROLE-OPS], how_often: "On every hazardous command"}
+  - {id: P-067, area: access, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-16], what: "System owners review who has access to mission control, the cloud accounts and the code repositories, and remove what is not needed. The review is recorded in a ticket.", who: [ROLE-PLAT, ROLE-OPS], how_often: Every quarter}
+  - {id: P-068, area: access, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "Three people can become cloud administrator. They request it for up to 4 hours at a time and give a reason, and the request is logged.", who: [ROLE-PLAT], how_often: At every use}
+  - {id: P-069, area: access, kind: control, assets: [A-06], what: "The four ground staff share one local administrator account on the station control server. The password was last changed in August 2025.", who: [ROLE-GND], how_often: Password changed with no fixed interval}
+  - {id: P-070, area: access, kind: control, assets: [A-05, A-06, A-07], what: "Remote access to the station is only possible through the company VPN, which uses single sign-on with a second factor for staff.", who: [ROLE-SEC], how_often: At every connection}
+  - {id: P-071, area: access, kind: control, assets: [A-05, A-06, A-07], what: "V-07 can connect remotely for support only after ground staff switch on its VPN account, which uses a password. Ground staff switch it off when the work is finished.", who: [ROLE-GND], how_often: "At each support session, about 5 times a year"}
+  - {id: P-072, area: access, kind: control, assets: [A-05, A-06, A-07], what: "Nobody checks that V-07's VPN account has been switched off after a support session.", who: [], how_often: not done}
+  - {id: P-073, area: access, kind: control, assets: [A-08, A-21], what: "Mission control uses an access token to book passes and send command files to V-02. The token is kept in the cloud secrets service.", who: [ROLE-PLAT], how_often: Token replaced every year}
+  - {id: P-074, area: access, kind: control, assets: [A-14], what: "Customers sign in to the portal with an email address and password. A second factor is offered but not required. About a quarter of users have turned it on.", who: [ROLE-PLAT], how_often: At every sign-in}
+  - {id: P-075, area: access, kind: control, assets: [A-14], what: "Customer API keys do not expire. Customers can delete and recreate them in the portal.", who: [ROLE-PLAT], how_often: When a customer chooses to}
+  - {id: P-076, area: access, kind: control, assets: [A-24], what: "Customer and billing records are open only to the six people in the sales and finance teams. The Customer Lead checks the list of users.", who: [ROLE-SALES], how_often: "Every 6 months"}
+  - {id: P-077, area: access, kind: control, assets: [A-05], what: "V-07 replaced the default passwords on the modems and the front-end computer when it installed them. Ground staff keep the new ones in the company password manager.", who: [V-07, ROLE-GND], how_often: "Once, at installation"}
+
+  # ---------- Command keys ----------
+  - {id: P-078, area: keys, kind: control, assets: [A-08, A-10, A-12], what: "Command keys and data keys are held in V-01's hardware-backed key service. Mission control and the image pipeline can ask the service to use a key. The service does not let any person or system read one out.", who: [ROLE-FSW, ROLE-PLAT], how_often: Continuous}
+  - {id: P-079, area: keys, kind: control, assets: [A-10], what: "An offline copy of the keys is in a sealed envelope in the office safe. Opening the safe takes two people. The seal is checked and recorded.", who: [ROLE-CTO, ROLE-FSW], how_often: Seal checked every 6 months}
+  - {id: P-080, area: keys, kind: control, assets: [A-10], what: "Two people create new keys together on a computer that is never connected to a network. They load the keys into the key service, replace the copy in the safe and erase the computer.", who: [ROLE-CTO, ROLE-FSW], how_often: "Each time keys are created, last in 2025"}
+  - {id: P-081, area: keys, kind: control, assets: [A-02, A-03, A-10], what: "AO-2 and AO-3 can accept new command keys in orbit. This was tested once on each satellite after launch.", who: [ROLE-FSW], how_often: "Once, in 2025"}
+  - {id: P-082, area: keys, kind: control, assets: [A-02, A-03, A-10], what: "There is no schedule and no written procedure for changing command keys.", who: [], how_often: not done}
+  - {id: P-083, area: keys, kind: control, assets: [A-01, A-10], what: "The command key of AO-1 was loaded before launch and cannot be changed in orbit.", who: [], how_often: not done}
+  - {id: P-084, area: keys, kind: control, assets: [A-06, A-08, A-10, A-21], what: "Commands are authenticated, and encrypted for AO-2 and AO-3, before they leave mission control. Neither the company's own station nor V-02 ever holds a key.", who: [ROLE-OPS], how_often: On every pass}
+
+  # ---------- Networks ----------
+  - {id: P-085, area: network, kind: control, assets: [A-07], what: "A firewall at the station blocks all incoming connections except the company VPN. Its rules are kept in version control.", who: [ROLE-SEC], how_often: "Continuous, rules reviewed every year"}
+  - {id: P-086, area: network, kind: control, assets: [A-05, A-06, A-07, A-25], what: "The station has one internal network. The control server, modems, cameras, weather sensor and power controller all share it, with nothing separating them.", who: [], how_often: not done}
+  - {id: P-087, area: network, kind: control, assets: [A-08, A-09, A-12, A-13, A-14], what: "Mission systems, the customer portal and test systems run in separate cloud accounts. Only listed connections between them are allowed, and they are defined in code.", who: [ROLE-PLAT], how_often: Enforced at every deployment}
+  - {id: P-088, area: network, kind: control, assets: [A-11, A-22], what: "The operations room has its own network segment. Office and guest wireless networks cannot reach it.", who: [ROLE-SEC], how_often: "Continuous, tested every year"}
+  - {id: P-089, area: network, kind: control, assets: [A-22], what: "Only devices enrolled in device management, and the satellite engineering model, can join the office network. Other devices can only use the guest network.", who: [ROLE-SEC], how_often: "At every connection"}
+  - {id: P-090, area: network, kind: control, assets: [A-07], what: "Nothing detects or blocks an unknown device that is plugged into the station network.", who: [], how_often: not done}
+  - {id: P-091, area: network, kind: control, assets: [A-14], what: "The portal runs behind V-01's traffic filtering and adds servers when load rises. The platform team runs a load test.", who: [ROLE-PLAT], how_often: "Continuous, load tested every year"}
+  - {id: P-092, area: network, kind: control, assets: [A-08, A-09], what: "Mission control and planning can be reached only after a sign-in check at the edge of the cloud network. They have no public page or API.", who: [ROLE-PLAT], how_often: "Continuous"}
+
+  # ---------- Data protection ----------
+  - {id: P-093, area: data, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "All cloud storage and backups are encrypted, and all connections to cloud systems are encrypted.", who: [ROLE-PLAT], how_often: Continuous}
+  - {id: P-094, area: data, kind: control, assets: [A-11, A-17], what: "Laptops and operations room workstations have full-disk encryption, enforced by device management.", who: [ROLE-SEC], how_often: Continuous}
+  - {id: P-095, area: data, kind: control, assets: [A-06], what: "The disk of the station control server is not encrypted.", who: [], how_often: not done}
+  - {id: P-096, area: data, kind: control, assets: [A-12, A-13], what: "The pipeline computes a checksum when raw imagery arrives and checks it again before a product is delivered.", who: [ROLE-IMG], how_often: On every image}
+  - {id: P-097, area: data, kind: control, assets: [A-11, A-17], what: "Device management blocks USB storage on laptops and operations room workstations.", who: [ROLE-SEC], how_often: Continuous}
+  - {id: P-098, area: data, kind: control, assets: [A-23], what: "Outgoing email and shared folders are not checked for confidential data.", who: [], how_often: not done}
+  - {id: P-099, area: data, kind: control, assets: [A-05, A-06], what: "Ground staff use USB drives to move configuration files between the station control server and the modems.", who: [ROLE-GND], how_often: About once a month}
+
+  # ---------- Software and change ----------
+  - {id: P-100, area: change, kind: control, assets: [A-08, A-09, A-12, A-14, A-16], what: "Code changes to cloud systems need review by a second developer and must pass automated tests before release.", who: [ROLE-PLAT], how_often: At every change}
+  - {id: P-101, area: change, kind: control, assets: [A-01, A-02, A-03, A-16, A-18], what: "Each flight software release is reviewed by a second developer and run on the engineering model for at least 72 hours. AO-1 releases are tested with AO-1's boot software loaded on the model. Releases for AO-2 and AO-3 are signed. The CTO and the Head of Mission Operations approve every upload in writing.", who: [ROLE-FSW, ROLE-CTO, ROLE-OPS], how_often: "At every release, 2 to 4 times a year"}
+  - {id: P-102, area: change, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "Cloud configuration is defined in code. A job compares it with what is running and reports differences to the platform team.", who: [ROLE-PLAT], how_often: Every day}
+  - {id: P-103, area: change, kind: control, assets: [A-04, A-05, A-06, A-07], what: "Changes to station equipment are written in a paper logbook after they are made.", who: [ROLE-GND], how_often: After each change}
+  - {id: P-104, area: change, kind: control, assets: [A-04, A-05, A-06], what: "Changes to the antennas, modems, front-end computer and station control server do not need approval, and no reference configuration is kept to compare against.", who: [], how_often: not done}
+  - {id: P-105, area: change, kind: control, assets: [A-08, A-14, A-16], what: "The build pipeline checks third-party code libraries in mission control and the portal for known vulnerabilities, and blocks a release that has a critical one.", who: [ROLE-PLAT], how_often: At every build}
+  - {id: P-106, area: change, kind: control, assets: [A-02, A-03], what: "A list of software components is produced for each flight software release of AO-2 and AO-3. It covers Acme Orbital's own code and libraries, but not the base software from V-03.", who: [ROLE-FSW], how_often: At every release}
+  - {id: P-107, area: change, kind: control, assets: [A-08, A-09, A-12, A-14], what: "Cloud servers are built from a standard image with unused services removed. The image follows a written checklist.", who: [ROLE-PLAT], how_often: "Checklist reviewed every year"}
+  - {id: P-108, area: change, kind: control, assets: [A-05, A-06], what: "Nobody has reviewed which services run on the station control server and the front-end computer, or whether they are needed.", who: [], how_often: not done}
+
+  # ---------- Patching and testing ----------
+  - {id: P-109, area: patching, kind: control, assets: [A-08, A-09, A-12, A-14], what: "Cloud servers are rebuilt from updated images every month. Critical fixes are applied within 7 days, and the dates are recorded in tickets.", who: [ROLE-PLAT], how_often: "Every month, or within 7 days for critical fixes"}
+  - {id: P-110, area: patching, kind: control, assets: [A-11, A-17], what: "Laptops and workstations install updates automatically. Device management blocks sign-in from devices more than 14 days behind.", who: [ROLE-SEC], how_often: Continuous}
+  - {id: P-111, area: patching, kind: control, assets: [A-05, A-06], what: "Ground staff install operating system updates on the station control server and the front-end computer by hand, after V-07 confirms they are supported.", who: [ROLE-GND, V-07], how_often: "About twice a year, last in June 2026"}
+  - {id: P-112, area: patching, kind: control, assets: [A-05], what: "The modem firmware has not been updated since installation in 2023. Nobody follows the modem maker's update notices.", who: [], how_often: not done}
+  - {id: P-113, area: patching, kind: control, assets: [A-07], what: "The station firewall and VPN gateway are updated remotely, and the version is recorded in a ticket.", who: [ROLE-SEC], how_often: "Every month"}
+  - {id: P-114, area: patching, kind: control, assets: [A-04], what: "V-07 services the dish, its motors and the radio chain and leaves a written service report. Ground staff do a visual check in between.", who: [V-07, ROLE-GND], how_often: "Serviced every year, visual check every 3 months"}
+  - {id: P-115, area: patching, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "An automated vulnerability scan covers all cloud systems. Results become tickets with due dates.", who: [ROLE-SEC, ROLE-PLAT], how_often: Every week}
+  - {id: P-116, area: patching, kind: control, assets: [A-05, A-06, A-07, A-25], what: "Station systems are not scanned for vulnerabilities and have never been part of a security test.", who: [], how_often: not done}
+  - {id: P-117, area: patching, kind: control, assets: [A-14], what: "An outside firm runs a penetration test of the customer portal and API. Findings are tracked until they are fixed and retested.", who: [ROLE-SEC], how_often: "Every year, last in July 2026"}
+  - {id: P-118, area: patching, kind: control, assets: [A-11, A-17], what: "Laptops and operations room workstations run endpoint protection that reports to the IT and Security Lead.", who: [ROLE-SEC], how_often: Continuous}
+  - {id: P-119, area: patching, kind: control, assets: [A-06], what: "The station control server has no malware protection. V-07 has not approved any product for it.", who: [], how_often: not done}
+  - {id: P-120, area: patching, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-15, A-23], what: "The IT and Security Lead reads advisories from CERT-In, V-01 and V-06, and opens tickets for those that apply.", who: [ROLE-SEC], how_often: Every week}
+  - {id: P-121, area: patching, kind: control, assets: [], what: "The company website gives an address for reporting security problems. Reports are logged and answered.", who: [ROLE-SEC], how_often: "Checked every working day"}
+
+  # ---------- Logging and monitoring ----------
+  - {id: P-122, area: monitoring, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-15], what: "Logs from cloud systems and the identity provider go to a central log store in India. They are kept for 400 days and cannot be edited.", who: [ROLE-SEC, ROLE-PLAT], how_often: Continuous}
+  - {id: P-123, area: monitoring, kind: control, assets: [A-05, A-06, A-07], what: "The station control server, front-end computer and firewall keep their logs locally and overwrite them after about 30 days.", who: [ROLE-GND], how_often: "Continuous, read only during fault-finding"}
+  - {id: P-124, area: monitoring, kind: control, assets: [A-05, A-06, A-07], what: "The modems keep no logs. No station logs go to the central log store.", who: [], how_often: not done}
+  - {id: P-125, area: monitoring, kind: control, assets: [A-16, A-24], what: "V-10 and V-11 keep sign-in and change logs of their services for 180 days. These logs do not go to the central log store. The IT and Security Lead can look at them when needed.", who: [ROLE-SEC], how_often: "Looked at when needed"}
+  - {id: P-126, area: monitoring, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-15], what: "About 25 alert rules run on the central logs, for example for unusual sign-ins and administrator changes. The IT and Security Lead handles the alerts.", who: [ROLE-SEC], how_often: "Rules run continuously, alerts handled on working days"}
+  - {id: P-127, area: monitoring, kind: control, assets: [A-19], what: "Each new alert rule is tested when it is written. Rules are not tested again later.", who: [ROLE-SEC], how_often: "When a rule is added"}
+  - {id: P-128, area: monitoring, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-15], what: "Security alerts do not page anyone at night or on weekends. They wait until the next working day. The on-call engineer is paged only for outages.", who: [], how_often: not done}
+  - {id: P-129, area: monitoring, kind: control, assets: [A-01, A-02, A-03, A-08], what: "Telemetry from every pass is checked automatically against limits. Values out of range page the on-call controller at any hour.", who: [ROLE-OPS], how_often: On every pass}
+  - {id: P-130, area: monitoring, kind: control, assets: [A-01, A-02, A-03, A-08], what: "Mission control records who sent each command and when. After each pass it compares the commands sent with the number the satellite reports as accepted. A controller explains any difference in the shift log, by the next morning for night passes.", who: [ROLE-OPS], how_often: After every pass}
+  - {id: P-131, area: monitoring, kind: control, assets: [A-01, A-02, A-03, A-08], what: "Each satellite reports how many commands it has rejected. The number is shown on the telemetry screen but has no alarm limit, and nobody is asked to check it.", who: [], how_often: not done}
+  - {id: P-132, area: monitoring, kind: control, assets: [A-05, A-06, A-07], what: "Nobody has recorded what normal network traffic at the station looks like, and the traffic is not monitored.", who: [], how_often: not done}
+  - {id: P-133, area: monitoring, kind: control, assets: [A-05, A-06, A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "Station equipment takes its time from a satellite-navigation clock at the station. Cloud systems use V-01's time service.", who: [ROLE-GND, ROLE-PLAT], how_often: Continuous}
+  - {id: P-134, area: monitoring, kind: control, assets: [A-05, A-06, A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20], what: "Nobody compares the station's time with the time used by the cloud systems.", who: [], how_often: not done}
+  - {id: P-135, area: monitoring, kind: control, assets: [A-01, A-02, A-03, A-09], what: "Controllers check close-approach warnings from a public space-surveillance service for all three satellites and log the result.", who: [ROLE-OPS], how_often: Every day}
+
+  # ---------- Continuity ----------
+  - {id: P-136, area: continuity, kind: control, assets: [A-08, A-09, A-13, A-14, A-20], what: "Mission control, planning, the archive and the portal are backed up to a second region in India. A full restore is tested and timed, and the result is written up.", who: [ROLE-PLAT], how_often: "Backed up daily, restore tested twice a year"}
+  - {id: P-137, area: continuity, kind: control, assets: [A-08, A-14], what: "Written recovery targets are 4 hours for mission control and 24 hours for the portal. The last restore test met both.", who: [ROLE-OPS, ROLE-PLAT], how_often: "Checked at every restore test"}
+  - {id: P-138, area: continuity, kind: control, assets: [A-04, A-05, A-06, A-07], what: "There is no written recovery target for the ground station.", who: [], how_often: not done}
+  - {id: P-139, area: continuity, kind: control, assets: [A-16, A-20], what: "The code repositories are copied to the backup storage. A copy is restored to check it.", who: [ROLE-PLAT], how_often: "Copied every night, restored once a year"}
+  - {id: P-140, area: continuity, kind: control, assets: [A-24], what: "V-11 backs up the customer and billing records under its standard terms. The company has not asked how, or tested it.", who: [V-11], how_often: "Supplier's standard schedule"}
+  - {id: P-141, area: continuity, kind: control, assets: [A-06], what: "Ground staff copy the station control server's configuration to an external disk that stays in the same rack.", who: [ROLE-GND], how_often: About once a month}
+  - {id: P-142, area: continuity, kind: control, assets: [A-06], what: "Restoring the station control server from its copied configuration has never been tried.", who: [], how_often: not done}
+  - {id: P-143, area: continuity, kind: control, assets: [A-01, A-02, A-03, A-04, A-21], what: "A written procedure covers moving commanding to V-02 when the company's own station is down. It is tested with a real pass for each satellite. The switch takes about 4 hours.", who: [ROLE-OPS, ROLE-GND], how_often: Tested every month}
+  - {id: P-144, area: continuity, kind: control, assets: [A-08, A-09, A-13, A-14], what: "A recovery plan covers loss of the main cloud region. The team practises it and updates the plan with what it learned.", who: [ROLE-PLAT, ROLE-OPS], how_often: "Every year, last in May 2026"}
+  - {id: P-145, area: continuity, kind: control, assets: [A-05], what: "There is no spare modem or front-end computer. A replacement takes about 14 weeks to arrive.", who: [], how_often: not done}
+  - {id: P-146, area: continuity, kind: control, assets: [A-04, A-05, A-06, A-07], what: "The station has battery power for 40 minutes and a diesel generator with fuel for two days.", who: [V-08, ROLE-GND], how_often: Generator tested every month}
+  - {id: P-147, area: continuity, kind: control, assets: [A-08, A-11, A-17], what: "If the operations room cannot be used, controllers can work from managed laptops with their hardware keys.", who: [ROLE-OPS], how_often: Practised every 6 months}
+
+  # ---------- Incidents ----------
+  - {id: P-148, area: incident, kind: control, assets: [A-08, A-14, A-15, A-17, A-23], what: "A security incident runbook covers cloud, portal, email and laptop incidents. It gives roles, contact numbers and steps to contain and recover.", who: [ROLE-SEC], how_often: "Reviewed every year, last in February 2026"}
+  - {id: P-149, area: incident, kind: context, assets: [A-17, A-23], text: "The company has recorded three security incidents since 2024: two email accounts taken over through phishing and one stolen laptop. The runbook was followed each time. No incident has involved a satellite, the ground station or mission control."}
+  - {id: P-150, area: incident, kind: context, assets: [A-17, A-23], text: "The company reported the two email account incidents to CERT-In within 6 hours. It did not report the laptop theft."}
+  - {id: P-151, area: incident, kind: control, assets: [A-01, A-02, A-03, A-04, A-05, A-06, A-07], what: "The security runbook has no steps for an incident at the ground station or on a satellite. The satellite fault procedures cover technical faults and do not consider deliberate action.", who: [], how_often: not done}
+  - {id: P-152, area: incident, kind: control, assets: [], what: "The runbook includes the CERT-In report form and says a report must be sent within 6 hours. The IT and Security Lead is registered as the company's point of contact with CERT-In.", who: [ROLE-SEC], how_often: Contact details checked every year}
+  - {id: P-153, area: incident, kind: control, assets: [A-14, A-24], what: "The runbook does not say when or how to tell customers or the people concerned if their personal data is exposed.", who: [], how_often: not done}
+  - {id: P-154, area: incident, kind: control, assets: [A-08, A-14], what: "Leadership, operations and platform staff practised a ransomware scenario in a two-hour table exercise. Four follow-up actions were recorded and three are closed.", who: [ROLE-SEC], how_often: "Once, in February 2026"}
+  - {id: P-155, area: incident, kind: control, assets: [], what: "Every outage, satellite fault and security incident gets a written review within 10 working days. Actions are tracked to closure in the monthly leadership meeting.", who: [ROLE-OPS, ROLE-PLAT], how_often: After every event}
+  - {id: P-156, area: incident, kind: control, assets: [], what: "The company has no forensic skills in house and no contract with an outside incident response firm.", who: [], how_often: not done}
+  - {id: P-157, area: incident, kind: control, assets: [], what: "The CEO is the only person who speaks to the press and to regulators during an incident, apart from the CERT-In report.", who: [ROLE-CEO], how_often: When needed}
+  - {id: P-158, area: incident, kind: control, assets: [], what: "There are no prepared messages for customers, the press or regulators.", who: [], how_often: not done}
+  - {id: P-159, area: incident, kind: control, assets: [], what: "The company does not exchange security information with other satellite companies or an industry group.", who: [], how_often: not done}
+
+  # ---------- Suppliers ----------
+  - {id: P-160, area: suppliers, kind: control, assets: [], what: "A supplier list gives the owner, contract date and contact for every supplier.", who: [ROLE-ADMIN], how_often: Reviewed every year}
+  - {id: P-161, area: suppliers, kind: control, assets: [], what: "Suppliers that handle company data answer a 30-question security form before a contract is signed or renewed. The practice began in 2025. V-02 and V-06 have completed the form.", who: [ROLE-SEC], how_often: At every new or renewed contract since 2025}
+  - {id: P-162, area: suppliers, kind: control, assets: [], what: "V-01, V-03, V-04, V-05, V-07, V-08, V-09, V-10 and V-11 have not completed the security form. Their contracts are older than the practice.", who: [], how_often: not done}
+  - {id: P-163, area: suppliers, kind: control, assets: [A-21], what: "The contract with V-02 requires it to report security incidents within 48 hours, keep Acme Orbital's data separate and provide access logs on request.", who: [ROLE-GND, ROLE-ADMIN], how_often: Contract renewed every 2 years}
+  - {id: P-164, area: suppliers, kind: control, assets: [A-01, A-02, A-03, A-04, A-05, A-06], what: "The contracts with V-03 and V-07 have no security terms. They do not require either supplier to report security problems in what it delivered.", who: [], how_often: not done}
+  - {id: P-165, area: suppliers, kind: control, assets: [A-08, A-09, A-10, A-12, A-13, A-14, A-19, A-20, A-15, A-21, A-23], what: "The IT and Security Lead reads the independent audit reports of V-01, V-02 and V-06 and records any concerns.", who: [ROLE-SEC], how_often: Every year}
+  - {id: P-166, area: suppliers, kind: control, assets: [A-01, A-02, A-03, A-04, A-05, A-06], what: "Delivered satellites and station equipment go through a functional acceptance test, and the results are kept.", who: [ROLE-FSW, ROLE-GND], how_often: At every delivery}
+  - {id: P-167, area: suppliers, kind: control, assets: [A-01, A-02, A-03, A-04, A-05, A-06], what: "Nobody checks where parts of delivered satellites and station equipment came from, or whether their firmware is genuine.", who: [], how_often: not done}
+
+  # ---------- Physical ----------
+  - {id: P-168, area: physical, kind: control, assets: [A-04, A-05, A-06, A-07, A-25], what: "The station has a perimeter fence, cameras that record for 30 days, and a guard on site at all hours. The guard keeps a visitor register and calls ground staff about unexpected visitors.", who: [V-08, ROLE-GND], how_often: "Continuous, register checked every month"}
+  - {id: P-169, area: physical, kind: control, assets: [A-05, A-06, A-07], what: "The station equipment room has an ordinary key lock. Five keys exist, and the Ground Segment Lead keeps a list of who holds them. V-08 holds one.", who: [ROLE-GND], how_often: List checked every year}
+  - {id: P-170, area: physical, kind: control, assets: [A-04, A-05, A-06], what: "Temperature, smoke and power alarms at the station page the on-call controller.", who: [ROLE-GND, ROLE-OPS], how_often: "Continuous, tested every 3 months"}
+  - {id: P-171, area: physical, kind: control, assets: [A-10, A-11, A-22], what: "The office uses badge entry. The operations room and the safe room have their own shorter badge lists, and entries are logged.", who: [ROLE-ADMIN, ROLE-OPS], how_often: Badge lists reviewed every 6 months}
+
+  # ---------- Regulation and privacy ----------
+  - {id: P-172, area: regulatory, kind: context, assets: [A-01, A-02, A-03, A-04, A-08], text: "The company holds IN-SPACe authorisation to operate its three satellites, its own ground station and its mission control centre. It also holds the radio licences it needs for them."}
+  - {id: P-173, area: regulatory, kind: context, assets: [A-21], text: "The company's authorisation papers name the backup station in Europe, for all three satellites, and the data it receives."}
+  - {id: P-174, area: regulatory, kind: context, assets: [A-13, A-14], text: "The company applied to IN-SPACe for registration as a data disseminator in October 2026. The application has not been decided. The company already sells imagery."}
+  - {id: P-175, area: privacy, kind: control, assets: [A-14, A-24], what: "The portal shows a privacy notice that says what personal data is collected and why. It gives an email address for questions.", who: [ROLE-SALES], how_often: "Written in 2024, not reviewed since"}
+  - {id: P-176, area: privacy, kind: control, assets: [A-14, A-24], what: "Accounts of former customers are kept with no end date. A person who asks for deletion is handled case by case.", who: [ROLE-SALES], how_often: "On request, 3 times so far"}
+  - {id: P-177, area: privacy, kind: control, assets: [A-13], what: "Nobody has written down whether any image product or order could count as personal data. At 3 m and 5 m, people cannot be made out in the images.", who: [], how_often: not done}
