@@ -30,6 +30,11 @@ def test_all():
     assert errs(status="unverified", unverified_reason="r", version=None, published=None, facts=[]) == []
     assert errs(version=None)                                     # verified source needs version
     assert errs(retrieved_on="19 Dec 2026")
+    assert errs(published="Dec 2022") and errs(published="2024-99-99")  # published format
+    assert errs(published="undated") == [] and errs(published="2000") == []
+    assert errs(pdf_url="https://example.com/a.pdf")              # every URL field is host-checked
+    assert errs(data_url="https://doi.org/10.1/x")                # DOIs can point anywhere: not accepted
+    assert errs(status="unverified", unverified_reason="r")       # verified fact under unverified source
     assert errs(facts=[{"claim": "c", "locator": "p. 1", "status": "unverified"}])   # no reason
     assert errs(notes="research/notes/missing.md")
     assert errs(notes="README.md#nope")               # anchor missing

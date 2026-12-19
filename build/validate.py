@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OFFICIAL_HOSTS = {
     "aerospace.org",          # SPARTA (The Aerospace Corporation)
     "ccsds.org",              # CCSDS
-    "nist.gov", "doi.org",    # NIST (csrc, nvlpubs, www) and DOIs
+    "nist.gov",               # NIST (csrc, nvlpubs, www)
     "cert-in.org.in",         # CERT-In
     "meity.gov.in",           # Ministry of Electronics and IT
     "egazette.gov.in",        # Gazette of India
@@ -32,6 +32,7 @@ OFFICIAL_HOSTS = {
     "dst.gov.in",             # Department of Science and Technology
 }
 SOURCE_ID = re.compile(r"^S-\d{2}$")
+PUBLISHED = re.compile(r"^(\d{4}(-\d{2}(-\d{2})?)?|undated)$")   # YYYY, YYYY-MM, YYYY-MM-DD or "undated"
 STATUSES = {"verified", "unverified"}
 REQUIRED = ["id", "title", "publisher", "identifier", "version", "published", "doc_status", "url",
             "retrieved_on", "terms", "used_for", "notes", "status"]
@@ -90,6 +91,9 @@ def validate_sources(sources: list) -> list[str]:
         for f in ("url", "pdf_url", "data_url"):
             if s.get(f) is not None and not official(s[f]):
                 e(f"{f} is not https on an official host: {s[f]}")
+        pub = s.get("published")
+        if pub is not None and not (PUBLISHED.match(str(pub)) and (len(str(pub)) != 10 or is_date(pub))):
+            e(f"published must be YYYY, YYYY-MM, YYYY-MM-DD or undated: {pub}")
         if not is_date(s.get("retrieved_on")):
             e("retrieved_on must be YYYY-MM-DD")
         notes = s.get("notes")

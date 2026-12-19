@@ -1,5 +1,5 @@
 # Official sources. Every framework or legal fact in this repository cites an S-NN id from this file.
-# status: verified = the official document was opened and its title, version and date confirmed on retrieved_on.
+# status: verified = the official document (or data file) was opened and its title, version and date confirmed on retrieved_on.
 # A fact marked unverified was not confirmed from the official text; the reason is recorded, and the
 # report shows it as unverified. Detail and short quotes: the notes file named in each entry.
 sources:
@@ -90,7 +90,7 @@ sources:
     notes: research/notes/phase1-sources/space-frameworks.md#3-nist-ir-8401
     status: verified
     facts:
-      - claim: Uses CSF Version 1.1 as its framework (reference entry for CSF 1.1 and 1.1-style subcategory IDs such as PR.AC-1); it does not say so in a single sentence.
+      - claim: References CSF Version 1.1 and uses CSF 1.1-style subcategory IDs (e.g. PR.AC-2). That it is built on CSF 1.1 is my inference from these; the document does not say so in a sentence.
         locator: References section; Tables 1-5
         status: verified
       - claim: The profile is organised by the five CSF 1.1 Functions, one table each (Tables 1-5), with columns Subcategory, Applicability to the Ground Segment, References.
@@ -102,10 +102,9 @@ sources:
       - claim: The profile is voluntary and is not a compliance checklist.
         locator: Executive Summary, p. 1
         status: verified
-      - claim: Total number of subcategories in the profile.
-        locator: Tables 1-5
-        status: unverified
-        unverified_reason: NIST states no total; a text match found 107. The controls-assessment phase enumerates the rows from the PDF.
+      - claim: The profile has a table row for each of the 108 CSF 1.1 subcategories; the PDF prints PR.AC-1 as "AC-1:". NIST states no total itself.
+        locator: Tables 1-5, row labels, matched against the 108 identifiers in S-08
+        status: verified
 
   - id: S-04
     title: Introduction to Cybersecurity for Commercial Satellite Operations
@@ -117,7 +116,7 @@ sources:
     url: https://csrc.nist.gov/pubs/ir/8270/final
     pdf_url: https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8270.pdf
     retrieved_on: 2026-12-19
-    terms: NIST works are not subject to copyright in the United States (see S-09).
+    terms: Per NIST's general copyright statement (S-09), NIST works are not subject to copyright in the United States; the PDF points to NIST's "Copyright, Use, and Licensing Statements" and has no separate copyright sentence.
     used_for: [controls-assessment, report-context]
     notes: research/notes/phase1-sources/space-frameworks.md#4-nist-ir-8270
     status: verified
@@ -139,7 +138,7 @@ sources:
     url: https://www.nist.gov/cyberframework/csf-11-archive
     pdf_url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04162018.pdf
     retrieved_on: 2026-12-19
-    terms: NIST works are not subject to copyright in the United States (see S-09).
+    terms: Per NIST's general copyright statement (S-09), NIST works are not subject to copyright in the United States; the PDF itself contains no copyright or licence statement.
     used_for: [controls-assessment]
     notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
     status: verified
@@ -154,7 +153,7 @@ sources:
     url: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
     pdf_url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
     retrieved_on: 2026-12-19
-    terms: NIST works are not subject to copyright in the United States (see S-09).
+    terms: Per NIST's general copyright statement (S-09), NIST works are not subject to copyright in the United States; the PDF points to NIST's "Copyright, Use, and Licensing Statements" and has no separate copyright sentence.
     used_for: [controls-assessment]
     notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
     status: verified
@@ -169,55 +168,59 @@ sources:
   - id: S-07
     title: CSF v1.1 to CSF v2.0 crosswalk (Informative Reference)
     publisher: National Institute of Standards and Technology (NIST), OLIR program
-    identifier: CSFv1.1_to_CSFv2.0_CROSSWALK_20240220.xlsx
-    version: 2024-02-20 (date in file name)
+    identifier: CSFv1.1_to_CSFv2.0_CROSSWALK_20240220.xlsx (single worksheet "Relationships")
+    version: workbook modified 2024-02-20 (docProps/core.xml; created 2024-02-02), matching the date in the file name
     published: "2024-02-20"
-    doc_status: published informative reference
+    doc_status: published informative reference (the workbook carries no title of its own; title taken from NIST's FAQ)
     url: https://www.nist.gov/cyberframework/faqs
     data_url: https://csrc.nist.gov/csrc/media/Projects/olir/documents/submissions/CSFv1.1_to_CSFv2.0_CROSSWALK_20240220.xlsx
     retrieved_on: 2026-12-19
-    terms: NIST works are not subject to copyright in the United States (see S-09).
+    terms: Per NIST's general copyright statement (S-09), NIST works are not subject to copyright in the United States; no document-specific statement was found in the workbook.
     used_for: [controls-assessment]
-    notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
+    notes: research/notes/phase1-sources/space-frameworks.md#7-nist-mapping-workbooks-opened
     status: verified
     facts:
-      - claim: NIST publishes this crosswalk as an Informative Reference, a mapping and not a statement of equivalence.
+      - claim: NIST describes this crosswalk as an Informative Reference.
         locator: nist.gov/cyberframework/faqs
         status: verified
-      - claim: Row-level mapping of each CSF 1.1 subcategory to CSF 2.0.
-        locator: workbook rows
-        status: unverified
-        unverified_reason: The workbook's existence, format and date were confirmed; its rows are read in the controls-assessment phase.
+      - claim: 205 data rows. The focal element is a CSF 2.0 Function, Category or Subcategory; 185 rows map it to a CSF 1.1 element and 20 have no reference element and are marked "Conceptually new in 2.0".
+        locator: worksheet Relationships, rows 2-206, columns A, C and E
+        status: verified
+      - claim: 107 distinct CSF 1.1 subcategories appear as reference elements; RC.CO-2 is the one CSF 1.1 subcategory absent (S-08 maps it into RC.CO-04).
+        locator: worksheet Relationships, column C
+        status: verified
 
   - id: S-08
     title: CSF 1.1 to CSF 2.0 Core Transition Changes
     publisher: National Institute of Standards and Technology (NIST)
-    identifier: CSF 1.1 to 2.0 Core Transition Changes.xlsx
-    version: file dated 2024-09-19 (upload path)
-    published: "2024-09-19"
-    doc_status: published supplemental resource
+    identifier: CSF 1.1 to 2.0 Core Transition Changes.xlsx (worksheets "Spreadsheet Overview", "Change Analysis CSF 1.1-2.0")
+    version: workbook created 2024-09-20, last modified 2024-11-24 (docProps/core.xml)
+    published: "2024-11-24"
+    doc_status: published supplemental resource (title from the text box on the Spreadsheet Overview sheet; the document-properties title is blank)
     url: https://www.nist.gov/document/csf-11-csf-20-core-transition-changes
     data_url: https://www.nist.gov/system/files/documents/2024/09/19/CSF%201.1%20to%202.0%20Core%20Transition%20Changes.xlsx
     retrieved_on: 2026-12-19
-    terms: NIST works are not subject to copyright in the United States (see S-09).
+    terms: Per NIST's general copyright statement (S-09), NIST works are not subject to copyright in the United States; no document-specific statement was found in the workbook.
     used_for: [controls-assessment]
-    notes: research/notes/phase1-sources/space-frameworks.md#5-nist-cybersecurity-framework-11-and-20-and-the-11-to-20-mapping
+    notes: research/notes/phase1-sources/space-frameworks.md#7-nist-mapping-workbooks-opened
     status: verified
     facts:
-      - claim: NIST states no CSF 1.1 content was removed in 2.0; subcategories were moved, merged or split (example PR.DS-3 moved to ID.AM-08).
+      - claim: NIST states no CSF 1.1 content was removed in 2.0; its FAQ example is PR.DS-3 moved to ID.AM-08.
         locator: nist.gov/cyberframework/faqs
         status: verified
-      - claim: Row-level transition of each CSF 1.1 subcategory.
-        locator: workbook rows
-        status: unverified
-        unverified_reason: Workbook not opened in this phase; read in the controls-assessment phase.
+      - claim: 211 data rows. 166 cover the 108 distinct CSF 1.1 subcategories (ID 29, PR 39, DE 18, RS 16, RC 6), 33 cover CSF 1.1 Functions and Categories, and 12 have no CSF 1.1 identifier (Relocation N/A).
+        locator: worksheet Change Analysis CSF 1.1-2.0, columns A and D
+        status: verified
+      - claim: A CSF 1.1 subcategory can map to more than one CSF 2.0 subcategory; PR.DS-3 maps to both ID.AM-08 and PR.PS-03.
+        locator: worksheet Change Analysis CSF 1.1-2.0, PR.DS-3 rows
+        status: verified
 
   - id: S-09
     title: Copyright, Fair Use, and Licensing Statements for SRD, Data, Software, and Technical Series Publications
     publisher: National Institute of Standards and Technology (NIST)
     identifier: NIST copyright statement (web page)
     version: web page as retrieved
-    published: undated web page
+    published: undated
     doc_status: current
     url: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
     retrieved_on: 2026-12-19
@@ -324,7 +327,7 @@ sources:
     publisher: Government of India (India Code)
     identifier: Act No. 21 of 2000, s. 70B
     version: India Code consolidated text (s.70B(7) as amended by Act 18 of 2023)
-    published: "2000-06-09"
+    published: "2000"
     doc_status: in force
     url: https://indiacode.gov.in/server/api/core/items/e3b76e85-43e9-48d2-ae5b-0ff0b7ca1065
     retrieved_on: 2026-12-19
@@ -343,14 +346,19 @@ sources:
         locator: Gazette text of Act 18 of 2023
         status: unverified
         unverified_reason: Only the India Code footnote was read; the amending Act was not opened.
-      - claim: Enactment date 9 June 2000.
+      - claim: Act number 21, act year 2000, Ministry of Electronics and Information Technology, central (not state) law.
+        locator: India Code s.70B record metadata (act_number, act_year, ministry_name, state_name CENTRAL)
+        status: verified
+      - claim: Day of enactment (9 June 2000).
         locator: India Code act records
         status: unverified
-        unverified_reason: Taken from state-hosted copies of the central Act on India Code; the central Act-level record was not located.
+        unverified_reason: >-
+          Only India Code records filed under a state government carry 2000-06-09; no central Act-level record
+          was found by India Code search, so `published` gives the year only.
 
   - id: S-14
     title: Indian Space Policy - 2023
-    publisher: Government of India, Department of Space
+    publisher: Government of India (PDF hosted by ISRO, Department of Space; the PDF names no issuing office)
     identifier: none printed
     version: "2023"
     published: "2023-04"
@@ -407,7 +415,7 @@ sources:
       - claim: The registration guidelines for satellites recommend cyber security including encryption at design level to prevent unauthorised commandeering.
         locator: Chapter XI para 3 B (v), p. 63
         status: verified
-      - claim: Primary data of 30 cm GSD at nadir is High Resolution Data and needs authorisation to disseminate; coarser commercial data goes through registered Data Disseminators; an operator selling its own value-added products needs Data Disseminator authorisation.
+      - claim: Primary data of 30 cm GSD at nadir is High Resolution Data and needs authorisation to disseminate (for Indian Territory); coarser commercial data goes through registered Data Disseminators; an operator selling its own value-added products needs Data Disseminator authorisation.
         locator: Chapter VII I.a, I.g, II.a, pp. 41-45
         status: verified
       - claim: No later NGP version (V1.x) exists.
@@ -500,7 +508,7 @@ sources:
     identifier: Act No. 22 of 2023
     version: as enacted (S.O. 5458(E) of 5 Oct 2026 changes wording only in s.9(1) and s.10(2)(c)(ii))
     published: "2023-08-11"
-    doc_status: partly in force; ss. 3-17 and most of 27-37 commence 13 May 2027 (S-21, S-23)
+    doc_status: partly in force; ss. 3-5, 6(1)-(8) and (10), 7-17 and most of 27-37 commence 13 May 2027, s. 6(9) commenced 13 Nov 2026 (S-21, S-23)
     url: https://egazette.gov.in/WriteReadData/2023/248045.pdf
     pdf_url: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
     retrieved_on: 2026-12-19
