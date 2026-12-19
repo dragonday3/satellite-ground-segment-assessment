@@ -44,6 +44,22 @@ laws:
       - {date: 2021-02-15, what: The guidelines are issued. They apply to images that are tied to positions on the ground., source: S-17}
     about: >-
       Guidelines of the Department of Science and Technology. They count positioned satellite images as geospatial data, and the NGP tells satellite operators to follow them (S-15, Chapter V, paragraph r).
+  - id: spdi
+    name: IT Act section 43A and the 2011 rules on sensitive personal data
+    short: IT Act 43A
+    sources: [S-20, S-21, S-23, S-28, S-29, S-30]
+    force: in force until 13 May 2027
+    until: 2027-05-13
+    dates:
+      - {date: 2009-10-27, what: Section 43A of the Information Technology Act starts., source: S-28}
+      - {date: 2011-04-11, what: "The rules on reasonable security and sensitive personal data are notified. They start on the day of their publication in the Gazette.", source: S-29}
+      - {date: 2027-05-13, what: "Section 43A is removed, together with the power under which the 2011 rules were made.", source: S-23}
+    about: >-
+      These rules protect "sensitive personal data or information". Rule 3(i) lists passwords first, and Rule 2(1)(h) covers any secret word, code or key that gives access to information. Customers sign in to the portal with an email address and a password (P-074),
+      and each account carries a name (P-033). So I count customer passwords as sensitive personal data. The same holds for an API key (P-075) that belongs to an individual customer, and for a password of the company's own staff. Where these rows say password, they mean all of these, but I checked the customer side because the profile says more about it. The other kinds in Rule 3, such as bank, card and health data, are not mentioned in the profile. Names, email addresses and phone numbers are personal data, but not sensitive.
+      Not every rule is limited to sensitive data. Consent (Rule 5(1)), need (Rule 5(2)), the limit on keeping (Rule 5(4)) and disclosure (Rule 6) are. The privacy policy, the information given to people, the purpose limit, corrections, refusal, complaints and transfers (Rules 4, 5(3), 5(5), 5(6), 5(7), 5(9) and 7) speak of personal data or of information in general.
+      A press note of 24 August 2011 says that the Rules apply to companies in India. It says that Rules 5 and 6 bind a company that serves the people who give the data under a direct contract (S-30). The nine individual consultants (P-003) are such customers. The users of the other customers have no contract of their own, so for them Rules 5 and 6 may not apply. The result of the rows is the same, because the nine are enough.
+      The DPDP Act removes section 43A and clause (ob) of section 87(2), the power behind these rules (S-20, section 44(2)).
   - id: dpdp
     name: Digital Personal Data Protection Act, 2023 and Rules, 2025
     short: DPDP
@@ -54,7 +70,7 @@ laws:
       - {date: 2026-11-13, what: The consent manager provisions start., source: S-21}
       - {date: 2027-05-13, what: "The duties of companies that hold personal data start, with the rights of people and the penalties.", source: S-23}
     about: >-
-      The duties for companies start eighteen months after 13 November 2025. The Gazette gives the period, and a government press release gives the day as 13 May 2027 (S-23).
+      Until then, section 43A of the IT Act and the 2011 rules apply (L-44 to L-51). The duties for companies start eighteen months after 13 November 2025. The Gazette gives the period, and a government press release gives the day as 13 May 2027 (S-23).
       The order of 5 October 2026 (S.O. 5458(E)) changed the wording of sections 9(1) and 10(2)(c)(ii) only. It moved no date.
       The company holds names, work email addresses, phone numbers and some billing addresses of customers (P-033), and data about its own staff (P-054).
 
@@ -67,6 +83,7 @@ left_out:
   - {what: "Debris limits and disposal at the end of the mission", where: "S-15, Chapter III, paragraph 11 and Chapter XI, paragraph 3", why: "Spacecraft design and flight safety. Close-approach checks are included because they are daily operations."}
   - {what: "Planned re-entry", where: "S-26, section II", why: "Only for a controlled re-entry. The satellites have no propulsion (P-011) and the profile mentions no such plan."}
   - {what: "Records about satellites served for others, and supplying data only to their operators", where: "S-15, Chapter IX, paragraphs j and n (first sentence)", why: "Written for stations that serve other operators. The profile shows the station working only with the company's own satellites."}
+  - {what: "Penalty for disclosing personal information in breach of a contract", where: "Information Technology Act, section 72A (S-28, pp. 30-31 of the PDF)", why: "It punishes a person who discloses with intent to cause loss or knowing that it is likely. It sets no routine task to compare."}
   - {what: "Accuracy of personal data", where: "S-20, section 8(3)", why: "Not in force yet, and only for data used in decisions about a person or passed to another company. No fact touches it."}
 
 duties:
@@ -628,7 +645,7 @@ duties:
     law: dpdp
     title: Tell people and the Board about a personal data breach
     duty: >-
-      Tell each affected person and the Data Protection Board about every personal data breach without delay. Send the Board the details within 72 hours of becoming aware, or later if it agrees.
+      Tell each affected person and the Data Protection Board about every personal data breach without delay. Send the Board the details within 72 hours of becoming aware, or later if it allows that on a written request.
     where: Act section 8(6), p. 7; Rule 7, p. 26
     sources: [S-20, S-21, S-22]
     checked: 2026-12-19
@@ -640,7 +657,7 @@ duties:
     against: [P-128, P-153, P-158]
     readiness: >-
       The incident runbook covers the cloud, the portal and email (P-148). It does not say when or how to tell customers or the people concerned (P-153), and no messages are prepared (P-158). Alerts wait until the next working day (P-128).
-      This comes on top of the 6 hours for CERT-In (L-02). The two reports go to different bodies and have different contents.
+      Both first notices are due without delay. The 72 hours are only for the details to the Board. This comes on top of the 6 hours for CERT-In (L-02). The two reports go to different bodies and have different contents.
     csf: [RS.CO-2, RS.CO-3, RC.CO-3]
     threats: [T-017, T-018, T-019, T-021, T-022, T-023]
 
@@ -772,8 +789,135 @@ duties:
     csf: [RS.CO-3]
     threats: []
 
+  - id: L-44
+    law: spdi
+    title: Publish a privacy policy
+    duty: >-
+      Publish a policy on the website for all personal data the company handles. It says clearly what is collected, why, to whom it is disclosed and which security practices protect it.
+    where: Rule 4(1), pp. 2-3
+    sources: [S-29, S-30]
+    checked: 2026-12-19
+    parts:
+      - {what: It says what is collected and why, shown: "yes", for: [P-175], against: [], note: The notice in the portal says both (P-175).}
+      - {what: It is on the website where people can see it, shown: some, for: [P-175], against: [], note: "The portal shows the notice (P-175). No fact says whether people can read it before they have an account."}
+      - {what: It covers disclosure and security practices, shown: "no", for: [], against: [], note: No fact says that it does.}
+    notes: This rule covers all personal data, not only passwords. The press note says that the policy belongs to the company itself, not to a single contract.
+    csf: [ID.GV-3, RS.CO-3]
+    threats: []
+
+  - id: L-45
+    law: spdi
+    title: Collect passwords only with consent and clear information
+    duty: >-
+      Before collecting sensitive personal data, get consent in writing to its use, and collect it only for a lawful purpose that needs it. For any information collected from a person directly, take reasonable steps so that they know it is collected, why, who receives it, and the name and address of who collects and keeps it.
+      Let people refuse to give information, and withdraw their consent.
+    where: Rule 5(1), (2), (3) and (7), pp. 3-4
+    sources: [S-29, S-30]
+    checked: 2026-12-19
+    parts:
+      - {what: People consent in writing before they give a password, shown: "no", for: [], against: [], note: No fact shows a consent. The press note accepts any electronic means.}
+      - {what: The purpose is lawful and needs the data, shown: "yes", for: [P-074], against: [], note: Customers sign in to the portal with the password (P-074).}
+      - {what: People know that it is collected and why, shown: some, for: [P-175], against: [], note: "The notice says what personal data is collected and why (P-175). No fact says whether it mentions passwords."}
+      - {what: People know who receives it and who keeps it, shown: "no", for: [], against: [], note: No fact says that the notice gives this.}
+      - {what: People can refuse or withdraw, shown: "no", for: [], against: [P-176], note: "No fact shows that people get this option. Requests for deletion are handled case by case (P-176)."}
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-46
+    law: spdi
+    title: Keep passwords no longer than needed
+    duty: Keep sensitive personal data no longer than its purpose or another law requires. Use any information collected only for the purpose it was collected for.
+    where: Rule 5(4) and (5), p. 3
+    sources: [S-29, S-30]
+    checked: 2026-12-19
+    parts:
+      - {what: It is removed when it is no longer needed, shown: "no", for: [], against: [P-176], note: Accounts of former customers are kept with no end date (P-176).}
+      - {what: It is used only for its purpose, shown: "no", for: [], against: [], note: No fact covers this.}
+    notes: The profile does not say whether the password of a closed account is removed while the account is kept. From 13 May 2027, L-36 and L-37 set new limits.
+    csf: [PR.IP-6]
+    threats: []
+
+  - id: L-47
+    law: spdi
+    title: Let people check and correct their data
+    duty: When people ask, let them see the information they gave, and correct what is wrong as far as feasible.
+    where: Rule 5(6), pp. 3-4
+    sources: [S-29, S-30]
+    checked: 2026-12-19
+    parts:
+      - {what: "People can see the information they gave, and wrong data is corrected", shown: "no", for: [], against: [], note: "No fact shows a way to do it. The notice gives an email address for questions (P-175), but an address alone does not show that anyone can see or correct data. The only requests mentioned are for deletion (P-176)."}
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-48
+    law: spdi
+    title: Name a Grievance Officer and settle complaints within a month
+    duty: Name a Grievance Officer, publish the name and contact details on the website, and settle complaints about the use of data within one month.
+    where: Rule 5(9), p. 4
+    sources: [S-29, S-30]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 730, limit: one month, event: Somebody complains about the use of their data, tell: the person}
+    parts:
+      - {what: Name and contact details are on the website, shown: some, for: [P-175], against: [], note: "The portal gives an email address for questions (P-175). No fact shows that an officer is named."}
+      - {what: Complaints are settled within one month, shown: "no", for: [], against: [], note: No fact mentions a time limit.}
+    csf: [ID.AM-6, ID.GV-3]
+    threats: []
+
+  - id: L-49
+    law: spdi
+    title: Disclose passwords only with permission
+    duty: >-
+      Disclose sensitive personal data to a third party only with the person's prior permission, under a term in the contract with them, or where a legal duty requires it. Never publish it.
+      Government agencies that the law empowers must get it without consent, to check an identity or to prevent, investigate or prosecute offences. They ask in writing and state the purpose. A third party that receives the data with permission must not pass it on.
+    where: Rule 6(1) to (4), pp. 4-5
+    sources: [S-29, S-30]
+    checked: 2026-12-19
+    parts:
+      - {what: Someone checks for permission before data goes out, shown: "no", for: [], against: [P-098], note: "No fact shows a rule or a check for it. Outgoing email and shared folders are not checked for confidential data (P-098)."}
+      - {what: Requests from agencies are checked, shown: "no", for: [], against: [], note: No fact shows who would do it.}
+    notes: The profile does not mention that a password was ever disclosed. The gap is that no step would stop it. The ban on passing data on (Rule 6(4)) binds the party that receives it, so I did not check it here.
+    csf: [PR.DS-5, RS.CO-3]
+    threats: []
+
+  - id: L-50
+    law: spdi
+    title: Give data only to companies that protect it as well
+    duty: >-
+      Transfer sensitive personal data or other information to another company, in India or abroad, only if it ensures the same level of protection, and only if the contract with the person needs it or the person agreed.
+    where: Rule 7, p. 5
+    sources: [S-29]
+    checked: 2026-12-19
+    parts:
+      - {what: The receiving company protects the data as well, shown: some, for: [P-161, P-165], against: [P-162], note: "The independent audit reports of the cloud provider and the office software provider are read every year (P-165), and the second has completed the security form (P-161). The cloud provider and the supplier of the customer and billing records have not (P-162)."}
+      - {what: The contract needs the transfer or the person agreed, shown: some, for: [P-031], against: [], note: "The portal runs at the cloud provider (P-031), so customers cannot be served without it. No fact says the same of the other suppliers, or that anyone agreed."}
+    notes: I count the hosting of the portal and the customer records at a supplier as transfers.
+    csf: [ID.SC-3, ID.SC-4]
+    threats: [T-017, T-021]
+
+  - id: L-51
+    law: spdi
+    title: Have reasonable security and be able to show it
+    duty: >-
+      Protect sensitive personal data with reasonable security practices: a documented security programme and policies with managerial, technical, operational and physical controls that fit the business.
+      After a breach, be able to show that they were in place. This is the standard where no agreement or other law sets one. A company that is negligent here and so causes wrongful loss or gain has to pay compensation.
+    where: Section 43A, pp. 21-22 of the Act; Rule 5(8), p. 4; Rule 8, p. 5
+    sources: [S-28, S-29]
+    checked: 2026-12-19
+    parts:
+      - {what: The programme and the policies are written down, shown: some, for: [P-036], against: [], note: "A four-page security policy covers the whole company (P-036). No fact shows a programme, or that the policy covers all four kinds of controls."}
+      - {what: Controls protect the portal and its passwords, shown: some, for: [P-093, P-107, P-109, P-115, P-117], against: [P-074, P-075, P-128], note: "Storage and connections are encrypted (P-093), servers follow a checklist (P-107) and are rebuilt every month (P-109), scans run every week (P-115) and an outside firm tests the portal every year (P-117). A second factor is optional for customers (P-074), API keys never expire (P-075) and alerts wait until the next working day (P-128). No fact says how the portal stores passwords."}
+      - {what: The company could show this after a breach, shown: some, for: [P-122], against: [P-156], note: "Logs are kept for 400 days and cannot be edited (P-122). The company has no forensic skills or outside firm to call on (P-156)."}
+      - {what: An independent auditor checks the practices every year, shown: "no", for: [], against: [], note: "No fact shows an audit of the company. The yearly test (P-117) covers the portal only."}
+    notes: >-
+      Rule 8 names IS/ISO/IEC 27001 as one standard that fits. A company counts as having reasonable practices if an independent auditor, approved by the central government, certifies or audits it against such a standard regularly. The last sentence of Rule 8(4) asks for an audit every year and after a significant upgrade.
+      It can be read as a duty for everyone or only for companies that use this route. The result is the same here, because other parts are only partly shown. From 13 May 2027, L-34 takes over.
+    csf: [ID.GV-1, PR.DS-1, PR.DS-2, PR.AC-7, RS.AN-3]
+    threats: [T-017, T-018, T-019]
+
 # Points about the official texts that I could not confirm and that could change a row.
 not_confirmed:
   - {what: "Whether the government has exempted start-ups or other companies from some DPDP duties", rows: [L-32, L-36, L-39, L-41], why: "Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. I did not search for such a notification."}
-  - {what: "Whether section 43A of the IT Act and the rules made under it ask for more until then", rows: [L-34], why: "The DPDP Act removes section 43A only on 13 May 2027 (section 44(2)(a)). I did not read that section or its rules, so this page does not cover them."}
+  - {what: "Whether the 2011 rules end on the same day as section 43A", rows: [L-44, L-45, L-46, L-47, L-48, L-49, L-50, L-51], why: "The DPDP Act removes section 43A and the power to make such rules (section 44(2)), but does not name the rules. I read this as their end. No official text that I read says so."}
+  - {what: "Whether Rules 5 and 6 also protect the users at the customers that are companies", rows: [L-45, L-46, L-47, L-48, L-49], why: "The press note (S-30) ties these rules to a direct contract with the person. These users work for a customer and have no such contract. No official text that I read settles it. The statuses do not depend on it, because of the nine individual consultants (P-003)."}
   - {what: "What the company's real IN-SPACe certificate would say", rows: [L-10, L-12, L-16], why: "The profile mentions authorisation papers but not their terms. I compared the published norms and the sample certificate."}

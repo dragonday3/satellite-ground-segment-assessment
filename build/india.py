@@ -108,11 +108,17 @@ class Duties:
         for x in self.laws.values():
             if x["id"] not in {r.get("law") for r in self.rows} or ({y["source"] for y in x["dates"]} | set(x["sources"])) - set(self.sources):
                 err(x["id"], "needs duties and known sources")
+            if x.get("until", datetime.date.max) <= self.today:
+                err(x["id"], "has ended, so its duties can no longer count as in force")
         return errors
 
 
 def load() -> Duties:
     return Duties(validate.load("india.yml"), validate.load("profile.yml"), validate.load("sources.yml")["sources"], controls.load())
+
+
+def in_force(law: dict, r: dict) -> str:
+    return f"from {day(r['start'])}" if "start" in r else f"until {day(law['until'])}" if "until" in law else "yes"
 
 
 def anchor(r: dict) -> str:
@@ -135,6 +141,8 @@ def page(d: Duties) -> str:
     clocks = sorted(((r, c) for r in d.rows for c in r.get("clocks", [])), key=lambda x: x[1]["hours"])
     later = {r["start"] for r in of["not yet in force"]}
 
+    now = [r for r in d.rows if r["law"] == "spdi"]
+
     def missing(r):
         return "; ".join(p["what"] + (" (partly shown)" if p["shown"] == "some" else "") for p in r["parts"] if p["shown"] != "yes") if "parts" in r else "Depends on the reading, see the row"
 
@@ -146,6 +154,13 @@ def page(d: Duties) -> str:
         f"This page compares the [profile](../data/profile.yml) with {len(d.rows)} duties from Indian rules on space, cyber incidents, geospatial data and personal data. "
         "Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. "
         "The risk register and the plan for fixing things come later.",
+        "## Personal data: what applies now and what starts later",
+        table(["", "Until " + day(d.laws["spdi"]["until"]), "From " + day(min(later))],
+              [["Law", "Section 43A of the Information Technology Act and the rules of 2011. That the rules end with the section is my reading", "Digital Personal Data Protection Act and Rules"],
+               ["What it covers here", "Passwords, which Rule 3 counts as sensitive personal data. Several rules cover all personal data", "All personal data in digital form"],
+               ["Duties on this page", f"{len(now)}: {', '.join(map(link, now))}", f"{len(of['not yet in force'])}: {', '.join(map(link, of['not yet in force']))}"],
+               ["How they are treated", "Compared with the profile. Open ones go to the risk register", "Start date and a readiness note, no score. They go to the roadmap"]]),
+        "CERT-In's duties on incidents and logs apply now, with or without personal data.",
         "## Result",
         table(["Rules", *(s.capitalize() for s in STATUSES), "All"],
               [[law["name"], *d.tally(i).values(), sum(d.tally(i).values())] for i, law in d.laws.items()] + [["**All**", *(f"**{v}**" for v in total.values()), f"**{len(d.rows)}**"]]),
@@ -175,10 +190,10 @@ def page(d: Duties) -> str:
         "### Deadlines after an event",
         "Several deadlines can run at the same time for one incident.",
         table(["Event", "Deadline", "Who must be told", "Duty", "In force"],
-              [[c["event"], c["limit"], c["tell"], link(r), f"from {day(r['start'])}" if "start" in r else "yes"] for r, c in clocks]),
+              [[c["event"], c["limit"], c["tell"], link(r), in_force(d.laws[r["law"]], r)] for r, c in clocks]),
         "### How long to keep things",
         table(["Duty", "What", "How long", "In force"],
-              [[link(r), r["title"], r["keep"], f"from {day(r['start'])}" if "start" in r else "yes"] for r in d.rows if "keep" in r]),
+              [[link(r), r["title"], r["keep"], in_force(d.laws[r["law"]], r)] for r in d.rows if "keep" in r]),
         "## Duties for the risk register",
         f"The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the risk register. These are the {len(register)}. An unclear duty is handled like a partly evidenced one.",
         table(["Duty", "Title", "Rules", "Status", "Not fully shown"],
@@ -226,7 +241,7 @@ def page(d: Duties) -> str:
         "## Limits",
         "- This is a comparison of texts with a fictional profile. Nobody interviewed anyone or looked at a document of a real company.\n"
         "- I checked the parts of each duty that the profile can speak to. A real review would look at more.\n"
-        "- Other Indian laws can apply to such a company, for example on telecommunications, employment, exports and tax. They are outside this page.\n"
+        "- Other Indian laws can apply to such a company, for example the rest of the Information Technology Act and laws on telecommunications, employment, exports and tax. They are outside this page.\n"
         f"- The texts are as I found them on {day(d.today)}. Rules change, so check the dates before you use this.",
     ]
     return "\n\n".join(parts) + "\n"

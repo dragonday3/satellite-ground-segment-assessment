@@ -5,7 +5,18 @@
 > **Fictional organisation. Portfolio exercise. This is not legal advice and not a finding of compliance or non-compliance.**
 > Acme Orbital does not exist. I wrote the company and its gaps for this exercise. I am not a lawyer. For a real company, ask one.
 
-This page compares the [profile](../data/profile.yml) with 43 duties from Indian rules on space, cyber incidents, geospatial data and personal data. Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. The risk register and the plan for fixing things come later.
+This page compares the [profile](../data/profile.yml) with 51 duties from Indian rules on space, cyber incidents, geospatial data and personal data. Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. The risk register and the plan for fixing things come later.
+
+## Personal data: what applies now and what starts later
+
+|  | Until 13 May 2027 | From 13 May 2027 |
+|---|---|---|
+| Law | Section 43A of the Information Technology Act and the rules of 2011. That the rules end with the section is my reading | Digital Personal Data Protection Act and Rules |
+| What it covers here | Passwords, which Rule 3 counts as sensitive personal data. Several rules cover all personal data | All personal data in digital form |
+| Duties on this page | 8: [L-44](#l-44-publish-a-privacy-policy), [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission), [L-50](#l-50-give-data-only-to-companies-that-protect-it-as-well), [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it) | 13: [L-31](#l-31-have-consent-or-another-lawful-ground), [L-32](#l-32-give-a-clear-notice), [L-33](#l-33-have-contracts-with-suppliers-that-handle-personal-data), [L-34](#l-34-protect-personal-data-with-reasonable-safeguards), [L-35](#l-35-tell-people-and-the-board-about-a-personal-data-breach), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-37](#l-37-keep-personal-data-and-its-logs-for-one-year), [L-38](#l-38-publish-a-contact-for-questions-about-personal-data), [L-39](#l-39-let-people-use-their-rights), [L-40](#l-40-get-consent-of-a-parent-or-guardian), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary), [L-42](#l-42-follow-limits-on-sending-personal-data-abroad), [L-43](#l-43-give-the-government-information-on-request) |
+| How they are treated | Compared with the profile. Open ones go to the risk register | Start date and a readiness note, no score. They go to the roadmap |
+
+CERT-In's duties on incidents and logs apply now, with or without personal data.
 
 ## Result
 
@@ -14,10 +25,11 @@ This page compares the [profile](../data/profile.yml) with 43 duties from Indian
 | CERT-In Directions of 28 April 2022 | 2 | 0 | 0 | 1 | 5 | 0 | 8 |
 | IN-SPACe norms (NGP) under the Indian Space Policy 2023 | 2 | 0 | 0 | 3 | 9 | 5 | 19 |
 | DST geospatial guidelines of 15 February 2021 | 1 | 0 | 0 | 0 | 0 | 1 | 2 |
+| IT Act section 43A and the 2011 rules on sensitive personal data | 0 | 0 | 0 | 0 | 5 | 3 | 8 |
 | Digital Personal Data Protection Act, 2023 and Rules, 2025 | 1 | 13 | 0 | 0 | 0 | 0 | 14 |
-| **All** | **6** | **13** | **0** | **4** | **14** | **6** | **43** |
+| **All** | **6** | **13** | **0** | **4** | **19** | **9** | **51** |
 
-- **In force and open:** 20 duties (14 partly evidenced, 6 not evidenced). They [go to the risk register](#duties-for-the-risk-register).
+- **In force and open:** 28 duties (19 partly evidenced, 9 not evidenced). They [go to the risk register](#duties-for-the-risk-register).
 - **Starting later:** 13 duties on personal data start on 13 May 2027. They have a readiness note and no score.
 - **The pattern:** the company holds the main authorisations and has a working contact and form for CERT-In. What is missing is the routine after that: reports to IN-SPACe, logs from the ground station, and somebody who notices when a rule applies. The profile says that no list of such rules exists (P-044).
 - **The clearest gap:** the company sells images while its registration as a data disseminator is undecided ([L-27](#l-27-register-before-selling-images-and-report-every-sale)).
@@ -48,6 +60,8 @@ The [methodology](methodology.md#8-indian-legal-duties) fixed six statuses befor
 
 | Date | Rules | What happens | Source |
 |---|---|---|---|
+| 27 October 2009 | IT Act 43A | Section 43A of the Information Technology Act starts. | [S-28](https://indiacode.gov.in/server/api/core/items/d6b5c4f4-007b-4ed8-9a6f-a05c6305fb1d) |
+| 11 April 2011 | IT Act 43A | The rules on reasonable security and sensitive personal data are notified. They start on the day of their publication in the Gazette. | [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content) |
 | 15 February 2021 | DST | The guidelines are issued. They apply to images that are tied to positions on the ground. | [S-17](https://www.dst.gov.in/static/uploads/2025/10/09f91b3cfaabff1da35240951e0acb6b.pdf) |
 | 27 June 2022 | CERT-In | The Directions start 60 days after 28 April 2022. The text prints no calendar date, so this day is my calculation. | [S-10](https://www.cert-in.org.in/Directions70B.jsp) |
 | 25 September 2022 | CERT-In | The Directions start for micro, small and medium enterprises. Both dates have passed, so I did not need to work out which group the company is in. | [S-12](https://www.cert-in.org.in/Directions70B.jsp) |
@@ -57,6 +71,7 @@ The [methodology](methodology.md#8-indian-legal-duties) fixed six statuses befor
 | 25 June 2026 | IN-SPACe | Companion norms on space situational awareness are released. Users of tracking services need no authorisation, but must use authorised providers unless an exemption applies. L-19 has the one for satellite operators. | [S-25](https://www.inspace.gov.in/inspace/sys_attachment.do?sys_id=bb786ff33b6d0b1063ff0a34c3e45ab5) |
 | 23 July 2026 | IN-SPACe | Companion norms on planned re-entry are released. They still describe IN-SPACe's safety and security guidelines as something to come. | [S-26](https://www.inspace.gov.in/sys_attachment.do?sys_id=8e3302ae479ec710d4bc5b31516d438b) |
 | 13 November 2026 | DPDP | The consent manager provisions start. | [S-21](https://egazette.gov.in/WriteReadData/2025/267647.pdf) |
+| 13 May 2027 (still to come) | IT Act 43A | Section 43A is removed, together with the power under which the 2011 rules were made. | [S-23](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151) |
 | 13 May 2027 (still to come) | DPDP | The duties of companies that hold personal data start, with the rights of people and the penalties. | [S-23](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151) |
 
 ### Deadlines after an event
@@ -80,6 +95,7 @@ Several deadlines can run at the same time for one incident.
 | A close approach was resolved | 7 days | IN-SPACe and IS4OM | [L-19](#l-19-check-for-close-approaches-and-share-critical-ones) | yes |
 | Something could affect the authorisation or its conditions | 30 days | IN-SPACe | [L-15](#l-15-tell-in-space-about-anything-that-affects-the-authorisation) | yes |
 | Images of Indian territory were sold | one month after each quarter | IN-SPACe | [L-27](#l-27-register-before-selling-images-and-report-every-sale) | yes |
+| Somebody complains about the use of their data | one month | the person | [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month) | until 13 May 2027 |
 | Somebody complains about the use of their data | the published time limit, at most 90 days | the person | [L-39](#l-39-let-people-use-their-rights) | from 13 May 2027 |
 | A satellite is in the national registry: status report | every 6 months | IN-SPACe | [L-18](#l-18-send-regular-reports-on-registered-satellites) | yes |
 | A satellite is to be used beyond its planned life | 6 months before the planned end of life | IN-SPACe | [L-10](#l-10-extend-the-authorisation-before-a-satellite-outlives-its-planned-life) | yes |
@@ -93,7 +109,7 @@ Several deadlines can run at the same time for one incident.
 
 ## Duties for the risk register
 
-The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the risk register. These are the 20. An unclear duty is handled like a partly evidenced one.
+The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the risk register. These are the 28. An unclear duty is handled like a partly evidenced one.
 
 | Duty | Title | Rules | Status | Not fully shown |
 |---|---|---|---|---|
@@ -103,6 +119,9 @@ The methodology (section 7.3) sends every duty in force that is partly evidenced
 | [L-18](#l-18-send-regular-reports-on-registered-satellites) | Send regular reports on registered satellites | IN-SPACe | not evidenced | Position data is shared every 3 days; A status report goes out every 6 months; Serious events are reported at once |
 | [L-27](#l-27-register-before-selling-images-and-report-every-sale) | Register before selling images, and report every sale | IN-SPACe | not evidenced | The company is registered; Sales are reported to IN-SPACe |
 | [L-29](#l-29-do-not-label-sensitive-sites-and-certify-it) | Do not label sensitive sites, and certify it | DST | not evidenced | Products are checked against the list; The company certifies that it follows the guidelines |
+| [L-46](#l-46-keep-passwords-no-longer-than-needed) | Keep passwords no longer than needed | IT Act 43A | not evidenced | It is removed when it is no longer needed; It is used only for its purpose |
+| [L-47](#l-47-let-people-check-and-correct-their-data) | Let people check and correct their data | IT Act 43A | not evidenced | People can see the information they gave, and wrong data is corrected |
+| [L-49](#l-49-disclose-passwords-only-with-permission) | Disclose passwords only with permission | IT Act 43A | not evidenced | Someone checks for permission before data goes out; Requests from agencies are checked |
 | [L-01](#l-01-synchronise-all-clocks-to-an-accepted-time-source) | Synchronise all clocks to an accepted time source | CERT-In | partly evidenced | Clocks are set from a shared source (partly shown); The source is NIC or NPL, or is shown to agree with them |
 | [L-02](#l-02-report-listed-cyber-incidents-within-6-hours) | Report listed cyber incidents within 6 hours | CERT-In | partly evidenced | Listed incidents so far were reported in time (partly shown); The procedure covers every system where a listed incident can happen; A report can go out at any hour |
 | [L-03](#l-03-act-or-give-information-when-cert-in-orders-it) | Act or give information when CERT-In orders it | CERT-In | partly evidenced | The information it may ask for exists (partly shown); Someone can answer an urgent order (partly shown) |
@@ -117,6 +136,11 @@ The methodology (section 7.3) sends every duty in force that is partly evidenced
 | [L-22](#l-22-give-the-government-data-records-and-access-on-demand) | Give the government data, records and access on demand | IN-SPACe | partly evidenced | The data and records exist (partly shown); Someone knows how to answer a demand |
 | [L-23](#l-23-stop-operating-at-once-when-directed) | Stop operating at once when directed | IN-SPACe | partly evidenced | This works at any hour (partly shown); Someone knows what to do with such a direction |
 | [L-24](#l-24-hold-radio-licences-and-cause-no-harmful-interference) | Hold radio licences and cause no harmful interference | IN-SPACe | partly evidenced | The station's own signals are checked |
+| [L-44](#l-44-publish-a-privacy-policy) | Publish a privacy policy | IT Act 43A | partly evidenced | It is on the website where people can see it (partly shown); It covers disclosure and security practices |
+| [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information) | Collect passwords only with consent and clear information | IT Act 43A | partly evidenced | People consent in writing before they give a password; People know that it is collected and why (partly shown); People know who receives it and who keeps it; People can refuse or withdraw |
+| [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month) | Name a Grievance Officer and settle complaints within a month | IT Act 43A | partly evidenced | Name and contact details are on the website (partly shown); Complaints are settled within one month |
+| [L-50](#l-50-give-data-only-to-companies-that-protect-it-as-well) | Give data only to companies that protect it as well | IT Act 43A | partly evidenced | The receiving company protects the data as well (partly shown); The contract needs the transfer or the person agreed (partly shown) |
+| [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it) | Have reasonable security and be able to show it | IT Act 43A | partly evidenced | The programme and the policies are written down (partly shown); Controls protect the portal and its passwords (partly shown); The company could show this after a breach (partly shown); An independent auditor checks the practices every year |
 
 The 13 duties that start later go to the roadmap with their start date, not to the register: [L-31](#l-31-have-consent-or-another-lawful-ground), [L-32](#l-32-give-a-clear-notice), [L-33](#l-33-have-contracts-with-suppliers-that-handle-personal-data), [L-34](#l-34-protect-personal-data-with-reasonable-safeguards), [L-35](#l-35-tell-people-and-the-board-about-a-personal-data-breach), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-37](#l-37-keep-personal-data-and-its-logs-for-one-year), [L-38](#l-38-publish-a-contact-for-questions-about-personal-data), [L-39](#l-39-let-people-use-their-rights), [L-40](#l-40-get-consent-of-a-parent-or-guardian), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary), [L-42](#l-42-follow-limits-on-sending-personal-data-abroad), [L-43](#l-43-give-the-government-information-on-request).
 
@@ -596,9 +620,150 @@ Sources: [S-17](https://www.dst.gov.in/static/uploads/2025/10/09f91b3cfaabff1da3
 
 **Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2), [PR.DS-5](controls-assessment.md#prds-5) (level 2). **Threats:** none.
 
+## IT Act section 43A and the 2011 rules on sensitive personal data
+
+These rules protect "sensitive personal data or information". Rule 3(i) lists passwords first, and Rule 2(1)(h) covers any secret word, code or key that gives access to information. Customers sign in to the portal with an email address and a password (P-074), and each account carries a name (P-033). So I count customer passwords as sensitive personal data. The same holds for an API key (P-075) that belongs to an individual customer, and for a password of the company's own staff. Where these rows say password, they mean all of these, but I checked the customer side because the profile says more about it. The other kinds in Rule 3, such as bank, card and health data, are not mentioned in the profile. Names, email addresses and phone numbers are personal data, but not sensitive. Not every rule is limited to sensitive data. Consent (Rule 5(1)), need (Rule 5(2)), the limit on keeping (Rule 5(4)) and disclosure (Rule 6) are. The privacy policy, the information given to people, the purpose limit, corrections, refusal, complaints and transfers (Rules 4, 5(3), 5(5), 5(6), 5(7), 5(9) and 7) speak of personal data or of information in general. A press note of 24 August 2011 says that the Rules apply to companies in India. It says that Rules 5 and 6 bind a company that serves the people who give the data under a direct contract (S-30). The nine individual consultants (P-003) are such customers. The users of the other customers have no contract of their own, so for them Rules 5 and 6 may not apply. The result of the rows is the same, because the nine are enough. The DPDP Act removes section 43A and clause (ob) of section 87(2), the power behind these rules (S-20, section 44(2)).
+
+Sources: [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](https://egazette.gov.in/WriteReadData/2025/267647.pdf), [S-23](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151), [S-28](https://indiacode.gov.in/server/api/core/items/d6b5c4f4-007b-4ed8-9a6f-a05c6305fb1d), [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2). In force: yes until 13 May 2027.
+
+### L-44 Publish a privacy policy
+
+**Status: partly evidenced**
+
+**Duty.** Publish a policy on the website for all personal data the company handles. It says clearly what is collected, why, to whom it is disclosed and which security practices protect it.
+
+**Where.** Rule 4(1), pp. 2-3. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| It says what is collected and why | shown | The notice in the portal says both (P-175). | P-175 | none |
+| It is on the website where people can see it | partly shown | The portal shows the notice (P-175). No fact says whether people can read it before they have an account. | P-175 | none |
+| It covers disclosure and security practices | not shown | No fact says that it does. | none | none |
+
+**Note.** This rule covers all personal data, not only passwords. The press note says that the policy belongs to the company itself, not to a single contract.
+
+**Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2), [RS.CO-3](controls-assessment.md#rsco-3) (level 2). **Threats:** none.
+
+### L-45 Collect passwords only with consent and clear information
+
+**Status: partly evidenced**
+
+**Duty.** Before collecting sensitive personal data, get consent in writing to its use, and collect it only for a lawful purpose that needs it. For any information collected from a person directly, take reasonable steps so that they know it is collected, why, who receives it, and the name and address of who collects and keeps it. Let people refuse to give information, and withdraw their consent.
+
+**Where.** Rule 5(1), (2), (3) and (7), pp. 3-4. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| People consent in writing before they give a password | not shown | No fact shows a consent. The press note accepts any electronic means. | none | none |
+| The purpose is lawful and needs the data | shown | Customers sign in to the portal with the password (P-074). | P-074 | none |
+| People know that it is collected and why | partly shown | The notice says what personal data is collected and why (P-175). No fact says whether it mentions passwords. | P-175 | none |
+| People know who receives it and who keeps it | not shown | No fact says that the notice gives this. | none | none |
+| People can refuse or withdraw | not shown | No fact shows that people get this option. Requests for deletion are handled case by case (P-176). | none | P-176 |
+
+**Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2). **Threats:** none.
+
+### L-46 Keep passwords no longer than needed
+
+**Status: not evidenced**
+
+**Duty.** Keep sensitive personal data no longer than its purpose or another law requires. Use any information collected only for the purpose it was collected for.
+
+**Where.** Rule 5(4) and (5), p. 3. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| It is removed when it is no longer needed | not shown | Accounts of former customers are kept with no end date (P-176). | none | P-176 |
+| It is used only for its purpose | not shown | No fact covers this. | none | none |
+
+**Note.** The profile does not say whether the password of a closed account is removed while the account is kept. From 13 May 2027, [L-36](#l-36-erase-personal-data-that-is-no-longer-needed) and [L-37](#l-37-keep-personal-data-and-its-logs-for-one-year) set new limits.
+
+**Controls:** [PR.IP-6](controls-assessment.md#prip-6) (level 1). **Threats:** none.
+
+### L-47 Let people check and correct their data
+
+**Status: not evidenced**
+
+**Duty.** When people ask, let them see the information they gave, and correct what is wrong as far as feasible.
+
+**Where.** Rule 5(6), pp. 3-4. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| People can see the information they gave, and wrong data is corrected | not shown | No fact shows a way to do it. The notice gives an email address for questions (P-175), but an address alone does not show that anyone can see or correct data. The only requests mentioned are for deletion (P-176). | none | none |
+
+**Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2). **Threats:** none.
+
+### L-48 Name a Grievance Officer and settle complaints within a month
+
+**Status: partly evidenced**
+
+**Duty.** Name a Grievance Officer, publish the name and contact details on the website, and settle complaints about the use of data within one month.
+
+**Where.** Rule 5(9), p. 4. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| Name and contact details are on the website | partly shown | The portal gives an email address for questions (P-175). No fact shows that an officer is named. | P-175 | none |
+| Complaints are settled within one month | not shown | No fact mentions a time limit. | none | none |
+
+**Controls:** [ID.AM-6](controls-assessment.md#idam-6) (level 2), [ID.GV-3](controls-assessment.md#idgv-3) (level 2). **Threats:** none.
+
+### L-49 Disclose passwords only with permission
+
+**Status: not evidenced**
+
+**Duty.** Disclose sensitive personal data to a third party only with the person's prior permission, under a term in the contract with them, or where a legal duty requires it. Never publish it. Government agencies that the law empowers must get it without consent, to check an identity or to prevent, investigate or prosecute offences. They ask in writing and state the purpose. A third party that receives the data with permission must not pass it on.
+
+**Where.** Rule 6(1) to (4), pp. 4-5. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| Someone checks for permission before data goes out | not shown | No fact shows a rule or a check for it. Outgoing email and shared folders are not checked for confidential data (P-098). | none | P-098 |
+| Requests from agencies are checked | not shown | No fact shows who would do it. | none | none |
+
+**Note.** The profile does not mention that a password was ever disclosed. The gap is that no step would stop it. The ban on passing data on (Rule 6(4)) binds the party that receives it, so I did not check it here.
+
+**Controls:** [PR.DS-5](controls-assessment.md#prds-5) (level 2), [RS.CO-3](controls-assessment.md#rsco-3) (level 2). **Threats:** none.
+
+### L-50 Give data only to companies that protect it as well
+
+**Status: partly evidenced**
+
+**Duty.** Transfer sensitive personal data or other information to another company, in India or abroad, only if it ensures the same level of protection, and only if the contract with the person needs it or the person agreed.
+
+**Where.** Rule 7, p. 5. Source [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| The receiving company protects the data as well | partly shown | The independent audit reports of the cloud provider and the office software provider are read every year (P-165), and the second has completed the security form (P-161). The cloud provider and the supplier of the customer and billing records have not (P-162). | P-161, P-165 | P-162 |
+| The contract needs the transfer or the person agreed | partly shown | The portal runs at the cloud provider (P-031), so customers cannot be served without it. No fact says the same of the other suppliers, or that anyone agreed. | P-031 | none |
+
+**Note.** I count the hosting of the portal and the customer records at a supplier as transfers.
+
+**Controls:** [ID.SC-3](controls-assessment.md#idsc-3) (level 2), [ID.SC-4](controls-assessment.md#idsc-4) (level 2). **Threats:** [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-021](threat-model.md#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in).
+
+### L-51 Have reasonable security and be able to show it
+
+**Status: partly evidenced**
+
+**Duty.** Protect sensitive personal data with reasonable security practices: a documented security programme and policies with managerial, technical, operational and physical controls that fit the business. After a breach, be able to show that they were in place. This is the standard where no agreement or other law sets one. A company that is negligent here and so causes wrongful loss or gain has to pay compensation.
+
+**Where.** Section 43A, pp. 21-22 of the Act; Rule 5(8), p. 4; Rule 8, p. 5. Source [S-28](https://indiacode.gov.in/server/api/core/items/d6b5c4f4-007b-4ed8-9a6f-a05c6305fb1d), [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), checked on 19 December 2026.
+
+| Part | Result | What the profile shows | Facts for | Facts against |
+|---|---|---|---|---|
+| The programme and the policies are written down | partly shown | A four-page security policy covers the whole company (P-036). No fact shows a programme, or that the policy covers all four kinds of controls. | P-036 | none |
+| Controls protect the portal and its passwords | partly shown | Storage and connections are encrypted (P-093), servers follow a checklist (P-107) and are rebuilt every month (P-109), scans run every week (P-115) and an outside firm tests the portal every year (P-117). A second factor is optional for customers (P-074), API keys never expire (P-075) and alerts wait until the next working day (P-128). No fact says how the portal stores passwords. | P-093, P-107, P-109, P-115, P-117 | P-074, P-075, P-128 |
+| The company could show this after a breach | partly shown | Logs are kept for 400 days and cannot be edited (P-122). The company has no forensic skills or outside firm to call on (P-156). | P-122 | P-156 |
+| An independent auditor checks the practices every year | not shown | No fact shows an audit of the company. The yearly test (P-117) covers the portal only. | none | none |
+
+**Note.** Rule 8 names IS/ISO/IEC 27001 as one standard that fits. A company counts as having reasonable practices if an independent auditor, approved by the central government, certifies or audits it against such a standard regularly. The last sentence of Rule 8(4) asks for an audit every year and after a significant upgrade. It can be read as a duty for everyone or only for companies that use this route. The result is the same here, because other parts are only partly shown. From 13 May 2027, [L-34](#l-34-protect-personal-data-with-reasonable-safeguards) takes over.
+
+**Controls:** [ID.GV-1](controls-assessment.md#idgv-1) (level 2), [PR.DS-1](controls-assessment.md#prds-1) (level 2), [PR.DS-2](controls-assessment.md#prds-2) (level 2), [PR.AC-7](controls-assessment.md#prac-7) (level 2), [RS.AN-3](controls-assessment.md#rsan-3) (level 0). **Threats:** [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped), [T-018](threat-model.md#t-018-customer-account-taken-over), [T-019](threat-model.md#t-019-portal-or-api-broken-into).
+
 ## Digital Personal Data Protection Act, 2023 and Rules, 2025
 
-The duties for companies start eighteen months after 13 November 2025. The Gazette gives the period, and a government press release gives the day as 13 May 2027 (S-23). The order of 5 October 2026 (S.O. 5458(E)) changed the wording of sections 9(1) and 10(2)(c)(ii) only. It moved no date. The company holds names, work email addresses, phone numbers and some billing addresses of customers (P-033), and data about its own staff (P-054).
+Until then, section 43A of the IT Act and the 2011 rules apply ([L-44](#l-44-publish-a-privacy-policy) to [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it)). The duties for companies start eighteen months after 13 November 2025. The Gazette gives the period, and a government press release gives the day as 13 May 2027 (S-23). The order of 5 October 2026 (S.O. 5458(E)) changed the wording of sections 9(1) and 10(2)(c)(ii) only. It moved no date. The company holds names, work email addresses, phone numbers and some billing addresses of customers (P-033), and data about its own staff (P-054).
 
 Sources: [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](https://egazette.gov.in/WriteReadData/2025/267647.pdf), [S-22](https://egazette.gov.in/WriteReadData/2025/267650.pdf), [S-23](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151). In force: mostly from 13 May 2027.
 
@@ -672,11 +837,11 @@ Sources: [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](h
 
 **Status: not yet in force**, starts on 13 May 2027
 
-**Duty.** Tell each affected person and the Data Protection Board about every personal data breach without delay. Send the Board the details within 72 hours of becoming aware, or later if it agrees.
+**Duty.** Tell each affected person and the Data Protection Board about every personal data breach without delay. Send the Board the details within 72 hours of becoming aware, or later if it allows that on a written request.
 
 **Where.** Act section 8(6), p. 7; Rule 7, p. 26. Source [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](https://egazette.gov.in/WriteReadData/2025/267647.pdf), [S-22](https://egazette.gov.in/WriteReadData/2025/267650.pdf), checked on 19 December 2026.
 
-**Readiness.** The incident runbook covers the cloud, the portal and email (P-148). It does not say when or how to tell customers or the people concerned (P-153), and no messages are prepared (P-158). Alerts wait until the next working day (P-128). This comes on top of the 6 hours for CERT-In ([L-02](#l-02-report-listed-cyber-incidents-within-6-hours)). The two reports go to different bodies and have different contents.
+**Readiness.** The incident runbook covers the cloud, the portal and email (P-148). It does not say when or how to tell customers or the people concerned (P-153), and no messages are prepared (P-158). Alerts wait until the next working day (P-128). Both first notices are due without delay. The 72 hours are only for the details to the Board. This comes on top of the 6 hours for CERT-In ([L-02](#l-02-report-listed-cyber-incidents-within-6-hours)). The two reports go to different bodies and have different contents.
 
 **Facts for:** P-148. **Facts against:** P-128, P-153, P-158.
 
@@ -809,6 +974,7 @@ I left these out on purpose:
 | Debris limits and disposal at the end of the mission | S-15, Chapter III, paragraph 11 and Chapter XI, paragraph 3 | Spacecraft design and flight safety. Close-approach checks are included because they are daily operations. |
 | Planned re-entry | S-26, section II | Only for a controlled re-entry. The satellites have no propulsion (P-011) and the profile mentions no such plan. |
 | Records about satellites served for others, and supplying data only to their operators | S-15, Chapter IX, paragraphs j and n (first sentence) | Written for stations that serve other operators. The profile shows the station working only with the company's own satellites. |
+| Penalty for disclosing personal information in breach of a contract | Information Technology Act, section 72A (S-28, pp. 30-31 of the PDF) | It punishes a person who discloses with intent to cause loss or knowing that it is likely. It sets no routine task to compare. |
 | Accuracy of personal data | S-20, section 8(3) | Not in force yet, and only for data used in decisions about a person or passed to another company. No fact touches it. |
 
 ## What I could not confirm
@@ -818,7 +984,8 @@ I read every duty above in the official text itself. These points around them st
 | Point | Rows | Why it is open |
 |---|---|---|
 | Whether the government has exempted start-ups or other companies from some DPDP duties | [L-32](#l-32-give-a-clear-notice), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-39](#l-39-let-people-use-their-rights), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary) | Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. I did not search for such a notification. |
-| Whether section 43A of the IT Act and the rules made under it ask for more until then | [L-34](#l-34-protect-personal-data-with-reasonable-safeguards) | The DPDP Act removes section 43A only on 13 May 2027 (section 44(2)(a)). I did not read that section or its rules, so this page does not cover them. |
+| Whether the 2011 rules end on the same day as section 43A | [L-44](#l-44-publish-a-privacy-policy), [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission), [L-50](#l-50-give-data-only-to-companies-that-protect-it-as-well), [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it) | The DPDP Act removes section 43A and the power to make such rules (section 44(2)), but does not name the rules. I read this as their end. No official text that I read says so. |
+| Whether Rules 5 and 6 also protect the users at the customers that are companies | [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission) | The press note (S-30) ties these rules to a direct contract with the person. These users work for a customer and have no such contract. No official text that I read settles it. The statuses do not depend on it, because of the nine individual consultants (P-003). |
 | What the company's real IN-SPACe certificate would say | [L-10](#l-10-extend-the-authorisation-before-a-satellite-outlives-its-planned-life), [L-12](#l-12-send-commands-from-abroad-only-with-permission), [L-16](#l-16-report-dangerous-satellite-incidents-within-24-hours) | The profile mentions authorisation papers but not their terms. I compared the published norms and the sample certificate. |
 | See the row | [L-27](#l-27-register-before-selling-images-and-report-every-sale) | How the Remote Sensing Data Policy of 2011 relates to this duty. I found no official copy of that policy (S-19). |
 | See the row | [L-42](#l-42-follow-limits-on-sending-personal-data-abroad) | Whether the government has restricted a country or set conditions yet. I did not search for such an order. |
@@ -833,10 +1000,11 @@ Facts about the sources that are still unverified:
 | [S-16](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245313) | No space activities law has been enacted as of 2026-12-19. | Negative result; Parliament bill lists and the India Code Act index were not checked after July 2026. |
 | [S-18](https://www.dst.gov.in/static/uploads/2025/10/6a53f187bcd8170e3c34c29b30d12ab5.pdf) | The policy sets no satellite imagery resolution limit or imagery-sales rule. | Keyword search found none, but the document was not read in full. |
 | [S-19](https://www.isro.gov.in/FAQ_Applications.html) | Remote Sensing Data Policy 2011 (RSDP-2011) | No official copy could be opened (dos.gov.in and nrsc.gov.in URLs returned 404). The URL is ISRO's FAQ page, which refers to the policy; the policy text, date and current status are not confirmed. |
+| [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content) | No later amendment of these Rules exists. | The India Code record names none, but I did not search the Gazette for one. |
 
 ## Limits
 
 - This is a comparison of texts with a fictional profile. Nobody interviewed anyone or looked at a document of a real company.
 - I checked the parts of each duty that the profile can speak to. A real review would look at more.
-- Other Indian laws can apply to such a company, for example on telecommunications, employment, exports and tax. They are outside this page.
+- Other Indian laws can apply to such a company, for example the rest of the Information Technology Act and laws on telecommunications, employment, exports and tax. They are outside this page.
 - The texts are as I found them on 19 December 2026. Rules change, so check the dates before you use this.

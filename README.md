@@ -43,7 +43,7 @@ An AI second rater scored 15 random rows without seeing my scores, which were al
 
 ## Indian legal duties
 
-[`docs/india-legal-duties.md`](docs/india-legal-duties.md) compares the profile with duties from CERT-In's directions, IN-SPACe's norms, the geospatial guidelines and the Digital Personal Data Protection Act and Rules. Each duty has its exact place in the official text, the date I checked it, the facts for and against, and one of six statuses that I fixed in advance. Duties that start later have their start date and a readiness note instead of a score. Where official texts differ, the page gives both readings. It also has the deadlines for reporting and the duties that go to the risk register.
+[`docs/india-legal-duties.md`](docs/india-legal-duties.md) compares the profile with duties from CERT-In's directions, IN-SPACe's norms, the geospatial guidelines, section 43A of the IT Act with its 2011 rules, and the Digital Personal Data Protection Act and Rules that follow them in May 2027. Each duty has its exact place in the official text, the date I checked it, the facts for and against, and one of six statuses that I fixed in advance. Duties that start later have their start date and a readiness note instead of a score. Where official texts differ, the page gives both readings. It also has the deadlines for reporting and the duties that go to the risk register.
 
 This is not legal advice and not a finding of compliance. The judgements are in [`data/india.yml`](data/india.yml), and the build works out every status from them.
 

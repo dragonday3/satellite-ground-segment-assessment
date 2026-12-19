@@ -686,3 +686,71 @@ sources:
       - claim: Lists security, military, nuclear, space and other sites that must not be labelled in geospatial data and maps.
         locator: items 1-51, pp. 1-6
         status: verified
+
+  - id: S-28
+    title: The Information Technology Act, 2000, section 43A
+    publisher: Government of India (India Code)
+    identifier: Act No. 21 of 2000, s. 43A
+    version: India Code section record; compared with the India Code text of the whole Act as on 27 June 2025
+    published: "2000"
+    doc_status: in force until 13 May 2027, when section 44(2)(a) of S-20 omits it
+    url: https://indiacode.gov.in/server/api/core/items/d6b5c4f4-007b-4ed8-9a6f-a05c6305fb1d
+    pdf_url: https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (India Code pages are a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1e-it-act-2000-s43a-and-the-2011-rules
+    status: verified
+    facts:
+      - claim: A company that is negligent with reasonable security for sensitive personal data, and so causes wrongful loss or gain, must pay compensation to the person affected.
+        locator: s. 43A, pp. 21-22 of the PDF
+        status: verified
+      - claim: Section 43A has been in force since 27 October 2009.
+        locator: s. 43A, footnote (p. 21 of the PDF)
+        status: verified
+
+  - id: S-29
+    title: Information Technology (Reasonable security practices and procedures and sensitive personal data or information) Rules, 2011
+    publisher: Ministry of Communications and Information Technology, Department of Information Technology (India Code copy of the Gazette text)
+    identifier: G.S.R. 313(E)
+    version: as notified on 11 April 2011
+    published: "2011-04-11"
+    doc_status: in force; India Code lists it as not repealed. The power it was made under ends on 13 May 2027 (S-20, section 44(2)).
+    url: https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (India Code pages are a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1e-it-act-2000-s43a-and-the-2011-rules
+    status: verified
+    facts:
+      - claim: Sensitive personal data includes information relating to a password, and a password is any secret word, phrase, code or key used to get access to information.
+        locator: Rule 3(i) and Rule 2(1)(h), p. 2 of the PDF
+        status: verified
+      - claim: Rules 4 to 8 cover the privacy policy, collection, disclosure, transfer and security practices.
+        locator: pp. 2-5 of the PDF
+        status: verified
+      - claim: No later amendment of these Rules exists.
+        locator: India Code record
+        status: unverified
+        unverified_reason: The India Code record names none, but I did not search the Gazette for one.
+
+  - id: S-30
+    title: Clarification on Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 Under Section 43A of the Information Technology Act, 2000
+    publisher: Ministry of Communications and Information Technology (Press Information Bureau)
+    identifier: PIB Release ID 74990
+    version: original
+    published: "2011-08-24"
+    doc_status: press note that explains S-29; not part of the Rules
+    url: https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved; cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#1e-it-act-2000-s43a-and-the-2011-rules
+    status: verified
+    facts:
+      - claim: The Rules apply to companies and persons located in India. Rules 5 and 6 apply to a company that serves the people who give the data under a direct contract, not to one that handles such data for another legal entity under contract.
+        locator: press note, whole text
+        status: verified
+      - claim: Consent under Rule 5(1) can be given by any electronic means, and the privacy policy of Rule 4 belongs to the company, not to a contract.
+        locator: press note, whole text
+        status: verified

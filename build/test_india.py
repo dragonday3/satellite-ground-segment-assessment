@@ -64,6 +64,11 @@ def test_check():
     assert errs("L-06", **row, readings=two("evidenced", "evidenced"))              # readings must lead to different results
     assert errs("L-36", sources=["S-20", "S-21"]) and errs("L-04", notes="See S-15.")
 
+    old = copy.deepcopy(D)
+    old.laws["spdi"]["until"] = D.today
+    assert old.check()                                                              # a law that has ended
+    assert india.in_force(D.laws["spdi"], {}) == "until 13 May 2027"
+
 
 def test_page():
     p = india.page(D)
