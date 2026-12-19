@@ -4,6 +4,10 @@
 
 Changes to the company profile and the scoring rules have [their own log](docs/profile-changelog.md). Commits in brackets.
 
+## Not in a release yet
+
+- The report can be read [online](https://dragonday3.github.io/satellite-ground-segment-assessment/), on GitHub Pages. Its content is the same.
+
 ## 1.0.0, 2026-12-20
 
 ### Added

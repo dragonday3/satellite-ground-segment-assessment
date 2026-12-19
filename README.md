@@ -5,7 +5,7 @@
 
 Acme Orbital, based in Ahmedabad, India, flies three small Earth-observation satellites and sells the images. It has its own ground station in Gujarat, a rented backup station abroad and mission control in the cloud. This repository assesses how well it is protected and says what to fix first.
 
-**Read the report: [PDF](out/report.pdf)** or [HTML](out/report.html) (download it and open it in a browser). The first page is a summary.
+**Read the report: [open it in your browser](https://dragonday3.github.io/satellite-ground-segment-assessment/)** or get the [PDF](out/report.pdf). The first page is a summary.
 
 ## Key numbers
 
