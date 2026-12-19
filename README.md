@@ -23,13 +23,23 @@ I am building it in stages:
 
 The thick lines show the command path: the route commands, keys and flight software take to a satellite. [`docs/system-model.md`](docs/system-model.md) has three detail diagrams and tables of every element, data flow and trust boundary. The diagrams are generated from [`data/system.yml`](data/system.yml) and the profile, in the style set in [`DESIGN.md`](DESIGN.md).
 
+## Threats
+
+![Threat matrix: likelihood by impact, with the level written in every cell and the threat IDs](docs/img/threat-matrix.svg)
+
+[`docs/threat-model.md`](docs/threat-model.md) explains every threat: the elements it affects, the facts for and against it, the route and the size of the damage. It covers attacks, failures, mistakes and natural events, and keeps the threats that do not apply, with the reason. The build works out every likelihood, score and level from the judgements in [`data/threats.yml`](data/threats.yml).
+
+An AI second rater rated ten of the threats without seeing my ratings. [`docs/second-rating.md`](docs/second-rating.md) shows where we agreed, where we did not and how I settled it. It is a check on how clear my rules are, not an independent assessment.
+
 ## Status
 
 Work in progress. Sources are recorded in [`data/sources.yml`](data/sources.yml): each entry has its official URL, version, publication date and the date I checked it. Notes with locators and short quotes are in [`research/notes/phase1-sources/`](research/notes/phase1-sources/). Anything I could not confirm from the official text is marked unverified, with the reason.
 
 The operator profile is in [`data/profile.yml`](data/profile.yml) and the scoring method is in [`docs/methodology.md`](docs/methodology.md). Both are tagged `profile-v1`. Any later change to the profile is logged in [`docs/profile-changelog.md`](docs/profile-changelog.md). The pushed tag shows that I published the profile and the method before any assessment. It does not make the assessment independent, because I wrote both.
 
-The system model is done. It only restates the profile, so the profile has not changed since the tag. Nothing has been assessed yet: no threats, control ratings or risks.
+The system model is done. It only restates the profile, so the profile has not changed since the tag.
+
+The threat model is done, with the methodology unchanged since the tag. Controls, gaps, legal duties and the risk register come next.
 
 ## How it is built
 
@@ -37,11 +47,14 @@ Documents and data only: no lab, no containers. Python 3.10 with PyYAML and Jinj
 
 ```
 py -3.10 -m pip install -r requirements.txt
-py -3.10 build/build.py           # writes the diagrams and docs/system-model.md from the data
+py -3.10 build/build.py           # writes the diagrams, the matrix and the generated pages in docs/ from the data
 py -3.10 build/validate.py        # checks the data, the IDs in the documents and that generated files are current
 py -3.10 build/test_validate.py
 py -3.10 build/test_build.py      # checks the system model and the diagram layout
+py -3.10 build/test_threats.py    # checks the rating rules against the methodology, and the second rating
 ```
+
+`build/sparta.py` checks every SPARTA technique ID against the official v4.0.1 dataset, which you download from the address in [`data/sparta.yml`](data/sparta.yml).
 
 ## Related work
 
@@ -53,4 +66,6 @@ I used an AI coding assistant (Claude) to help draft text, write the build scrip
 
 ## License
 
-Code: MIT (see `LICENSE`). Written content and data: CC BY 4.0 (see `LICENSE-CONTENT`).
+Code: MIT (see `LICENSE`). Written content and data: CC BY 4.0 (see `LICENSE-CONTENT`). SPARTA technique IDs, titles and tactics stay under The Aerospace Corporation's licence, which is quoted there.
+
+The Aerospace Corporation. This work is reproduced and distributed with the permission of The Aerospace Corporation.

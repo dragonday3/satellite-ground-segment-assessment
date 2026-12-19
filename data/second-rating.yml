@@ -1,0 +1,45 @@
+# Second rating of 10 threats by an AI reviewer, and how I settled the differences.
+#
+# FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. The second rater is an AI model, not an independent assessor.
+# answers: the rater's file, unedited. mine: my ratings as they stood in first_commit, before the second rating.
+# impact: satellites, delivery, money, data, regulation, in that order.
+
+first_commit: "f758aab348adffec34bef0518c3f172cac0103d0"
+seed: "7633ae01ccc20df81b9cec0c367f8bb5d5e4ab79"
+date: 2026-12-19
+drawn_from: 36      # rated threats in first_commit. Threats added later are not in the draw.
+answers: research/notes/phase4-second-rating/answers.yml
+
+mine:
+  - {id: T-003, class: B, state: Partial, likelihood: 3, impact: [5, 3, 2, 1, 4]}
+  - {id: T-004, class: B, state: Partial, likelihood: 3, impact: [5, 4, 4, 1, 4]}
+  - {id: T-006, class: B, state: Controlled, likelihood: 2, impact: [5, 2, 2, 5, 4]}
+  - {id: T-007, class: C, state: Controlled, likelihood: 1, impact: [5, 3, 2, 1, 4]}
+  - {id: T-011, class: A, state: Partial, likelihood: 4, impact: [3, 3, 3, 3, 2]}
+  - {id: T-016, class: C, state: Open, likelihood: 3, impact: [2, 2, 2, 1, 2]}
+  - {id: T-022, class: A, state: Partial, likelihood: 4, impact: [1, 1, 1, 3, 2]}
+  - {id: T-023, class: B, state: Controlled, likelihood: 2, impact: [1, 1, 1, 3, 2]}
+  - {id: T-030, class: null, state: null, likelihood: 3, impact: [4, 4, 5, 1, 3]}
+  - {id: T-035, class: null, state: null, likelihood: 3, impact: [2, 2, 2, 1, 1]}
+
+# One row for every value that differs. settled is the value now in data/threats.yml.
+settled:
+  - {id: T-003, field: money, settled: 4, why: "Both are estimates without a fact behind them. I take the higher one. The same event in T-001 and T-005 now has the same size (CASE-06)."}
+  - {id: T-004, field: class, settled: C, why: "The second rater is right. Changing flight software so that it still runs on the satellite needs specialist skill, and the hardest step sets the class. The likelihood drops from 3 to 2."}
+  - {id: T-004, field: delivery, settled: 1, why: "The column is about delivery that has stopped. Without AO-1 customers wait longer, but delivery goes on. I applied this to every threat that ends with one satellite lost (CASE-05)."}
+  - {id: T-006, field: money, settled: 3, why: "Both are estimates without a fact behind them. I take the higher one."}
+  - {id: T-007, field: money, settled: 4, why: "As for T-003 (CASE-06)."}
+  - {id: T-011, field: delivery, settled: 4, why: "I had assumed 5 days to rebuild the station server, the second rater 10. Both are estimates without a fact behind them. I take the higher one. T-012 and T-013 use the same estimate (CASE-01), so all three scores rise from 12 to 16."}
+  - {id: T-011, field: regulation, settled: 3, why: "The ground station is named in the authorisation (P-172), so questions from a regulator are realistic. T-012 and T-013 follow."}
+  - {id: T-022, field: money, settled: 2, why: "Both are estimates without a fact behind them. I take the higher one."}
+  - {id: T-023, field: money, settled: 2, why: "Both are estimates without a fact behind them. I take the higher one."}
+  - {id: T-030, field: delivery, settled: 2, why: "As for T-004: customers wait longer, but delivery goes on (CASE-05)."}
+
+# Places where the second rater found the rules unclear or doubted a result. I have not changed the methodology.
+unclear:
+  - {about: T-004, text: "The rules do not say whether Acme Orbital's own release, stored at a build service, counts as a product before delivery. The skill needed leads to class C either way."}
+  - {about: T-003, text: "An insider can go around the code review (P-100). The second rater wrote that Open is arguable. That would give a likelihood of 4 and a score of 20, which is Critical. We both chose Partial. The review is meant to stop exactly this change and can be bypassed, which is the definition of Partial, so I do not see two possible states and the tie rule does not apply."}
+  - {about: T-023, text: "No class describes a theft away from a company site. We both used class B. The profile does not say whether data was read after the recorded theft. We both kept Controlled. Partial would give a score of 9, which is still Medium."}
+  - {about: T-007, text: "Section 3 says that impact describes the position with the controls in place, but likelihood already counts them. We both rated the impact as if the attack succeeds."}
+  - {about: T-011, text: "The delivery column says stopped, and most cases here are a partial loss. CASE-05 says how I handle that. The second rater also noted that a ruined modem would raise the impact to 5, which would make this threat Critical. We both sized it on the station server."}
+  - {about: T-030, text: "The fixed likelihood of 3 for a mistake takes no account of how rarely keys are changed. The second rater and I both think it is too high here. The rule stands."}

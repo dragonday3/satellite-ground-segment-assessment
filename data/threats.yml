@@ -7,7 +7,7 @@
 #
 #   kind: deliberate, failure (equipment, software or supplier), mistake, natural, or not applicable.
 #   helps / limits: profile facts that make the threat possible or worse, and facts that hold it back.
-#     A fact can be in both lists. "also" lists facts used only to size the impact or choose a class.
+#     A fact can be in both lists. "also" lists facts used only to size the impact or explain a choice.
 #   routes: deliberate threats only. Each step has an attacker class (A, B, C), a control state (Open, Partial,
 #     Controlled) and the reason. The build takes the hardest class and the best-controlled state of a route,
 #     and the most likely route of a threat.
@@ -23,7 +23,7 @@
 cases:
   - id: CASE-01
     name: Station control server lost
-    text: "The backup station takes over commanding in about 4 hours (P-143) and can bring down about a third of the normal imagery (P-027), so two thirds of the work is lost. I assume 5 days to rebuild the server. No fact gives a time: there is no recovery target (P-138) and the restore has never been tried (P-142). That is about 10 satellite-days. Income is about INR 6 lakh a day (P-002), so about INR 20 lakh of it is at stake."
+    text: "The backup station takes over commanding in about 4 hours (P-143) and can bring down about a third of the normal imagery (P-027), so two thirds of the work is lost. I assume 10 days to find the cause and rebuild the server. No fact gives a time: there is no recovery target (P-138) and the restore has never been tried (P-142). That is about 20 satellite-days. Income is about INR 6 lakh a day (P-002), so about INR 40 lakh of it is at stake. This assumes the modems survive. If one were ruined as well, CASE-02 would apply."
   - id: CASE-02
     name: Station modem, front-end computer or dish lost
     text: "As CASE-01, but for the 14 weeks a replacement takes (P-145). That is about 196 satellite-days and about INR 3.9 crore of income. I use the same 14 weeks for the dish, for which no fact gives a time."
@@ -34,8 +34,14 @@ cases:
     name: AO-1 lost for good
     text: "About 15 percent of the imagery sold (P-010), or about INR 3.3 crore of income a year (P-002)."
   - id: CASE-05
-    name: Delivery share
-    text: "When part of the imagery is lost, I treat delivery as stopped for the same share of customers. Two thirds lost means more than half of the customers are affected. 42 or 15 percent lost means fewer than half, so the delivery column scores one lower."
+    name: Delivery when only part of the imagery is lost
+    text: "When two thirds is lost, I treat delivery as stopped for more than half of the customers. When one satellite is lost, delivery does not stop: customers wait longer. I assume a wait of 2 to 7 days without AO-2 or AO-3, and 12 to 48 hours without AO-1. Fewer than half of the customers are affected, so the column scores one lower: 2 and 1."
+  - id: CASE-06
+    name: Someone else commands a satellite
+    text: "Imaging stops for 3 to 5 days while controllers regain trust in the system. With lasting harm to one satellite, outside investigators (P-156) and lost orders, I assume a cost of INR 1 to 4 crore. T-004 and T-006 are sized on their own: one affects AO-1 only, and in the other no command has been sent yet."
+  - id: CASE-07
+    name: Reports and questions from regulators
+    text: "The regulation column holds my assumptions about what would follow. The Indian duties are assessed in a later stage. CERT-In's list of incident types does not name satellites, radio links or ground stations (S-10), so some of the reports I assume may not be required."
 
 threats:
   # ---------- Commanding and keys ----------
@@ -53,8 +59,8 @@ threats:
           - {step: Send commands, class: A, state: Partial, why: "A second controller has to approve hazardous commands only (P-065)."}
     impact:
       satellites: [5, "Someone else can command a satellite."]
-      delivery: [3, "Imaging stops for a few days while controllers regain trust in the system."]
-      money: [2, "About 3 days of income."]
+      delivery: [3, "CASE-06."]
+      money: [4, "CASE-06."]
       data: [1]
       regulation: [4, "Loss of control of a satellite could bring conditions on the authorisation (P-172)."]
     sparta: [IA-0007.02, REC-0003.04]
@@ -71,13 +77,13 @@ threats:
     routes:
       - name: Commands that need no second person
         steps:
-          - {step: Send harmful commands, class: B, state: Partial, why: "Hazardous commands need a second controller and the system enforces it, but other commands do not (P-065)."}
+          - {step: Send harmful commands that are not on the hazardous list, class: B, state: Open, why: "The second approval covers only the hazardous list (P-065). For every other command, no fact shows anything that stops a certified controller."}
     impact:
       satellites: [3, "All three satellites out of work for about 3 days, or 9 satellite-days. The hazardous list keeps the worst commands out of one person's reach (P-065)."]
       delivery: [3, "About 3 days."]
       money: [2, "About INR 18 lakh of income."]
       data: [1]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: [IA-0007.02, IMP-0007]
     ccsds: ["3.4.10"]
 
@@ -91,16 +97,17 @@ threats:
     routes:
       - name: Insider
         steps:
-          - {step: Become cloud administrator, class: B, state: Partial, why: "The rights are limited to 4 hours and need a reason, but the fact describes a request that is logged, not a second person who approves it (P-068)."}
-          - {step: Change mission control or its access to the keys, class: B, state: Partial, why: "Code changes need a review (P-100), but a change made directly in the cloud is only reported the next day (P-102). Nobody can read a key out, yet mission control can ask for one to be used (P-078)."}
+          - {step: Become cloud administrator, class: B, state: Open, why: "Three people can get the rights by giving a reason. The request is logged, but no approval by a second person is mentioned (P-068)."}
+          - {step: Change mission control or its access to the keys, class: B, state: Partial, why: "Changes to mission control need a review by a second developer (P-100). A change made directly in the cloud avoids it and is only found by the daily comparison (P-102). Nobody can read a key out, yet mission control can ask for one to be used (P-078)."}
       - name: Outsider with a stolen administrator sign-in
         steps:
           - {step: Take over an administrator's sign-in, class: A, state: Controlled, why: "Administrators must use a hardware security key (P-063)."}
           - {step: Change mission control or its access to the keys, class: A, state: Partial, why: "As for the insider (P-100, P-102)."}
+    note: "The review is meant to stop exactly this change, and it can be bypassed. That is the definition of Partial, so the tie rule for two possible states does not apply. T-002 is different: the second approval was never meant to cover those commands. If this route counted as Open, the score would be 20 and the level Critical."
     impact:
       satellites: [5, "Someone else can command a satellite."]
-      delivery: [3, "Imaging stops for a few days while mission control is rebuilt and checked."]
-      money: [2, "About 3 days of income."]
+      delivery: [3, "CASE-06."]
+      money: [4, "CASE-06."]
       data: [1]
       regulation: [4, "Loss of control of a satellite could bring conditions on the authorisation (P-172)."]
     sparta: [IA-0007.02, LM-0007, DE-0011]
@@ -112,26 +119,27 @@ threats:
     kind: deliberate
     what: "Someone with a position at the code hosting and build provider (V-10) changes a tested AO-1 release before it goes to mission control. The satellite then runs their software."
     elements: [E-16, E-08, E-01]
-    helps: [P-014, P-125, P-162]
-    limits: [P-065, P-101, P-105, P-139]
+    helps: [P-014, P-125, P-149, P-162]
+    limits: [P-063, P-065, P-067, P-101, P-139]
     routes:
       - name: Change the release after the test
         steps:
-          - {step: Change the stored release, class: B, state: Partial, why: "Review, testing and written approval come before the upload (P-101). AO-1 checks a checksum only, which shows damage but not who made the file (P-014), and AO-1 releases are not signed (P-101)."}
+          - {step: Reach the stored release at V-10, class: B, state: Open, why: "No fact shows a control inside V-10, which has not completed the security form (P-162)."}
+          - {step: Change it so that it still works on AO-1, class: C, state: Partial, why: "This needs flight software skill. Review, testing and written approval come before the upload (P-101). AO-1 checks a checksum only, which shows damage but not who made the file (P-014), and AO-1 releases are not signed (P-101)."}
       - name: Outsider slips a change past review
         steps:
           - {step: Take over a developer's sign-in, class: A, state: Partial, why: "Developers may use a phone app as second factor (P-063), and accounts have been taken over by phishing (P-149)."}
-          - {step: Get the change through review, class: A, state: Controlled, why: "A second developer reviews every release and it runs for 72 hours on the engineering model (P-101)."}
-    note: "I count V-10 as class B, a position at a supplier. The class C rule for tampering before delivery is about products made by others. This is Acme Orbital's own software on a hosted service. AO-2 and AO-3 check a signature before they use a new image, so the same change would be refused there."
+          - {step: Write a change that passes review and testing, class: C, state: Controlled, why: "A second developer reviews every release and it runs for 72 hours on the engineering model (P-101)."}
+    note: "I first rated this class B. The second rater pointed out that changing flight software so that it still runs needs specialist skill, which is class C. AO-2 and AO-3 check a signature before they use a new image, so the same change would be refused there."
     impact:
       satellites: [5, "Software under someone else's control runs on AO-1, so they can command it."]
-      delivery: [4, "CASE-04: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [1]
       money: [4, "CASE-04."]
       data: [1]
       regulation: [4, "Loss of control of a satellite could bring conditions on the authorisation (P-172)."]
     sparta: [IA-0001.02, IA-0007.01]
     ccsds: ["3.4.12", "3.4.9"]
-    also: [P-063, P-149, P-172]
+    also: [P-172]
 
   - id: T-005
     title: Malicious code library ends up in mission control
@@ -146,8 +154,8 @@ threats:
           - {step: Get the library into a release, class: C, state: Partial, why: "The build blocks libraries with known critical vulnerabilities (P-105), which does not cover code nobody has reported yet. The methodology sets class C for tampering with a product before delivery."}
     impact:
       satellites: [5, "Code inside mission control can send commands, so someone else can command a satellite."]
-      delivery: [3, "Imaging stops for a few days while mission control is rebuilt and checked."]
-      money: [2, "About 3 days of income."]
+      delivery: [3, "CASE-06."]
+      money: [4, "CASE-06."]
       data: [1]
       regulation: [4, "Loss of control of a satellite could bring conditions on the authorisation (P-172)."]
     sparta: [IA-0001.01]
@@ -170,7 +178,7 @@ threats:
     impact:
       satellites: [5, "With the keys and a transmitter, someone else can command a satellite. The key of AO-1 cannot be changed (P-083)."]
       delivery: [2, "Imaging pauses for a day while keys are changed on AO-2 and AO-3 (P-081)."]
-      money: [2, "About INR 6 lakh of income for a day."]
+      money: [3, "I assume INR 30 to 80 lakh for the investigation, new keys and reduced use of AO-1."]
       data: [5, "Command keys exposed."]
       regulation: [4, "Could bring conditions on the authorisation (P-172)."]
     sparta: [RD-0003.02]
@@ -190,8 +198,8 @@ threats:
           - {step: Transmit a command the satellite accepts, class: C, state: Controlled, why: "Every command carries an authentication code and a counter, and the satellite rejects a wrong code or a used counter (P-016). This covers AO-1 too, although its commands are not encrypted (P-020)."}
     impact:
       satellites: [5, "Someone else can command a satellite."]
-      delivery: [3, "Imaging stops for a few days."]
-      money: [2, "About 3 days of income."]
+      delivery: [3, "CASE-06."]
+      money: [4, "CASE-06."]
       data: [1]
       regulation: [4, "Loss of control of a satellite could bring conditions on the authorisation (P-172)."]
     sparta: [IA-0008.01, EX-0001.01]
@@ -211,11 +219,11 @@ threats:
         steps:
           - {step: Block the signal, class: C, state: Open, why: "No fact shows anything that resists or detects interference, and nobody watches the spectrum (P-023)."}
     impact:
-      satellites: [2, "About 2 days until passes move to the backup station in Europe (P-143), with two thirds of the work lost after that: about 4 satellite-days."]
-      delivery: [2, "12 to 48 hours for most customers. The written switch to the backup station limits it (P-143)."]
-      money: [2, "About INR 8 lakh of income."]
+      satellites: [2, "I assume about 3 days. Passes move to the backup station in Europe after about 4 hours (P-143), and two thirds of the work is lost: about 6 satellite-days."]
+      delivery: [3, "About 3 days for more than half of the customers (CASE-05)."]
+      money: [2, "About INR 12 lakh of income."]
       data: [1]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: [EX-0016.01, EX-0016.02]
     ccsds: ["3.4.5"]
 
@@ -225,7 +233,7 @@ threats:
     what: "AO-1 sends everything unencrypted. Someone records it with their own dish, or reads it in the backup station provider's cloud storage."
     elements: [E-01, E-21, E-26, E-27]
     helps: [P-015, P-019, P-020, P-021, P-030]
-    limits: [P-010, P-161, P-163, P-165]
+    limits: [P-010, P-017, P-018, P-161, P-163, P-165]
     routes:
       - name: Someone at the backup station provider (V-02)
         steps:
@@ -238,7 +246,7 @@ threats:
       delivery: [1]
       money: [1]
       data: [3, "A week of AO-1 images (P-030) would cover orders of 2 to 9 customers. AO-1 makes about 15 percent of the imagery sold (P-010)."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: [EXF-0003.02, REC-0005.02, EXF-0009]
     ccsds: ["3.4.4"]
 
@@ -247,18 +255,18 @@ threats:
     kind: deliberate
     what: "Someone transmits made-up AO-1 telemetry during a pass, so controllers act on wrong information or customers get altered images."
     elements: [E-01, E-26, E-04, E-05]
-    helps: [P-020, P-021]
-    limits: [P-022, P-096, P-129, P-130]
+    helps: [P-020, P-021, P-023]
+    limits: [P-017, P-022, P-096, P-129, P-130]
     routes:
       - name: Imitate the AO-1 downlink
         steps:
           - {step: Transmit a signal the station accepts, class: C, state: Open, why: "AO-1's downlink is not encrypted (P-020), and no fact shows any check that telemetry or imagery really comes from AO-1. The checksum on imagery starts when it reaches the pipeline (P-096)."}
     impact:
-      satellites: [2, "Controllers stop AO-1 for a few days while they look for a fault that does not exist."]
+      satellites: [2, "Controllers stop AO-1 for about 3 days while they look for a fault that does not exist."]
       delivery: [1]
-      money: [1]
+      money: [2, "About INR 3 lakh of income."]
       data: [2, "An altered image could reach one customer."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: [DE-0002]
     ccsds: ["3.4.7", "3.4.2"]
 
@@ -268,56 +276,57 @@ threats:
     kind: deliberate
     what: "Someone steals V-07's password, finds its VPN account still switched on after a support session, and reaches the station control server and modems."
     elements: [E-05, E-06, E-07, E-31]
-    helps: [P-059, P-069, P-071, P-072, P-086, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-151, P-162, P-164]
-    limits: [P-070, P-071, P-077, P-084, P-085, P-113, P-143]
+    helps: [P-059, P-069, P-071, P-072, P-086, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-145, P-151, P-162, P-164]
+    limits: [P-018, P-070, P-071, P-077, P-084, P-085, P-113, P-143]
     routes:
       - name: Remote support account
         steps:
           - {step: Sign in with the support account, class: A, state: Partial, why: "The account only works after ground staff switch it on, and it needs a password (P-071). Nobody checks that it was switched off again (P-072)."}
           - {step: Move around the station network, class: A, state: Open, why: "Everything shares one network (P-086), and nothing watches its traffic (P-132)."}
+    note: "I size this on the station server (CASE-01). If the attacker ruined a modem as well, the 14-week replacement (P-145) would raise the impact to 5 and the level to Critical. I count that as the worst case, not the realistic one. T-014 covers deliberate damage on site."
     impact:
       satellites: [3, "CASE-01. The station holds no keys (P-084), so this does not let anyone command a satellite."]
-      delivery: [3, "CASE-01: about 5 days."]
+      delivery: [4, "CASE-01: about 10 days."]
       money: [3, "CASE-01."]
       data: [3, "AO-1 images of several customers can be read at the station (P-019)."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [3, "A regulator would ask about an intrusion at an authorised ground station (P-172)."]
     sparta: [IA-0009.02, RD-0002.01]
     ccsds: ["3.4.10", "3.4.12"]
-    also: [P-019]
+    also: [P-019, P-172]
 
   - id: T-012
     title: Malicious code brought into the station by hand
     kind: deliberate
     what: "Malicious code reaches the station control server on a USB drive, or through a device that someone plugs into the station network."
     elements: [E-05, E-06, E-07, E-25]
-    helps: [P-059, P-060, P-086, P-090, P-099, P-104, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-151, P-169]
-    limits: [P-084, P-143, P-168, P-169]
+    helps: [P-059, P-060, P-086, P-090, P-099, P-104, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-145, P-151, P-169]
+    limits: [P-018, P-084, P-097, P-143, P-168, P-169]
     routes:
       - name: USB drive
         steps:
-          - {step: Get code onto a drive that staff use, class: B, state: Open, why: "Ground staff move files with USB drives about once a month, and no fact shows the drives being checked (P-099)."}
+          - {step: Get code onto a drive that staff use, class: B, state: Open, why: "Ground staff move files with USB drives about once a month, and no fact shows the drives being checked (P-099). USB storage is blocked on laptops and workstations (P-097), but not on the station computers."}
           - {step: Run it on the server, class: B, state: Open, why: "The server has no malware protection (P-119)."}
       - name: Device plugged into the network
         steps:
-          - {step: Enter the equipment room, class: B, state: Partial, why: "The site has a fence and a guard (P-168). The room has an ordinary lock, and a contractor holds one of the five keys (P-169)."}
+          - {step: Enter the equipment room, class: B, state: Open, why: "The guards' own company holds a key (P-169), so for them neither the fence and guard (P-168) nor the lock is in the way."}
           - {step: Connect a device, class: B, state: Open, why: "Nothing detects or blocks an unknown device (P-090)."}
     impact:
       satellites: [3, "CASE-01. The station holds no keys (P-084), so this does not let anyone command a satellite."]
-      delivery: [3, "CASE-01: about 5 days."]
+      delivery: [4, "CASE-01: about 10 days."]
       money: [3, "CASE-01."]
       data: [3, "AO-1 images of several customers can be read at the station (P-019)."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [3, "A regulator would ask about an intrusion at an authorised ground station (P-172)."]
     sparta: [IA-0011, PER-0003]
     ccsds: ["3.4.9"]
-    also: [P-019]
+    also: [P-019, P-172]
 
   - id: T-013
     title: Shared station administrator account misused
     kind: deliberate
     what: "A present or former member of the ground staff uses the shared administrator account to change or wipe the station control server."
     elements: [E-06, E-05, E-07]
-    helps: [P-062, P-069, P-103, P-104, P-123, P-141, P-142, P-151, P-169]
-    limits: [P-054, P-061, P-070, P-084, P-143]
+    helps: [P-062, P-069, P-103, P-104, P-123, P-141, P-142, P-145, P-151, P-169]
+    limits: [P-018, P-054, P-061, P-070, P-084, P-143]
     routes:
       - name: Present ground staff
         steps:
@@ -328,13 +337,13 @@ threats:
           - {step: Use the shared account, class: B, state: Open, why: "The password was last changed in August 2025 (P-069), and the leaver checklist does not mention the account (P-062)."}
     impact:
       satellites: [3, "CASE-01."]
-      delivery: [3, "CASE-01: about 5 days."]
+      delivery: [4, "CASE-01: about 10 days."]
       money: [3, "CASE-01."]
-      data: [2, "AO-1 images of at least one customer can be read at the station (P-019)."]
-      regulation: [2, "An incident report would be due."]
+      data: [3, "AO-1 images of several customers can be read at the station (P-019)."]
+      regulation: [3, "A regulator would ask about an intrusion at an authorised ground station (P-172)."]
     sparta: [DE-0002.01, PER-0005]
     ccsds: ["3.4.10"]
-    also: [P-019]
+    also: [P-019, P-172]
 
   - id: T-014
     title: Station equipment damaged or stolen
@@ -342,17 +351,20 @@ threats:
     what: "Someone gets into the station site and damages or steals the dish, the modems or the front-end computer."
     elements: [E-04, E-05, E-06, E-07, E-25]
     helps: [P-024, P-025, P-059, P-095, P-138, P-145, P-169]
-    limits: [P-026, P-027, P-143, P-168, P-170]
+    limits: [P-018, P-026, P-027, P-143, P-168, P-170]
     routes:
-      - name: Enter the site
+      - name: Someone who already has access
         steps:
-          - {step: Reach the equipment, class: B, state: Partial, why: "There is a fence and a guard at all hours (P-168). The equipment room has an ordinary lock, V-08 holds a key (P-169), and the guards get no security instructions (P-059)."}
+          - {step: Damage or remove the equipment, class: B, state: Open, why: "V-08 provides the guards and holds a key to the equipment room (P-168, P-169). No fact shows anything that limits what a key holder does inside, and the guards get no security instructions (P-059)."}
+      - name: Someone from outside
+        steps:
+          - {step: Reach the equipment, class: B, state: Partial, why: "There is a fence and a guard at all hours (P-168), but the room has only an ordinary lock (P-169)."}
     impact:
       satellites: [4, "CASE-02."]
       delivery: [5, "CASE-02: 14 weeks for more than half of the customers (CASE-05)."]
       money: [4, "CASE-02."]
-      data: [2, "The server's disk is not encrypted (P-095), so recent AO-1 images could be read."]
-      regulation: [2, "An incident report would be due."]
+      data: [3, "The server's disk is not encrypted (P-095), so AO-1 images of several customers could be read."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: []
     ccsds: ["3.4.3", "Figure 3-2"]
 
@@ -370,7 +382,7 @@ threats:
     note: "The satellites already in orbit cannot be inspected. The same gap would apply to anything bought next."
     impact:
       satellites: [4, "CASE-03: one satellite lost."]
-      delivery: [4, "CASE-03: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [2, "Customers wait 2 to 7 days longer, fewer than half of them (CASE-05)."]
       money: [5, "CASE-03."]
       data: [1]
       regulation: [3, "A regulator would ask about a satellite that is lost for an unknown reason."]
@@ -382,7 +394,7 @@ threats:
     kind: deliberate
     what: "Someone transmits false satellite-navigation signals near the station, so its clock drifts and the dish points at the wrong moment."
     elements: [E-04, E-05, E-06]
-    helps: [P-133, P-134, P-025]
+    helps: [P-023, P-025, P-133, P-134]
     limits: [P-022, P-129, P-143]
     routes:
       - name: False navigation signal
@@ -393,23 +405,27 @@ threats:
       delivery: [2, "12 to 48 hours."]
       money: [2, "About INR 4 lakh of income."]
       data: [1]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: []
     ccsds: ["3.4.7", "3.4.2"]
 
   # ---------- Cloud, portal and office ----------
   - id: T-017
-    title: Cloud systems encrypted or wiped for ransom
+    title: Cloud systems copied, then encrypted or wiped
     kind: deliberate
-    what: "An outsider takes over an administrator's access, copies the imagery archive, then encrypts or deletes the mission systems and their backups."
+    what: "A cloud administrator, or an outsider who has taken over their access, copies the imagery archive, then encrypts or deletes the mission systems and their backups."
     elements: [E-08, E-09, E-12, E-13, E-14, E-19, E-20]
     helps: [P-011, P-068, P-128, P-156]
-    limits: [P-063, P-087, P-092, P-093, P-107, P-109, P-115, P-122, P-126, P-136, P-137, P-144, P-148, P-154]
+    limits: [P-054, P-063, P-067, P-087, P-092, P-093, P-107, P-109, P-115, P-122, P-126, P-136, P-137, P-144, P-148, P-154]
     routes:
+      - name: Insider
+        steps:
+          - {step: Become cloud administrator, class: B, state: Open, why: "As in T-003: a logged request, with no approval mentioned (P-068)."}
+          - {step: Copy and delete the data, class: B, state: Open, why: "The rights cover the backup storage too (P-068), and no fact shows a limit on what an administrator may delete. The rights end after 4 hours, which is long enough to delete everything."}
       - name: Stolen administrator sign-in
         steps:
           - {step: Take over an administrator's sign-in, class: A, state: Controlled, why: "Administrators must use a hardware security key (P-063)."}
-          - {step: Reach the backups as well, class: A, state: Partial, why: "Administrator rights last 4 hours at a time, but they cover the backup storage too (P-068)."}
+          - {step: Reach the backups as well, class: A, state: Open, why: "As for the insider (P-068)."}
     impact:
       satellites: [3, "I assume 3 days to rebuild, longer than the tested targets (P-137), because the backups are hit too. That is about 9 satellite-days."]
       delivery: [3, "About 3 days."]
@@ -437,7 +453,7 @@ threats:
       delivery: [1]
       money: [1]
       data: [2, "One customer's images and the contact details of its users."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: [IA-0009.03]
     ccsds: ["3.4.10", "3.4.7"]
 
@@ -451,7 +467,7 @@ threats:
     routes:
       - name: Flaw in the portal
         steps:
-          - {step: Use a flaw, class: A, state: Controlled, why: "The portal is tested by an outside firm every year (P-117), scanned every week (P-115) and patched within 7 days for critical fixes (P-109). No fact shows a way around these."}
+          - {step: Use a flaw, class: A, state: Partial, why: "The portal is tested every year (P-117), scanned every week (P-115) and patched (P-109). The library check covers only known vulnerabilities (P-105), so it does not stop a flaw nobody has reported yet. I read it the same way in T-005."}
     impact:
       satellites: [1]
       delivery: [2, "The portal is closed for about a day while it is fixed."]
@@ -478,7 +494,7 @@ threats:
       delivery: [2, "Up to a day."]
       money: [1]
       data: [1]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: []
     ccsds: ["3.4.6"]
 
@@ -487,8 +503,8 @@ threats:
     kind: deliberate
     what: "Someone tricks one of the six people in sales and finance into giving up their sign-in, then copies the customer and billing records."
     elements: [E-24, E-15]
-    helps: [P-033, P-125, P-128, P-153, P-162, P-176]
-    limits: [P-055, P-061, P-063, P-076, P-120]
+    helps: [P-033, P-125, P-128, P-149, P-153, P-162, P-176]
+    limits: [P-055, P-061, P-063, P-076, P-120, P-126]
     routes:
       - name: Phishing
         steps:
@@ -497,11 +513,10 @@ threats:
       satellites: [1]
       delivery: [1]
       money: [2, "Cost of the response and some lost orders."]
-      data: [4, "Contact details of more than 100 people. The portal sends account details to these records for about 240 accounts (P-033)."]
+      data: [4, "Contact details of more than 100 people. The portal sends account details to these records (DF-31), and it has about 240 accounts (P-033)."]
       regulation: [3, "A regulator would ask about a leak of personal data."]
     sparta: []
     ccsds: ["3.4.10", "Figure 3-2"]
-    also: [P-149]
 
   - id: T-022
     title: Staff mailbox or shared folder taken over
@@ -517,10 +532,10 @@ threats:
     impact:
       satellites: [1]
       delivery: [1]
-      money: [1]
+      money: [2, "I assume INR 2 to 10 lakh for the investigation and for contacting customers."]
       data: [3, "One mailbox holds contact details of 11 to 100 people. Outgoing mail and shared folders are not checked for confidential data (P-098)."]
-      regulation: [2, "An incident report would be due, as it was for the two earlier cases (P-150)."]
-    sparta: [REC-0009]
+      regulation: [2, "The two earlier cases were reported to CERT-In (P-150)."]
+    sparta: []
     ccsds: ["3.4.10", "Figure 3-2"]
     also: [P-150]
 
@@ -535,15 +550,17 @@ threats:
       - name: Theft
         steps:
           - {step: Take the laptop, class: B, state: Open, why: "It has happened once since 2024 (P-149)."}
-          - {step: Read the disk or use a sign-in, class: B, state: Controlled, why: "The disk is encrypted (P-094) and signing in needs a second factor (P-063). No fact shows that the earlier theft exposed any data."}
+          - {step: Read the disk or use a sign-in, class: B, state: Controlled, why: "The disk is encrypted (P-094) and signing in needs a second factor (P-063). No fact says whether data was read after the earlier theft, so it does not show a way around."}
     impact:
       satellites: [1]
       delivery: [1]
-      money: [1]
+      money: [2, "I assume INR 2 to 10 lakh for the investigation and for contacting customers."]
       data: [3, "Files with contact details of 11 to 100 people."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [2, "I assume a report with no further action (CASE-07)."]
     sparta: []
     ccsds: ["Figure 3-2"]
+    also: [P-150]
+    note: "The earlier laptop theft was not reported to CERT-In (P-150)."
 
   # ---------- Satellites ----------
   - id: T-024
@@ -560,7 +577,7 @@ threats:
     note: "The lookup table gives this a likelihood of 3, the same as jamming. I think that is too high. Very few states could do this, and a small commercial imaging satellite is an unlikely target. The methodology has no class for means that only a state has, and it does not let me adjust a result, so the computed level stands and I flag it here."
     impact:
       satellites: [4, "CASE-03: one satellite lost."]
-      delivery: [4, "CASE-03: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [2, "Customers wait 2 to 7 days longer, fewer than half of them (CASE-05)."]
       money: [5, "CASE-03."]
       data: [1]
       regulation: [3, "A regulator would ask about the loss and the debris."]
@@ -576,10 +593,10 @@ threats:
     limits: [P-011, P-129, P-155, P-166]
     impact:
       satellites: [4, "CASE-03: one satellite lost."]
-      delivery: [4, "CASE-03: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [2, "Customers wait 2 to 7 days longer, fewer than half of them (CASE-05)."]
       money: [5, "CASE-03."]
       data: [1]
-      regulation: [2, "A report would be due."]
+      regulation: [3, "A regulator would ask about a lost satellite (CASE-07)."]
     sparta: []
     ccsds: ["Figure 3-2"]
 
@@ -610,7 +627,7 @@ threats:
     note: "Controllers check warnings every day (P-135), but the satellites have no propulsion (P-011), so a warning does not prevent a hit."
     impact:
       satellites: [4, "CASE-03: one satellite lost."]
-      delivery: [4, "CASE-03: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [2, "Customers wait 2 to 7 days longer, fewer than half of them (CASE-05)."]
       money: [5, "CASE-03."]
       data: [1]
       regulation: [3, "A regulator would ask about the loss and the debris."]
@@ -627,10 +644,10 @@ threats:
     note: "I use AO-1 as the bad case. AO-2 and AO-3 return to their previous image if a new one fails to start (P-013). No fact shows that AO-1 can do that."
     impact:
       satellites: [4, "CASE-04: one satellite lost."]
-      delivery: [4, "CASE-04: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [1]
       money: [4, "CASE-04."]
       data: [1]
-      regulation: [2, "A report would be due."]
+      regulation: [3, "A regulator would ask about a lost satellite (CASE-07)."]
     sparta: []
     ccsds: ["3.4.9"]
 
@@ -643,7 +660,7 @@ threats:
     limits: [P-011, P-035, P-056, P-065, P-129, P-130]
     impact:
       satellites: [2, "One satellite out of work for 2 to 3 days."]
-      delivery: [2, "Up to 48 hours."]
+      delivery: [1]
       money: [2, "About INR 5 to 8 lakh of income (CASE-03)."]
       data: [1]
       regulation: [1]
@@ -659,7 +676,7 @@ threats:
     limits: [P-079, P-080, P-081]
     impact:
       satellites: [4, "CASE-03: a satellite that accepts no commands is lost."]
-      delivery: [4, "CASE-03: 30 days or more, for fewer than half of the customers (CASE-05)."]
+      delivery: [2, "Customers wait 2 to 7 days longer, fewer than half of them (CASE-05)."]
       money: [5, "CASE-03."]
       data: [1]
       regulation: [3, "A regulator would ask about a satellite that cannot be controlled."]
@@ -669,12 +686,12 @@ threats:
 
   # ---------- Station, cloud and supplier failures ----------
   - id: T-031
-    title: Station modem or front-end computer fails
+    title: Station equipment fails
     kind: failure
-    what: "The modem or the front-end computer breaks down. There is no spare."
-    elements: [E-05]
-    helps: [P-028, P-111, P-112, P-138, P-145]
-    limits: [P-026, P-027, P-143, P-170]
+    what: "The dish, the station control server, the modem or the front-end computer breaks down. There is no spare modem or front-end computer."
+    elements: [E-04, E-05, E-06]
+    helps: [P-028, P-111, P-112, P-138, P-142, P-145]
+    limits: [P-026, P-027, P-114, P-141, P-143, P-170]
     impact:
       satellites: [4, "CASE-02."]
       delivery: [5, "CASE-02: 14 weeks for more than half of the customers (CASE-05)."]
@@ -709,9 +726,9 @@ threats:
     limits: [P-029, P-143, P-146, P-170]
     note: "Both network links come from the same provider (V-09), so one fault there can stop both."
     impact:
-      satellites: [2, "About 2 days with two thirds of the work lost: about 4 satellite-days."]
-      delivery: [2, "12 to 48 hours."]
-      money: [2, "About INR 8 lakh of income."]
+      satellites: [2, "I assume about 36 hours with two thirds of the work lost: about 3 satellite-days."]
+      delivery: [2, "About 36 hours."]
+      money: [2, "About INR 6 lakh of income."]
       data: [1]
       regulation: [1]
     sparta: []
@@ -740,9 +757,10 @@ threats:
     elements: [E-08, E-09, E-10, E-12, E-13, E-14, E-19]
     helps: [P-031]
     limits: [P-011, P-136, P-137, P-144, P-165]
+    note: "The backup and recovery facts do not name the key store or the image pipeline (P-136, P-144). I therefore assume about a day, not the tested 4 hours."
     impact:
-      satellites: [2, "Mission control is back in about 4 hours (P-137), but imaging takes about a day to catch up: up to 3 satellite-days."]
-      delivery: [2, "The portal is back within 24 hours (P-137)."]
+      satellites: [2, "About a day until imaging is back to normal: up to 3 satellite-days."]
+      delivery: [2, "The tested target for the portal is 24 hours (P-137). I assume image processing takes somewhat longer."]
       money: [2, "About INR 6 lakh of income."]
       data: [1]
       regulation: [1]
@@ -761,7 +779,7 @@ threats:
       delivery: [1]
       money: [2, "Cost of the response and some lost orders."]
       data: [4, "The archive holds images of 10 or more customers (P-003). The daily comparison limits the time (P-102), not the number of customers."]
-      regulation: [2, "An incident report would be due."]
+      regulation: [3, "A regulator would ask about a leak of this size."]
     sparta: []
     ccsds: ["3.4.9"]
     also: [P-003]
@@ -795,7 +813,43 @@ threats:
     sparta: [IA-0004.02]
     ccsds: ["3.4.10"]
 
+  # ---------- Added after the review, with new numbers so that the earlier ones stay the same ----------
+  - id: T-041
+    title: Sign-in service unavailable
+    kind: failure
+    what: "The identity provider is down. Staff cannot sign in to mission control, planning, the other cloud systems or the station VPN."
+    elements: [E-15, E-07, E-08, E-09]
+    helps: [P-063, P-070, P-092]
+    limits: [P-007, P-011, P-165]
+    note: "No fact shows another way to sign in. Passes that are already approved still run by themselves (P-007), and the satellites wait 72 hours before they enter safe mode (P-011)."
+    impact:
+      satellites: [2, "I assume an outage of about a day. Approved passes run, but no new schedule can be approved: up to 3 satellite-days."]
+      delivery: [2, "About a day."]
+      money: [2, "About INR 6 lakh of income."]
+      data: [1]
+      regulation: [1]
+    sparta: []
+    ccsds: ["3.4.3"]
+
+  - id: T-042
+    title: Backup ground station unavailable
+    kind: failure
+    what: "The rented station in Europe stops its service, or its access token no longer works. The own station is still running."
+    elements: [E-21, E-27]
+    helps: [P-027, P-073]
+    limits: [P-026, P-073, P-163]
+    note: "V-02 holds no keys (P-084), so a fault there can stop commands but cannot create them. Losing both stations at once would be the worst case, not a realistic one."
+    also: [P-084]
+    impact:
+      satellites: [2, "About 15 percent of passes (P-026) lost for about 10 days: about 4 to 5 satellite-days."]
+      delivery: [1]
+      money: [2, "About INR 9 lakh of income."]
+      data: [1]
+      regulation: [1]
+    sparta: []
+    ccsds: ["3.4.3"]
+
 # Elements that no applicable threat names, and why.
 uncovered:
-  - {id: E-22, why: "No threat starts or ends at the office network. Only enrolled devices can join it (P-089), the operations room is separated from it (P-088), and controllers can work without it (P-147)."}
-  - {id: E-29, why: "The satellites have no propulsion (P-011), so wrong or missing orbit warnings would change nothing that Acme Orbital can do."}
+  - {id: E-22, why: "No threat starts or ends at the office network. Only enrolled devices and the satellite engineering model can join it (P-089), the operations room is separated from it (P-088), and controllers can work without it (P-147)."}
+  - {id: E-29, why: "It sends close-approach warnings and orbit data (DF-24). The satellites have no propulsion (P-011), so a wrong warning changes nothing Acme Orbital can do. No fact says how planning uses the orbit data or what happens without it, so I cannot rate that part."}

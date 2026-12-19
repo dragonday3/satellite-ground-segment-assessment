@@ -157,7 +157,3 @@ techniques:
   name: Downlink Intercept
   tactic: Reconnaissance
   url: https://sparta.aerospace.org/technique/REC-0005/02/
-- id: REC-0009
-  name: Gather Mission Information
-  tactic: Reconnaissance
-  url: https://sparta.aerospace.org/technique/REC-0009/

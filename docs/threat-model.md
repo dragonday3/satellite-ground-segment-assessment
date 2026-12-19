@@ -5,7 +5,7 @@
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
 > Acme Orbital does not exist. I wrote the company and its systems for this exercise.
 
-This page lists what could go wrong at Acme Orbital and how serious each case is today, with the controls the [profile](../data/profile.yml) describes. It has 40 threats. 36 apply and are rated: 24 deliberate, 4 failures, 5 mistakes and 3 natural events. The other 4 do not apply and stay in the list with the reason.
+This page lists what could go wrong at Acme Orbital and how serious each case is today, with the controls the [profile](../data/profile.yml) describes. It has 42 threats. 38 apply and are rated: 24 deliberate, 6 failures, 5 mistakes and 3 natural events. The other 4 do not apply and stay in the list with the reason.
 
 It is a chosen list, not a copy of SPARTA. It leaves out techniques that the profile says nothing about. It does not rate controls or propose fixes.
 
@@ -13,44 +13,46 @@ It is a chosen list, not a copy of SPARTA. It leaves out techniques that the pro
 
 ![Matrix of likelihood and impact with the threat IDs in each cell. The table below has the same content.](img/threat-matrix.svg)
 
-**Critical: 0**, **High: 21**, **Medium: 14**, **Low: 1**.
+**Critical: 1**, **High: 23**, **Medium: 13**, **Low: 1**.
 
 | ID | Threat | Kind | Likelihood | Impact | Score | Level |
 |---|---|---|---|---|---|---|
+| [T-014](#t-014-station-equipment-damaged-or-stolen) | Station equipment damaged or stolen | Deliberate | 4 | 5 | 20 | **Critical** |
+| [T-011](#t-011-outsider-enters-the-station-through-the-integrators-support-account) | Outsider enters the station through the integrator's support account | Deliberate | 4 | 4 | 16 | **High** |
+| [T-012](#t-012-malicious-code-brought-into-the-station-by-hand) | Malicious code brought into the station by hand | Deliberate | 4 | 4 | 16 | **High** |
+| [T-013](#t-013-shared-station-administrator-account-misused) | Shared station administrator account misused | Deliberate | 4 | 4 | 16 | **High** |
+| [T-017](#t-017-cloud-systems-copied-then-encrypted-or-wiped) | Cloud systems copied, then encrypted or wiped | Deliberate | 4 | 4 | 16 | **High** |
+| [T-019](#t-019-portal-or-api-broken-into) | Portal or API broken into | Deliberate | 4 | 4 | 16 | **High** |
 | [T-021](#t-021-customer-and-billing-records-opened-with-a-phished-staff-sign-in) | Customer and billing records opened with a phished staff sign-in | Deliberate | 4 | 4 | 16 | **High** |
 | [T-003](#t-003-cloud-administrator-rights-used-to-take-control-of-mission-control) | Cloud administrator rights used to take control of mission control | Deliberate | 3 | 5 | 15 | **High** |
-| [T-004](#t-004-flight-software-for-ao-1-altered-at-the-build-service) | Flight software for AO-1 altered at the build service | Deliberate | 3 | 5 | 15 | **High** |
-| [T-014](#t-014-station-equipment-damaged-or-stolen) | Station equipment damaged or stolen | Deliberate | 3 | 5 | 15 | **High** |
 | [T-015](#t-015-tampered-parts-or-software-from-a-supplier) | Tampered parts or software from a supplier | Deliberate | 3 | 5 | 15 | **High** |
 | [T-024](#t-024-satellite-attacked-with-a-weapon-or-high-energy-beam) | Satellite attacked with a weapon or high-energy beam | Deliberate | 3 | 5 | 15 | **High** |
 | [T-025](#t-025-satellite-fails) | Satellite fails | Failure | 3 | 5 | 15 | **High** |
 | [T-030](#t-030-key-change-goes-wrong) | Key change goes wrong | Mistake | 3 | 5 | 15 | **High** |
-| [T-031](#t-031-station-modem-or-front-end-computer-fails) | Station modem or front-end computer fails | Failure | 3 | 5 | 15 | **High** |
+| [T-031](#t-031-station-equipment-fails) | Station equipment fails | Failure | 3 | 5 | 15 | **High** |
 | [T-028](#t-028-flight-software-update-goes-wrong) | Flight software update goes wrong | Mistake | 3 | 4 | 12 | **High** |
 | [T-036](#t-036-cloud-setting-exposes-the-imagery-archive-by-mistake) | Cloud setting exposes the imagery archive by mistake | Mistake | 3 | 4 | 12 | **High** |
+| [T-002](#t-002-controller-misuses-their-own-access) | Controller misuses their own access | Deliberate | 4 | 3 | 12 | **High** |
 | [T-009](#t-009-ao-1-imagery-and-telemetry-read-by-someone-else) | AO-1 imagery and telemetry read by someone else | Deliberate | 4 | 3 | 12 | **High** |
-| [T-011](#t-011-outsider-enters-the-station-through-the-integrators-support-account) | Outsider enters the station through the integrator's support account | Deliberate | 4 | 3 | 12 | **High** |
-| [T-012](#t-012-malicious-code-brought-into-the-station-by-hand) | Malicious code brought into the station by hand | Deliberate | 4 | 3 | 12 | **High** |
-| [T-013](#t-013-shared-station-administrator-account-misused) | Shared station administrator account misused | Deliberate | 4 | 3 | 12 | **High** |
 | [T-022](#t-022-staff-mailbox-or-shared-folder-taken-over) | Staff mailbox or shared folder taken over | Deliberate | 4 | 3 | 12 | **High** |
 | [T-001](#t-001-outsider-takes-over-a-controllers-session-and-sends-commands) | Outsider takes over a controller's session and sends commands | Deliberate | 2 | 5 | 10 | **High** |
+| [T-004](#t-004-flight-software-for-ao-1-altered-at-the-build-service) | Flight software for AO-1 altered at the build service | Deliberate | 2 | 5 | 10 | **High** |
 | [T-005](#t-005-malicious-code-library-ends-up-in-mission-control) | Malicious code library ends up in mission control | Deliberate | 2 | 5 | 10 | **High** |
 | [T-006](#t-006-offline-copy-of-the-keys-taken-from-the-safe) | Offline copy of the keys taken from the safe | Deliberate | 2 | 5 | 10 | **High** |
 | [T-027](#t-027-satellite-hit-by-debris) | Satellite hit by debris | Natural event | 2 | 5 | 10 | **High** |
 | [T-034](#t-034-storm-flood-or-lightning-damages-the-station) | Storm, flood or lightning damages the station | Natural event | 2 | 5 | 10 | **High** |
-| [T-002](#t-002-controller-misuses-their-own-access) | Controller misuses their own access | Deliberate | 3 | 3 | 9 | **Medium** |
-| [T-017](#t-017-cloud-systems-encrypted-or-wiped-for-ransom) | Cloud systems encrypted or wiped for ransom | Deliberate | 2 | 4 | 8 | **Medium** |
-| [T-019](#t-019-portal-or-api-broken-into) | Portal or API broken into | Deliberate | 2 | 4 | 8 | **Medium** |
+| [T-008](#t-008-radio-link-jammed-on-purpose) | Radio link jammed on purpose | Deliberate | 3 | 3 | 9 | **Medium** |
 | [T-018](#t-018-customer-account-taken-over) | Customer account taken over | Deliberate | 4 | 2 | 8 | **Medium** |
 | [T-023](#t-023-data-read-from-a-stolen-laptop) | Data read from a stolen laptop | Deliberate | 2 | 3 | 6 | **Medium** |
 | [T-026](#t-026-solar-storm-upsets-the-satellites) | Solar storm upsets the satellites | Natural event | 2 | 3 | 6 | **Medium** |
-| [T-008](#t-008-radio-link-jammed-on-purpose) | Radio link jammed on purpose | Deliberate | 3 | 2 | 6 | **Medium** |
 | [T-010](#t-010-false-ao-1-telemetry-sent-to-the-station) | False AO-1 telemetry sent to the station | Deliberate | 3 | 2 | 6 | **Medium** |
 | [T-016](#t-016-station-clock-misled) | Station clock misled | Deliberate | 3 | 2 | 6 | **Medium** |
 | [T-029](#t-029-wrong-command-or-schedule-sent-by-mistake) | Wrong command or schedule sent by mistake | Mistake | 3 | 2 | 6 | **Medium** |
 | [T-032](#t-032-wrong-change-to-station-equipment) | Wrong change to station equipment | Mistake | 3 | 2 | 6 | **Medium** |
 | [T-033](#t-033-station-loses-power-or-both-network-links) | Station loses power or both network links | Failure | 3 | 2 | 6 | **Medium** |
 | [T-035](#t-035-main-cloud-region-goes-down) | Main cloud region goes down | Failure | 3 | 2 | 6 | **Medium** |
+| [T-041](#t-041-sign-in-service-unavailable) | Sign-in service unavailable | Failure | 3 | 2 | 6 | **Medium** |
+| [T-042](#t-042-backup-ground-station-unavailable) | Backup ground station unavailable | Failure | 3 | 2 | 6 | **Medium** |
 | [T-007](#t-007-forged-or-repeated-commands-from-another-transmitter) | Forged or repeated commands from another transmitter | Deliberate | 1 | 5 | 5 | **Medium** |
 | [T-020](#t-020-portal-flooded-with-traffic) | Portal flooded with traffic | Deliberate | 2 | 2 | 4 | **Low** |
 
@@ -60,11 +62,12 @@ The rules are in the [methodology](methodology.md), sections 3 and 6, which I fi
 
 - For a deliberate act I record what the attacker needs (class A, B or C) and whether a control stands in the way (Open, Partial or Controlled). A table turns the two into a likelihood.
 - A route is only as easy as its hardest step and its best-controlled step. If there are several routes, the most likely one counts.
+- A control that lets a person in because they are entitled to enter is not in their way. For insiders I count only what limits them after that. If nothing does, the state is Open. If something does but a fact shows a way around it, the state is Partial.
 - The profile records no history for any failure, mistake or natural event here, so the fixed values apply: 3 for failures and mistakes, 2 for natural events.
 - Impact is the highest of five columns, for a realistic bad case.
 - The build multiplies the two and looks up the level. I type none of the four values.
 
-**Limits.** The ratings are my judgement and compare the threats with each other. They do not predict how often anything happens. With only five steps for likelihood and impact, many threats share a score. The table also has no class for means that only a state has, which makes T-024 look more likely than I think it is.
+**Limits.** The ratings are my judgement and compare the threats with each other. They do not predict how often anything happens. With only five steps for likelihood and impact, many threats share a score. The table also has no class for means that only a state has, which makes T-024 look more likely than I think it is. T-003 and T-011 are High, but one different judgement in each would make them Critical. Their notes say what it is and why I did not make it.
 
 A [second rating](second-rating.md) by a separate AI reviewer shows how far another reader of the same rules agrees.
 
@@ -74,11 +77,13 @@ These are my own estimates for the size of an event. They use profile facts wher
 
 | ID | Event | Estimate |
 |---|---|---|
-| CASE-01 | Station control server lost | The backup station takes over commanding in about 4 hours (P-143) and can bring down about a third of the normal imagery (P-027), so two thirds of the work is lost. I assume 5 days to rebuild the server. No fact gives a time: there is no recovery target (P-138) and the restore has never been tried (P-142). That is about 10 satellite-days. Income is about INR 6 lakh a day (P-002), so about INR 20 lakh of it is at stake. |
+| CASE-01 | Station control server lost | The backup station takes over commanding in about 4 hours (P-143) and can bring down about a third of the normal imagery (P-027), so two thirds of the work is lost. I assume 10 days to find the cause and rebuild the server. No fact gives a time: there is no recovery target (P-138) and the restore has never been tried (P-142). That is about 20 satellite-days. Income is about INR 6 lakh a day (P-002), so about INR 40 lakh of it is at stake. This assumes the modems survive. If one were ruined as well, CASE-02 would apply. |
 | CASE-02 | Station modem, front-end computer or dish lost | As CASE-01, but for the 14 weeks a replacement takes (P-145). That is about 196 satellite-days and about INR 3.9 crore of income. I use the same 14 weeks for the dish, for which no fact gives a time. |
 | CASE-03 | AO-2 or AO-3 lost for good | AO-1 makes about 15 percent of the imagery sold (P-010). I split the rest evenly, so AO-2 or AO-3 makes about 42 percent. That is about INR 9 crore of income a year (P-002). No fact mentions a spare satellite, so I assume the loss lasts at least a year. |
 | CASE-04 | AO-1 lost for good | About 15 percent of the imagery sold (P-010), or about INR 3.3 crore of income a year (P-002). |
-| CASE-05 | Delivery share | When part of the imagery is lost, I treat delivery as stopped for the same share of customers. Two thirds lost means more than half of the customers are affected. 42 or 15 percent lost means fewer than half, so the delivery column scores one lower. |
+| CASE-05 | Delivery when only part of the imagery is lost | When two thirds is lost, I treat delivery as stopped for more than half of the customers. When one satellite is lost, delivery does not stop: customers wait longer. I assume a wait of 2 to 7 days without AO-2 or AO-3, and 12 to 48 hours without AO-1. Fewer than half of the customers are affected, so the column scores one lower: 2 and 1. |
+| CASE-06 | Someone else commands a satellite | Imaging stops for 3 to 5 days while controllers regain trust in the system. With lasting harm to one satellite, outside investigators (P-156) and lost orders, I assume a cost of INR 1 to 4 crore. T-004 and T-006 are sized on their own: one affects AO-1 only, and in the other no command has been sent yet. |
+| CASE-07 | Reports and questions from regulators | The regulation column holds my assumptions about what would follow. The Indian duties are assessed in a later stage. CERT-In's list of incident types does not name satellites, radio links or ground stations (S-10), so some of the reports I assume may not be required. |
 
 ## Threats by element and SPARTA tactic
 
@@ -86,33 +91,33 @@ A threat appears in every row and column it touches. SPARTA describes attacks on
 
 | Element | Reconnaissance | Resource Development | Initial Access | Execution | Persistence | Defense Evasion | Lateral Movement | Exfiltration | Impact | Deliberate, no technique | Not deliberate |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E-01 AO-1 | T-009 High |  | T-002 Medium<br>T-004 High<br>T-007 Medium<br>T-015 High<br>T-024 High | T-007 Medium<br>T-024 High | T-015 High | T-010 Medium |  | T-009 High | T-002 Medium |  | T-025 High<br>T-026 Medium<br>T-027 High<br>T-028 High<br>T-029 Medium |
-| E-02 AO-2 |  |  | T-002 Medium<br>T-007 Medium<br>T-015 High<br>T-024 High | T-007 Medium<br>T-024 High | T-015 High |  |  |  | T-002 Medium |  | T-025 High<br>T-026 Medium<br>T-027 High<br>T-029 Medium<br>T-030 High |
-| E-03 AO-3 |  |  | T-002 Medium<br>T-007 Medium<br>T-015 High<br>T-024 High | T-007 Medium<br>T-024 High | T-015 High |  |  |  | T-002 Medium |  | T-025 High<br>T-026 Medium<br>T-027 High<br>T-029 Medium<br>T-030 High |
-| E-04 Antennas and radio chain |  |  | T-015 High | T-008 Medium | T-015 High | T-010 Medium |  |  |  | T-014 High<br>T-016 Medium | T-032 Medium<br>T-033 Medium<br>T-034 High |
-| E-05 Modems and front-end computer |  | T-011 High | T-011 High<br>T-012 High<br>T-015 High | T-008 Medium | T-012 High<br>T-013 High<br>T-015 High | T-010 Medium<br>T-013 High |  |  |  | T-014 High<br>T-016 Medium | T-031 High<br>T-032 Medium<br>T-033 Medium<br>T-034 High |
-| E-06 Station control server |  | T-011 High | T-011 High<br>T-012 High<br>T-015 High |  | T-012 High<br>T-013 High<br>T-015 High | T-013 High |  |  |  | T-014 High<br>T-016 Medium | T-032 Medium<br>T-033 Medium<br>T-034 High |
-| E-07 Station network and VPN gateway |  | T-011 High | T-011 High<br>T-012 High |  | T-012 High<br>T-013 High | T-013 High |  |  |  | T-014 High | T-033 Medium<br>T-034 High |
-| E-08 Mission control | T-001 High |  | T-001 High<br>T-002 Medium<br>T-003 High<br>T-004 High<br>T-005 High |  |  | T-003 High<br>T-017 Medium | T-003 High | T-017 Medium | T-002 Medium |  | T-029 Medium<br>T-035 Medium |
-| E-09 Mission planning |  |  | T-003 High |  |  | T-003 High<br>T-017 Medium | T-003 High | T-017 Medium |  |  | T-029 Medium<br>T-035 Medium |
+| E-01 AO-1 | T-009 High |  | T-002 High<br>T-004 High<br>T-007 Medium<br>T-015 High<br>T-024 High | T-007 Medium<br>T-024 High | T-015 High | T-010 Medium |  | T-009 High | T-002 High |  | T-025 High<br>T-026 Medium<br>T-027 High<br>T-028 High<br>T-029 Medium |
+| E-02 AO-2 |  |  | T-002 High<br>T-007 Medium<br>T-015 High<br>T-024 High | T-007 Medium<br>T-024 High | T-015 High |  |  |  | T-002 High |  | T-025 High<br>T-026 Medium<br>T-027 High<br>T-029 Medium<br>T-030 High |
+| E-03 AO-3 |  |  | T-002 High<br>T-007 Medium<br>T-015 High<br>T-024 High | T-007 Medium<br>T-024 High | T-015 High |  |  |  | T-002 High |  | T-025 High<br>T-026 Medium<br>T-027 High<br>T-029 Medium<br>T-030 High |
+| E-04 Antennas and radio chain |  |  | T-015 High | T-008 Medium | T-015 High | T-010 Medium |  |  |  | T-014 Critical<br>T-016 Medium | T-031 High<br>T-032 Medium<br>T-033 Medium<br>T-034 High |
+| E-05 Modems and front-end computer |  | T-011 High | T-011 High<br>T-012 High<br>T-015 High | T-008 Medium | T-012 High<br>T-013 High<br>T-015 High | T-010 Medium<br>T-013 High |  |  |  | T-014 Critical<br>T-016 Medium | T-031 High<br>T-032 Medium<br>T-033 Medium<br>T-034 High |
+| E-06 Station control server |  | T-011 High | T-011 High<br>T-012 High<br>T-015 High |  | T-012 High<br>T-013 High<br>T-015 High | T-013 High |  |  |  | T-014 Critical<br>T-016 Medium | T-031 High<br>T-032 Medium<br>T-033 Medium<br>T-034 High |
+| E-07 Station network and VPN gateway |  | T-011 High | T-011 High<br>T-012 High |  | T-012 High<br>T-013 High | T-013 High |  |  |  | T-014 Critical | T-033 Medium<br>T-034 High<br>T-041 Medium |
+| E-08 Mission control | T-001 High |  | T-001 High<br>T-002 High<br>T-003 High<br>T-004 High<br>T-005 High |  |  | T-003 High<br>T-017 High | T-003 High | T-017 High | T-002 High |  | T-029 Medium<br>T-035 Medium<br>T-041 Medium |
+| E-09 Mission planning |  |  | T-003 High |  |  | T-003 High<br>T-017 High | T-003 High | T-017 High |  |  | T-029 Medium<br>T-035 Medium<br>T-041 Medium |
 | E-10 Key store |  | T-006 High | T-003 High |  |  | T-003 High | T-003 High |  |  |  | T-030 High<br>T-035 Medium |
 | E-11 Operations room workstations | T-001 High |  | T-001 High |  |  |  |  |  |  |  | T-029 Medium |
-| E-12 Image pipeline |  |  |  |  |  | T-017 Medium |  | T-017 Medium |  |  | T-035 Medium |
-| E-13 Imagery archive |  |  |  |  |  | T-017 Medium |  | T-017 Medium |  |  | T-035 Medium<br>T-036 High |
-| E-14 Customer portal and API |  |  | T-018 Medium |  |  | T-017 Medium |  | T-017 Medium<br>T-019 Medium |  | T-020 Low | T-035 Medium |
-| E-15 Identity provider | T-022 High |  |  |  |  |  |  |  |  | T-021 High |  |
+| E-12 Image pipeline |  |  |  |  |  | T-017 High |  | T-017 High |  |  | T-035 Medium |
+| E-13 Imagery archive |  |  |  |  |  | T-017 High |  | T-017 High |  |  | T-035 Medium<br>T-036 High |
+| E-14 Customer portal and API |  |  | T-018 Medium |  |  | T-017 High |  | T-017 High<br>T-019 High |  | T-020 Low | T-035 Medium |
+| E-15 Identity provider |  |  |  |  |  |  |  |  |  | T-021 High<br>T-022 High | T-041 Medium |
 | E-16 Code repositories and build pipeline |  |  | T-004 High<br>T-005 High |  |  |  |  |  |  |  | T-028 High |
 | E-17 Staff laptops | T-001 High |  | T-001 High |  |  |  |  |  |  | T-023 Medium |  |
 | E-18 Satellite engineering model |  |  |  |  |  |  |  |  |  |  | T-028 High |
-| E-19 Central log store |  |  | T-003 High |  |  | T-003 High<br>T-017 Medium | T-003 High | T-017 Medium |  |  | T-035 Medium |
-| E-20 Backup storage |  |  |  |  |  | T-017 Medium |  | T-017 Medium |  |  | T-036 High |
-| E-21 Backup ground station | T-009 High |  |  |  |  |  |  | T-009 High |  |  |  |
+| E-19 Central log store |  |  | T-003 High |  |  | T-003 High<br>T-017 High | T-003 High | T-017 High |  |  | T-035 Medium |
+| E-20 Backup storage |  |  |  |  |  | T-017 High |  | T-017 High |  |  | T-036 High |
+| E-21 Backup ground station | T-009 High |  |  |  |  |  |  | T-009 High |  |  | T-042 Medium |
 | E-22 Office network |  |  |  |  |  |  |  |  |  |  |  |
-| E-23 Email, documents and chat | T-022 High |  |  |  |  |  |  |  |  |  |  |
+| E-23 Email, documents and chat |  |  |  |  |  |  |  |  |  | T-022 High |  |
 | E-24 Customer and billing records |  |  |  |  |  |  |  |  |  | T-021 High |  |
-| E-25 Cameras, weather sensor, power controller |  |  | T-012 High |  | T-012 High |  |  |  |  | T-014 High | T-034 High |
+| E-25 Cameras, weather sensor, power controller |  |  | T-012 High |  | T-012 High |  |  |  |  | T-014 Critical | T-034 High |
 | E-26 Radio link to the own station | T-009 High |  | T-007 Medium | T-007 Medium<br>T-008 Medium |  | T-010 Medium |  | T-009 High |  |  |  |
-| E-27 Radio link to the backup station | T-009 High |  | T-007 Medium | T-007 Medium |  |  |  | T-009 High |  |  |  |
+| E-27 Radio link to the backup station | T-009 High |  | T-007 Medium | T-007 Medium |  |  |  | T-009 High |  |  | T-042 Medium |
 | E-28 Customers |  |  | T-018 Medium |  |  |  |  |  |  |  |  |
 | E-29 Orbit data service |  |  |  |  |  |  |  |  |  |  |  |
 | E-30 Satellite bus manufacturer |  |  | T-015 High |  | T-015 High |  |  |  |  |  |  |
@@ -120,8 +125,8 @@ A threat appears in every row and column it touches. SPARTA describes attacks on
 
 Elements without a threat:
 
-- **E-22 Office network**: No threat starts or ends at the office network. Only enrolled devices can join it (P-089), the operations room is separated from it (P-088), and controllers can work without it (P-147).
-- **E-29 Orbit data service**: The satellites have no propulsion (P-011), so wrong or missing orbit warnings would change nothing that Acme Orbital can do.
+- **E-22 Office network**: No threat starts or ends at the office network. Only enrolled devices and the satellite engineering model can join it (P-089), the operations room is separated from it (P-088), and controllers can work without it (P-147).
+- **E-29 Orbit data service**: It sends close-approach warnings and orbit data (DF-24). The satellites have no propulsion (P-011), so a wrong warning changes nothing Acme Orbital can do. No fact says how planning uses the orbit data or what happens without it, so I cannot rate that part.
 
 ## The threats in detail
 
@@ -144,8 +149,8 @@ Someone outside the company steals a controller's sign-in, or plants software on
 **Impact:**
 
 - Satellites 5: Someone else can command a satellite.
-- Delivery 3: Imaging stops for a few days while controllers regain trust in the system.
-- Money 2: About 3 days of income.
+- Delivery 3: CASE-06.
+- Money 4: CASE-06.
 - Data 1
 - Regulation 4: Loss of control of a satellite could bring conditions on the authorisation (P-172).
 
@@ -158,7 +163,7 @@ Someone outside the company steals a controller's sign-in, or plants software on
 
 ### T-002 Controller misuses their own access
 
-**Medium**: likelihood 3 (Possible) × impact 3 = 9. Deliberate, class B, Partial.
+**High**: likelihood 4 (Likely) × impact 3 = 12. Deliberate, class B, Open.
 
 One of the six people with the controller role deliberately sends commands that disturb the satellites.
 
@@ -166,8 +171,8 @@ One of the six people with the controller role deliberately sends commands that 
 
 **Routes:**
 
-- Commands that need no second person: class B, Partial, likelihood 3
-  - Send harmful commands (B, Partial). Hazardous commands need a second controller and the system enforces it, but other commands do not (P-065).
+- Commands that need no second person: class B, Open, likelihood 4
+  - Send harmful commands that are not on the hazardous list (B, Open). The second approval covers only the hazardous list (P-065). For every other command, no fact shows anything that stops a certified controller.
 
 **Impact:**
 
@@ -175,7 +180,7 @@ One of the six people with the controller role deliberately sends commands that 
 - Delivery 3: About 3 days.
 - Money 2: About INR 18 lakh of income.
 - Data 1
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-007, P-064, P-065  
 **Facts against:** P-011, P-054, P-056, P-065, P-129, P-130
@@ -194,8 +199,8 @@ One of the three people who can become cloud administrator, or someone who has s
 **Routes:**
 
 - Insider: class B, Partial, likelihood 3
-  - Become cloud administrator (B, Partial). The rights are limited to 4 hours and need a reason, but the fact describes a request that is logged, not a second person who approves it (P-068).
-  - Change mission control or its access to the keys (B, Partial). Code changes need a review (P-100), but a change made directly in the cloud is only reported the next day (P-102). Nobody can read a key out, yet mission control can ask for one to be used (P-078).
+  - Become cloud administrator (B, Open). Three people can get the rights by giving a reason. The request is logged, but no approval by a second person is mentioned (P-068).
+  - Change mission control or its access to the keys (B, Partial). Changes to mission control need a review by a second developer (P-100). A change made directly in the cloud avoids it and is only found by the daily comparison (P-102). Nobody can read a key out, yet mission control can ask for one to be used (P-078).
 - Outsider with a stolen administrator sign-in: class A, Controlled, likelihood 2
   - Take over an administrator's sign-in (A, Controlled). Administrators must use a hardware security key (P-063).
   - Change mission control or its access to the keys (A, Partial). As for the insider (P-100, P-102).
@@ -203,8 +208,8 @@ One of the three people who can become cloud administrator, or someone who has s
 **Impact:**
 
 - Satellites 5: Someone else can command a satellite.
-- Delivery 3: Imaging stops for a few days while mission control is rebuilt and checked.
-- Money 2: About 3 days of income.
+- Delivery 3: CASE-06.
+- Money 4: CASE-06.
 - Data 1
 - Regulation 4: Loss of control of a satellite could bring conditions on the authorisation (P-172).
 
@@ -212,12 +217,14 @@ One of the three people who can become cloud administrator, or someone who has s
 **Facts against:** P-054, P-063, P-065, P-067, P-068, P-078, P-087, P-092, P-100, P-102, P-122, P-126, P-130  
 **Other facts used:** P-172
 
+**Note:** The review is meant to stop exactly this change, and it can be bypassed. That is the definition of Partial, so the tie rule for two possible states does not apply. T-002 is different: the second approval was never meant to cover those commands. If this route counted as Open, the score would be 20 and the level Critical.
+
 **SPARTA:** [IA-0007.02](https://sparta.aerospace.org/technique/IA-0007/02/) Malicious Commanding via Valid GS, [LM-0007](https://sparta.aerospace.org/technique/LM-0007/) Credentialed Traversal, [DE-0011](https://sparta.aerospace.org/technique/DE-0011/) Credentialed Evasion  
 **CCSDS 350.1-G-3:** 3.4.10 Unauthorized access
 
 ### T-004 Flight software for AO-1 altered at the build service
 
-**High**: likelihood 3 (Possible) × impact 5 = 15. Deliberate, class B, Partial.
+**High**: likelihood 2 (Unlikely) × impact 5 = 10. Deliberate, class C, Partial.
 
 Someone with a position at the code hosting and build provider (V-10) changes a tested AO-1 release before it goes to mission control. The satellite then runs their software.
 
@@ -225,25 +232,26 @@ Someone with a position at the code hosting and build provider (V-10) changes a 
 
 **Routes:**
 
-- Change the release after the test: class B, Partial, likelihood 3
-  - Change the stored release (B, Partial). Review, testing and written approval come before the upload (P-101). AO-1 checks a checksum only, which shows damage but not who made the file (P-014), and AO-1 releases are not signed (P-101).
-- Outsider slips a change past review: class A, Controlled, likelihood 2
+- Change the release after the test: class C, Partial, likelihood 2
+  - Reach the stored release at V-10 (B, Open). No fact shows a control inside V-10, which has not completed the security form (P-162).
+  - Change it so that it still works on AO-1 (C, Partial). This needs flight software skill. Review, testing and written approval come before the upload (P-101). AO-1 checks a checksum only, which shows damage but not who made the file (P-014), and AO-1 releases are not signed (P-101).
+- Outsider slips a change past review: class C, Controlled, likelihood 1
   - Take over a developer's sign-in (A, Partial). Developers may use a phone app as second factor (P-063), and accounts have been taken over by phishing (P-149).
-  - Get the change through review (A, Controlled). A second developer reviews every release and it runs for 72 hours on the engineering model (P-101).
+  - Write a change that passes review and testing (C, Controlled). A second developer reviews every release and it runs for 72 hours on the engineering model (P-101).
 
 **Impact:**
 
 - Satellites 5: Software under someone else's control runs on AO-1, so they can command it.
-- Delivery 4: CASE-04: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 1
 - Money 4: CASE-04.
 - Data 1
 - Regulation 4: Loss of control of a satellite could bring conditions on the authorisation (P-172).
 
-**Facts for:** P-014, P-125, P-162  
-**Facts against:** P-065, P-101, P-105, P-139  
-**Other facts used:** P-063, P-149, P-172
+**Facts for:** P-014, P-125, P-149, P-162  
+**Facts against:** P-063, P-065, P-067, P-101, P-139  
+**Other facts used:** P-172
 
-**Note:** I count V-10 as class B, a position at a supplier. The class C rule for tampering before delivery is about products made by others. This is Acme Orbital's own software on a hosted service. AO-2 and AO-3 check a signature before they use a new image, so the same change would be refused there.
+**Note:** I first rated this class B. The second rater pointed out that changing flight software so that it still runs needs specialist skill, which is class C. AO-2 and AO-3 check a signature before they use a new image, so the same change would be refused there.
 
 **SPARTA:** [IA-0001.02](https://sparta.aerospace.org/technique/IA-0001/02/) Software Supply Chain, [IA-0007.01](https://sparta.aerospace.org/technique/IA-0007/01/) Compromise On-Orbit Update  
 **CCSDS 350.1-G-3:** 3.4.12 Supply chain threats, 3.4.9 Software threats
@@ -264,8 +272,8 @@ Someone plants hidden code in an open-source library that mission control uses. 
 **Impact:**
 
 - Satellites 5: Code inside mission control can send commands, so someone else can command a satellite.
-- Delivery 3: Imaging stops for a few days while mission control is rebuilt and checked.
-- Money 2: About 3 days of income.
+- Delivery 3: CASE-06.
+- Money 4: CASE-06.
 - Data 1
 - Regulation 4: Loss of control of a satellite could bring conditions on the authorisation (P-172).
 
@@ -294,7 +302,7 @@ Someone who can enter the office opens the safe and copies or takes the sealed e
 
 - Satellites 5: With the keys and a transmitter, someone else can command a satellite. The key of AO-1 cannot be changed (P-083).
 - Delivery 2: Imaging pauses for a day while keys are changed on AO-2 and AO-3 (P-081).
-- Money 2: About INR 6 lakh of income for a day.
+- Money 3: I assume INR 30 to 80 lakh for the investigation, new keys and reduced use of AO-1.
 - Data 5: Command keys exposed.
 - Regulation 4: Could bring conditions on the authorisation (P-172).
 
@@ -323,8 +331,8 @@ Someone with their own ground station sends made-up commands to a satellite, or 
 **Impact:**
 
 - Satellites 5: Someone else can command a satellite.
-- Delivery 3: Imaging stops for a few days.
-- Money 2: About 3 days of income.
+- Delivery 3: CASE-06.
+- Money 4: CASE-06.
 - Data 1
 - Regulation 4: Loss of control of a satellite could bring conditions on the authorisation (P-172).
 
@@ -337,7 +345,7 @@ Someone with their own ground station sends made-up commands to a satellite, or 
 
 ### T-008 Radio link jammed on purpose
 
-**Medium**: likelihood 3 (Possible) × impact 2 = 6. Deliberate, class C, Open.
+**Medium**: likelihood 3 (Possible) × impact 3 = 9. Deliberate, class C, Open.
 
 Someone transmits on the uplink or downlink frequencies near the own ground station, so passes fail.
 
@@ -350,11 +358,11 @@ Someone transmits on the uplink or downlink frequencies near the own ground stat
 
 **Impact:**
 
-- Satellites 2: About 2 days until passes move to the backup station in Europe (P-143), with two thirds of the work lost after that: about 4 satellite-days.
-- Delivery 2: 12 to 48 hours for most customers. The written switch to the backup station limits it (P-143).
-- Money 2: About INR 8 lakh of income.
+- Satellites 2: I assume about 3 days. Passes move to the backup station in Europe after about 4 hours (P-143), and two thirds of the work is lost: about 6 satellite-days.
+- Delivery 3: About 3 days for more than half of the customers (CASE-05).
+- Money 2: About INR 12 lakh of income.
 - Data 1
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-022, P-023, P-026  
 **Facts against:** P-022, P-027, P-129, P-143
@@ -383,10 +391,10 @@ AO-1 sends everything unencrypted. Someone records it with their own dish, or re
 - Delivery 1
 - Money 1
 - Data 3: A week of AO-1 images (P-030) would cover orders of 2 to 9 customers. AO-1 makes about 15 percent of the imagery sold (P-010).
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-015, P-019, P-020, P-021, P-030  
-**Facts against:** P-010, P-161, P-163, P-165
+**Facts against:** P-010, P-017, P-018, P-161, P-163, P-165
 
 **SPARTA:** [EXF-0003.02](https://sparta.aerospace.org/technique/EXF-0003/02/) Downlink Exfiltration, [REC-0005.02](https://sparta.aerospace.org/technique/REC-0005/02/) Downlink Intercept, [EXF-0009](https://sparta.aerospace.org/technique/EXF-0009/) Compromised Partner Site  
 **CCSDS 350.1-G-3:** 3.4.4 Interception of data
@@ -406,21 +414,21 @@ Someone transmits made-up AO-1 telemetry during a pass, so controllers act on wr
 
 **Impact:**
 
-- Satellites 2: Controllers stop AO-1 for a few days while they look for a fault that does not exist.
+- Satellites 2: Controllers stop AO-1 for about 3 days while they look for a fault that does not exist.
 - Delivery 1
-- Money 1
+- Money 2: About INR 3 lakh of income.
 - Data 2: An altered image could reach one customer.
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
-**Facts for:** P-020, P-021  
-**Facts against:** P-022, P-096, P-129, P-130
+**Facts for:** P-020, P-021, P-023  
+**Facts against:** P-017, P-022, P-096, P-129, P-130
 
 **SPARTA:** [DE-0002](https://sparta.aerospace.org/technique/DE-0002/) Disrupt or Deceive Downlink  
 **CCSDS 350.1-G-3:** 3.4.7 Masquerade, 3.4.2 Data modification
 
 ### T-011 Outsider enters the station through the integrator's support account
 
-**High**: likelihood 4 (Likely) × impact 3 = 12. Deliberate, class A, Partial.
+**High**: likelihood 4 (Likely) × impact 4 = 16. Deliberate, class A, Partial.
 
 Someone steals V-07's password, finds its VPN account still switched on after a support session, and reaches the station control server and modems.
 
@@ -435,21 +443,23 @@ Someone steals V-07's password, finds its VPN account still switched on after a 
 **Impact:**
 
 - Satellites 3: CASE-01. The station holds no keys (P-084), so this does not let anyone command a satellite.
-- Delivery 3: CASE-01: about 5 days.
+- Delivery 4: CASE-01: about 10 days.
 - Money 3: CASE-01.
 - Data 3: AO-1 images of several customers can be read at the station (P-019).
-- Regulation 2: An incident report would be due.
+- Regulation 3: A regulator would ask about an intrusion at an authorised ground station (P-172).
 
-**Facts for:** P-059, P-069, P-071, P-072, P-086, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-151, P-162, P-164  
-**Facts against:** P-070, P-071, P-077, P-084, P-085, P-113, P-143  
-**Other facts used:** P-019
+**Facts for:** P-059, P-069, P-071, P-072, P-086, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-145, P-151, P-162, P-164  
+**Facts against:** P-018, P-070, P-071, P-077, P-084, P-085, P-113, P-143  
+**Other facts used:** P-019, P-172
+
+**Note:** I size this on the station server (CASE-01). If the attacker ruined a modem as well, the 14-week replacement (P-145) would raise the impact to 5 and the level to Critical. I count that as the worst case, not the realistic one. T-014 covers deliberate damage on site.
 
 **SPARTA:** [IA-0009.02](https://sparta.aerospace.org/technique/IA-0009/02/) Vendor, [RD-0002.01](https://sparta.aerospace.org/technique/RD-0002/01/) Mission-Operated Ground System  
 **CCSDS 350.1-G-3:** 3.4.10 Unauthorized access, 3.4.12 Supply chain threats
 
 ### T-012 Malicious code brought into the station by hand
 
-**High**: likelihood 4 (Likely) × impact 3 = 12. Deliberate, class B, Open.
+**High**: likelihood 4 (Likely) × impact 4 = 16. Deliberate, class B, Open.
 
 Malicious code reaches the station control server on a USB drive, or through a device that someone plugs into the station network.
 
@@ -458,30 +468,30 @@ Malicious code reaches the station control server on a USB drive, or through a d
 **Routes:**
 
 - USB drive: class B, Open, likelihood 4
-  - Get code onto a drive that staff use (B, Open). Ground staff move files with USB drives about once a month, and no fact shows the drives being checked (P-099).
+  - Get code onto a drive that staff use (B, Open). Ground staff move files with USB drives about once a month, and no fact shows the drives being checked (P-099). USB storage is blocked on laptops and workstations (P-097), but not on the station computers.
   - Run it on the server (B, Open). The server has no malware protection (P-119).
-- Device plugged into the network: class B, Partial, likelihood 3
-  - Enter the equipment room (B, Partial). The site has a fence and a guard (P-168). The room has an ordinary lock, and a contractor holds one of the five keys (P-169).
+- Device plugged into the network: class B, Open, likelihood 4
+  - Enter the equipment room (B, Open). The guards' own company holds a key (P-169), so for them neither the fence and guard (P-168) nor the lock is in the way.
   - Connect a device (B, Open). Nothing detects or blocks an unknown device (P-090).
 
 **Impact:**
 
 - Satellites 3: CASE-01. The station holds no keys (P-084), so this does not let anyone command a satellite.
-- Delivery 3: CASE-01: about 5 days.
+- Delivery 4: CASE-01: about 10 days.
 - Money 3: CASE-01.
 - Data 3: AO-1 images of several customers can be read at the station (P-019).
-- Regulation 2: An incident report would be due.
+- Regulation 3: A regulator would ask about an intrusion at an authorised ground station (P-172).
 
-**Facts for:** P-059, P-060, P-086, P-090, P-099, P-104, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-151, P-169  
-**Facts against:** P-084, P-143, P-168, P-169  
-**Other facts used:** P-019
+**Facts for:** P-059, P-060, P-086, P-090, P-099, P-104, P-108, P-111, P-112, P-116, P-119, P-123, P-124, P-132, P-141, P-142, P-145, P-151, P-169  
+**Facts against:** P-018, P-084, P-097, P-143, P-168, P-169  
+**Other facts used:** P-019, P-172
 
 **SPARTA:** [IA-0011](https://sparta.aerospace.org/technique/IA-0011/) Auxiliary Device Compromise, [PER-0003](https://sparta.aerospace.org/technique/PER-0003/) Ground System Presence  
 **CCSDS 350.1-G-3:** 3.4.9 Software threats
 
 ### T-013 Shared station administrator account misused
 
-**High**: likelihood 4 (Likely) × impact 3 = 12. Deliberate, class B, Open.
+**High**: likelihood 4 (Likely) × impact 4 = 16. Deliberate, class B, Open.
 
 A present or former member of the ground staff uses the shared administrator account to change or wipe the station control server.
 
@@ -498,21 +508,21 @@ A present or former member of the ground staff uses the shared administrator acc
 **Impact:**
 
 - Satellites 3: CASE-01.
-- Delivery 3: CASE-01: about 5 days.
+- Delivery 4: CASE-01: about 10 days.
 - Money 3: CASE-01.
-- Data 2: AO-1 images of at least one customer can be read at the station (P-019).
-- Regulation 2: An incident report would be due.
+- Data 3: AO-1 images of several customers can be read at the station (P-019).
+- Regulation 3: A regulator would ask about an intrusion at an authorised ground station (P-172).
 
-**Facts for:** P-062, P-069, P-103, P-104, P-123, P-141, P-142, P-151, P-169  
-**Facts against:** P-054, P-061, P-070, P-084, P-143  
-**Other facts used:** P-019
+**Facts for:** P-062, P-069, P-103, P-104, P-123, P-141, P-142, P-145, P-151, P-169  
+**Facts against:** P-018, P-054, P-061, P-070, P-084, P-143  
+**Other facts used:** P-019, P-172
 
 **SPARTA:** [DE-0002.01](https://sparta.aerospace.org/technique/DE-0002/01/) Inhibit Ground System Functionality, [PER-0005](https://sparta.aerospace.org/technique/PER-0005/) Credentialed Persistence  
 **CCSDS 350.1-G-3:** 3.4.10 Unauthorized access
 
 ### T-014 Station equipment damaged or stolen
 
-**High**: likelihood 3 (Possible) × impact 5 = 15. Deliberate, class B, Partial.
+**Critical**: likelihood 4 (Likely) × impact 5 = 20. Deliberate, class B, Open.
 
 Someone gets into the station site and damages or steals the dish, the modems or the front-end computer.
 
@@ -520,19 +530,21 @@ Someone gets into the station site and damages or steals the dish, the modems or
 
 **Routes:**
 
-- Enter the site: class B, Partial, likelihood 3
-  - Reach the equipment (B, Partial). There is a fence and a guard at all hours (P-168). The equipment room has an ordinary lock, V-08 holds a key (P-169), and the guards get no security instructions (P-059).
+- Someone who already has access: class B, Open, likelihood 4
+  - Damage or remove the equipment (B, Open). V-08 provides the guards and holds a key to the equipment room (P-168, P-169). No fact shows anything that limits what a key holder does inside, and the guards get no security instructions (P-059).
+- Someone from outside: class B, Partial, likelihood 3
+  - Reach the equipment (B, Partial). There is a fence and a guard at all hours (P-168), but the room has only an ordinary lock (P-169).
 
 **Impact:**
 
 - Satellites 4: CASE-02.
 - Delivery 5: CASE-02: 14 weeks for more than half of the customers (CASE-05).
 - Money 4: CASE-02.
-- Data 2: The server's disk is not encrypted (P-095), so recent AO-1 images could be read.
-- Regulation 2: An incident report would be due.
+- Data 3: The server's disk is not encrypted (P-095), so AO-1 images of several customers could be read.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-024, P-025, P-059, P-095, P-138, P-145, P-169  
-**Facts against:** P-026, P-027, P-143, P-168, P-170
+**Facts against:** P-018, P-026, P-027, P-143, P-168, P-170
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.3 Ground system loss, Figure 3-2 Threats to space missions, by element
@@ -553,7 +565,7 @@ A satellite, its base flight software or a piece of station equipment arrives wi
 **Impact:**
 
 - Satellites 4: CASE-03: one satellite lost.
-- Delivery 4: CASE-03: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 2: Customers wait 2 to 7 days longer, fewer than half of them (CASE-05).
 - Money 5: CASE-03.
 - Data 1
 - Regulation 3: A regulator would ask about a satellite that is lost for an unknown reason.
@@ -585,27 +597,30 @@ Someone transmits false satellite-navigation signals near the station, so its cl
 - Delivery 2: 12 to 48 hours.
 - Money 2: About INR 4 lakh of income.
 - Data 1
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
-**Facts for:** P-025, P-133, P-134  
+**Facts for:** P-023, P-025, P-133, P-134  
 **Facts against:** P-022, P-129, P-143
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.7 Masquerade, 3.4.2 Data modification
 
-### T-017 Cloud systems encrypted or wiped for ransom
+### T-017 Cloud systems copied, then encrypted or wiped
 
-**Medium**: likelihood 2 (Unlikely) × impact 4 = 8. Deliberate, class A, Controlled.
+**High**: likelihood 4 (Likely) × impact 4 = 16. Deliberate, class B, Open.
 
-An outsider takes over an administrator's access, copies the imagery archive, then encrypts or deletes the mission systems and their backups.
+A cloud administrator, or an outsider who has taken over their access, copies the imagery archive, then encrypts or deletes the mission systems and their backups.
 
 **Elements:** E-08 Mission control, E-09 Mission planning, E-12 Image pipeline, E-13 Imagery archive, E-14 Customer portal and API, E-19 Central log store, E-20 Backup storage
 
 **Routes:**
 
+- Insider: class B, Open, likelihood 4
+  - Become cloud administrator (B, Open). As in T-003: a logged request, with no approval mentioned (P-068).
+  - Copy and delete the data (B, Open). The rights cover the backup storage too (P-068), and no fact shows a limit on what an administrator may delete. The rights end after 4 hours, which is long enough to delete everything.
 - Stolen administrator sign-in: class A, Controlled, likelihood 2
   - Take over an administrator's sign-in (A, Controlled). Administrators must use a hardware security key (P-063).
-  - Reach the backups as well (A, Partial). Administrator rights last 4 hours at a time, but they cover the backup storage too (P-068).
+  - Reach the backups as well (A, Open). As for the insider (P-068).
 
 **Impact:**
 
@@ -616,7 +631,7 @@ An outsider takes over an administrator's access, copies the imagery archive, th
 - Regulation 3: A regulator would ask about a leak of this size.
 
 **Facts for:** P-011, P-068, P-128, P-156  
-**Facts against:** P-063, P-087, P-092, P-093, P-107, P-109, P-115, P-122, P-126, P-136, P-137, P-144, P-148, P-154  
+**Facts against:** P-054, P-063, P-067, P-087, P-092, P-093, P-107, P-109, P-115, P-122, P-126, P-136, P-137, P-144, P-148, P-154  
 **Other facts used:** P-003
 
 **SPARTA:** [DE-0002.01](https://sparta.aerospace.org/technique/DE-0002/01/) Inhibit Ground System Functionality, [EXF-0007](https://sparta.aerospace.org/technique/EXF-0007/) Compromised Ground System  
@@ -641,7 +656,7 @@ Someone guesses, steals or reuses a customer's password or finds an API key, the
 - Delivery 1
 - Money 1
 - Data 2: One customer's images and the contact details of its users.
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-033, P-074, P-075, P-153  
 **Facts against:** P-035, P-074, P-117, P-122, P-126
@@ -653,7 +668,7 @@ Someone guesses, steals or reuses a customer's password or finds an API key, the
 
 ### T-019 Portal or API broken into
 
-**Medium**: likelihood 2 (Unlikely) × impact 4 = 8. Deliberate, class A, Controlled.
+**High**: likelihood 4 (Likely) × impact 4 = 16. Deliberate, class A, Partial.
 
 Someone uses a flaw in the customer portal or its API to read the account data and images of many customers.
 
@@ -661,8 +676,8 @@ Someone uses a flaw in the customer portal or its API to read the account data a
 
 **Routes:**
 
-- Flaw in the portal: class A, Controlled, likelihood 2
-  - Use a flaw (A, Controlled). The portal is tested by an outside firm every year (P-117), scanned every week (P-115) and patched within 7 days for critical fixes (P-109). No fact shows a way around these.
+- Flaw in the portal: class A, Partial, likelihood 4
+  - Use a flaw (A, Partial). The portal is tested every year (P-117), scanned every week (P-115) and patched (P-109). The library check covers only known vulnerabilities (P-105), so it does not stop a flaw nobody has reported yet. I read it the same way in T-005.
 
 **Impact:**
 
@@ -698,7 +713,7 @@ Someone sends so much traffic to the portal or API that customers cannot place o
 - Delivery 2: Up to a day.
 - Money 1
 - Data 1
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-004  
 **Facts against:** P-091, P-137
@@ -724,12 +739,11 @@ Someone tricks one of the six people in sales and finance into giving up their s
 - Satellites 1
 - Delivery 1
 - Money 2: Cost of the response and some lost orders.
-- Data 4: Contact details of more than 100 people. The portal sends account details to these records for about 240 accounts (P-033).
+- Data 4: Contact details of more than 100 people. The portal sends account details to these records (DF-31), and it has about 240 accounts (P-033).
 - Regulation 3: A regulator would ask about a leak of personal data.
 
-**Facts for:** P-033, P-125, P-128, P-153, P-162, P-176  
-**Facts against:** P-055, P-061, P-063, P-076, P-120  
-**Other facts used:** P-149
+**Facts for:** P-033, P-125, P-128, P-149, P-153, P-162, P-176  
+**Facts against:** P-055, P-061, P-063, P-076, P-120, P-126
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.10 Unauthorized access, Figure 3-2 Threats to space missions, by element
@@ -751,15 +765,15 @@ Someone gets into a staff member's email, documents and chat by phishing and cop
 
 - Satellites 1
 - Delivery 1
-- Money 1
+- Money 2: I assume INR 2 to 10 lakh for the investigation and for contacting customers.
 - Data 3: One mailbox holds contact details of 11 to 100 people. Outgoing mail and shared folders are not checked for confidential data (P-098).
-- Regulation 2: An incident report would be due, as it was for the two earlier cases (P-150).
+- Regulation 2: The two earlier cases were reported to CERT-In (P-150).
 
 **Facts for:** P-050, P-098, P-128, P-149  
 **Facts against:** P-055, P-061, P-063, P-120, P-126, P-148  
 **Other facts used:** P-150
 
-**SPARTA:** [REC-0009](https://sparta.aerospace.org/technique/REC-0009/) Gather Mission Information  
+**SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.10 Unauthorized access, Figure 3-2 Threats to space missions, by element
 
 ### T-023 Data read from a stolen laptop
@@ -774,18 +788,21 @@ Someone steals a staff laptop and gets at the files or sign-ins on it.
 
 - Theft: class B, Controlled, likelihood 2
   - Take the laptop (B, Open). It has happened once since 2024 (P-149).
-  - Read the disk or use a sign-in (B, Controlled). The disk is encrypted (P-094) and signing in needs a second factor (P-063). No fact shows that the earlier theft exposed any data.
+  - Read the disk or use a sign-in (B, Controlled). The disk is encrypted (P-094) and signing in needs a second factor (P-063). No fact says whether data was read after the earlier theft, so it does not show a way around.
 
 **Impact:**
 
 - Satellites 1
 - Delivery 1
-- Money 1
+- Money 2: I assume INR 2 to 10 lakh for the investigation and for contacting customers.
 - Data 3: Files with contact details of 11 to 100 people.
-- Regulation 2: An incident report would be due.
+- Regulation 2: I assume a report with no further action (CASE-07).
 
 **Facts for:** P-149  
-**Facts against:** P-063, P-094, P-110, P-118, P-148
+**Facts against:** P-063, P-094, P-110, P-118, P-148  
+**Other facts used:** P-150
+
+**Note:** The earlier laptop theft was not reported to CERT-In (P-150).
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** Figure 3-2 Threats to space missions, by element
@@ -806,7 +823,7 @@ A state or a similarly equipped group damages a satellite with a missile, anothe
 **Impact:**
 
 - Satellites 4: CASE-03: one satellite lost.
-- Delivery 4: CASE-03: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 2: Customers wait 2 to 7 days longer, fewer than half of them (CASE-05).
 - Money 5: CASE-03.
 - Data 1
 - Regulation 3: A regulator would ask about the loss and the debris.
@@ -830,10 +847,10 @@ A part on board fails and cannot be worked around, for example a battery, a radi
 **Impact:**
 
 - Satellites 4: CASE-03: one satellite lost.
-- Delivery 4: CASE-03: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 2: Customers wait 2 to 7 days longer, fewer than half of them (CASE-05).
 - Money 5: CASE-03.
 - Data 1
-- Regulation 2: A report would be due.
+- Regulation 3: A regulator would ask about a lost satellite (CASE-07).
 
 **Facts for:** P-008, P-010  
 **Facts against:** P-011, P-129, P-155, P-166
@@ -876,7 +893,7 @@ A piece of debris or another satellite hits one of the satellites.
 **Impact:**
 
 - Satellites 4: CASE-03: one satellite lost.
-- Delivery 4: CASE-03: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 2: Customers wait 2 to 7 days longer, fewer than half of them (CASE-05).
 - Money 5: CASE-03.
 - Data 1
 - Regulation 3: A regulator would ask about the loss and the debris.
@@ -900,10 +917,10 @@ A release with an undetected fault, or a damaged upload, leaves AO-1 unable to s
 **Impact:**
 
 - Satellites 4: CASE-04: one satellite lost.
-- Delivery 4: CASE-04: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 1
 - Money 4: CASE-04.
 - Data 1
-- Regulation 2: A report would be due.
+- Regulation 3: A regulator would ask about a lost satellite (CASE-07).
 
 **Facts for:** P-010, P-014  
 **Facts against:** P-013, P-065, P-101
@@ -924,7 +941,7 @@ A controller approves a schedule with an error or sends a wrong command, and a s
 **Impact:**
 
 - Satellites 2: One satellite out of work for 2 to 3 days.
-- Delivery 2: Up to 48 hours.
+- Delivery 1
 - Money 2: About INR 5 to 8 lakh of income (CASE-03).
 - Data 1
 - Regulation 1
@@ -946,7 +963,7 @@ A command key has to be changed in orbit. Something is done in the wrong order, 
 **Impact:**
 
 - Satellites 4: CASE-03: a satellite that accepts no commands is lost.
-- Delivery 4: CASE-03: 30 days or more, for fewer than half of the customers (CASE-05).
+- Delivery 2: Customers wait 2 to 7 days longer, fewer than half of them (CASE-05).
 - Money 5: CASE-03.
 - Data 1
 - Regulation 3: A regulator would ask about a satellite that cannot be controlled.
@@ -959,13 +976,13 @@ A command key has to be changed in orbit. Something is done in the wrong order, 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.9 Software threats
 
-### T-031 Station modem or front-end computer fails
+### T-031 Station equipment fails
 
 **High**: likelihood 3 (Possible) × impact 5 = 15. Failure.
 
-The modem or the front-end computer breaks down. There is no spare.
+The dish, the station control server, the modem or the front-end computer breaks down. There is no spare modem or front-end computer.
 
-**Elements:** E-05 Modems and front-end computer
+**Elements:** E-04 Antennas and radio chain, E-05 Modems and front-end computer, E-06 Station control server
 
 **Impact:**
 
@@ -975,8 +992,8 @@ The modem or the front-end computer breaks down. There is no spare.
 - Data 1
 - Regulation 1
 
-**Facts for:** P-028, P-111, P-112, P-138, P-145  
-**Facts against:** P-026, P-027, P-143, P-170
+**Facts for:** P-028, P-111, P-112, P-138, P-142, P-145  
+**Facts against:** P-026, P-027, P-114, P-141, P-143, P-170
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** Figure 3-2 Threats to space missions, by element, 3.4.3 Ground system loss
@@ -1013,9 +1030,9 @@ A long power cut outlasts the generator's fuel, or the fibre line and the mobile
 
 **Impact:**
 
-- Satellites 2: About 2 days with two thirds of the work lost: about 4 satellite-days.
-- Delivery 2: 12 to 48 hours.
-- Money 2: About INR 8 lakh of income.
+- Satellites 2: I assume about 36 hours with two thirds of the work lost: about 3 satellite-days.
+- Delivery 2: About 36 hours.
+- Money 2: About INR 6 lakh of income.
 - Data 1
 - Regulation 1
 
@@ -1059,14 +1076,16 @@ The cloud provider's main region in India is unavailable, and with it mission co
 
 **Impact:**
 
-- Satellites 2: Mission control is back in about 4 hours (P-137), but imaging takes about a day to catch up: up to 3 satellite-days.
-- Delivery 2: The portal is back within 24 hours (P-137).
+- Satellites 2: About a day until imaging is back to normal: up to 3 satellite-days.
+- Delivery 2: The tested target for the portal is 24 hours (P-137). I assume image processing takes somewhat longer.
 - Money 2: About INR 6 lakh of income.
 - Data 1
 - Regulation 1
 
 **Facts for:** P-031  
 **Facts against:** P-011, P-136, P-137, P-144, P-165
+
+**Note:** The backup and recovery facts do not name the key store or the image pipeline (P-136, P-144). I therefore assume about a day, not the tested 4 hours.
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.3 Ground system loss
@@ -1085,7 +1104,7 @@ Someone changes a storage or network setting, and part of the imagery archive ca
 - Delivery 1
 - Money 2: Cost of the response and some lost orders.
 - Data 4: The archive holds images of 10 or more customers (P-003). The daily comparison limits the time (P-102), not the number of customers.
-- Regulation 2: An incident report would be due.
+- Regulation 3: A regulator would ask about a leak of this size.
 
 **Facts for:** P-050, P-068  
 **Facts against:** P-046, P-057, P-087, P-093, P-102, P-115, P-122, P-126  
@@ -1093,6 +1112,55 @@ Someone changes a storage or network setting, and part of the imagery archive ca
 
 **SPARTA:** no matching technique  
 **CCSDS 350.1-G-3:** 3.4.9 Software threats
+
+### T-041 Sign-in service unavailable
+
+**Medium**: likelihood 3 (Possible) × impact 2 = 6. Failure.
+
+The identity provider is down. Staff cannot sign in to mission control, planning, the other cloud systems or the station VPN.
+
+**Elements:** E-15 Identity provider, E-07 Station network and VPN gateway, E-08 Mission control, E-09 Mission planning
+
+**Impact:**
+
+- Satellites 2: I assume an outage of about a day. Approved passes run, but no new schedule can be approved: up to 3 satellite-days.
+- Delivery 2: About a day.
+- Money 2: About INR 6 lakh of income.
+- Data 1
+- Regulation 1
+
+**Facts for:** P-063, P-070, P-092  
+**Facts against:** P-007, P-011, P-165
+
+**Note:** No fact shows another way to sign in. Passes that are already approved still run by themselves (P-007), and the satellites wait 72 hours before they enter safe mode (P-011).
+
+**SPARTA:** no matching technique  
+**CCSDS 350.1-G-3:** 3.4.3 Ground system loss
+
+### T-042 Backup ground station unavailable
+
+**Medium**: likelihood 3 (Possible) × impact 2 = 6. Failure.
+
+The rented station in Europe stops its service, or its access token no longer works. The own station is still running.
+
+**Elements:** E-21 Backup ground station, E-27 Radio link to the backup station
+
+**Impact:**
+
+- Satellites 2: About 15 percent of passes (P-026) lost for about 10 days: about 4 to 5 satellite-days.
+- Delivery 1
+- Money 2: About INR 9 lakh of income.
+- Data 1
+- Regulation 1
+
+**Facts for:** P-027, P-073  
+**Facts against:** P-026, P-073, P-163  
+**Other facts used:** P-084
+
+**Note:** V-02 holds no keys (P-084), so a fault there can stop commands but cannot create them. Losing both stations at once would be the worst case, not a realistic one.
+
+**SPARTA:** no matching technique  
+**CCSDS 350.1-G-3:** 3.4.3 Ground system loss
 
 ## Threats that do not apply
 
@@ -1109,6 +1177,6 @@ Someone changes a storage or network setting, and part of the imagery archive ca
 
 > The Aerospace Corporation hereby grants you a non-exclusive, royalty-free license to use SPARTA for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce Aerospace's copyright designation and this license in any such copy.
 
-That is the licence text from the [terms of service](https://sparta.aerospace.org/terms-of-service). It covers the technique IDs, titles and tactics on this page, which are not under this repository's CC BY licence. I checked all 37 technique IDs used here against the official dataset.
+That is the licence text from the [terms of service](https://sparta.aerospace.org/terms-of-service). It covers the technique IDs, titles and tactics on this page, which are not under this repository's CC BY licence. I checked all 36 technique IDs used here against the official dataset.
 
 **CCSDS 350.1-G-3**, *Security Threats against Space Missions*, Issue 3, February 2022 (S-02). I cite section numbers and headings only.

@@ -1,0 +1,190 @@
+- id: T-003
+  class: B
+  state: Partial
+  likelihood: 3
+  likelihood_why: >-
+    Route 1, an administrator misuses rights they hold. Class B. Three people can become cloud administrator by asking and
+    giving a reason; no approval is mentioned, only a log entry (P-068), so this step alone is Open. Changing mission control
+    meets second-developer review and tests (P-100), separate roles (P-064) and second approval of hazardous commands (P-065).
+    These are avoidable, because a job has to look for differences between the defined and the running configuration (P-102),
+    and the key service obeys mission control whoever changed it (P-078). Partial, so 3.
+    Route 2, administrator access stolen remotely. Class A. Administrators must use a hardware security key (P-063), and no fact shows a
+    way around it; the phished mailboxes in P-149 are a different case. Laptops have endpoint protection and forced updates
+    (P-118, P-110). Controlled, so 2.
+    Route 1 counts. Not counted as stopping the act, because they detect or only screen: P-054, P-067, P-102, P-122, P-126, P-128, P-130.
+  impact:
+    satellites: [5, "The result is that someone else can command the satellites with a valid key, which is the wording of score 5."]
+    delivery: [3, "My estimate is about 5 days while mission control is rebuilt from a trusted state and commanding is paused; the backup station also depends on mission control (P-073), and there is no forensic help (P-156)."]
+    money: [4, "My estimate is INR 1 to 3 crore: about a week of lost income (INR 22 crore a year is about 6 lakh a day, P-002), outside investigators, a rebuild, and lasting harm to one satellite."]
+    data: [1, "The key can be used but not read out (P-078), and the threat as written does not copy images or personal data."]
+    regulation: [4, "Unauthorised commanding of authorised satellites (P-172) could realistically lead to formal action or new conditions."]
+  unsure: >-
+    State: Open is arguable for an insider, who needs nobody's approval to get the rights. I took Partial because review and
+    two-person approval exist on the route and can be avoided, which is the definition of Partial. Open would give 4.
+    Data: cloud administrators can also reach the archive and portal (P-068), which would give 4, but that is another threat.
+
+- id: T-004
+  class: C
+  state: Partial
+  likelihood: 2
+  likelihood_why: >-
+    One route. Step 1, a position at V-10 with access to the stored release. Class B, Open: no fact shows a control at V-10, and V-10 has not
+    completed the security form (P-162). Step 2, change the release so that it still works on the satellite. Class C: it needs space
+    software skill, and it is also tampering with a product before it is delivered to mission control. Step 3, pass the upload
+    checks. Partial: review, 72 hours of testing and written approval (P-101) and second-controller approval (P-065) exist, but the change is
+    made after the test, AO-1 releases are not signed (P-101), and AO-1 only checks a checksum (P-014), which the attacker can recalculate.
+    Hardest step C, best-controlled step Partial, so 2. P-125 logs only detect.
+  impact:
+    satellites: [5, "The attacker's software runs AO-1, including command handling (P-012), so in effect someone else controls a satellite; AO-1 also has no stated way back to an earlier image (P-013 covers only AO-2 and AO-3)."]
+    delivery: [1, "AO-1 makes about 15 percent of the imagery (P-010). My estimate is delays of 12 to 48 hours for some orders (score 2), lowered by one because fewer than half of the customers are affected."]
+    money: [4, "15 percent of income is about INR 3.3 crore a year (P-002, P-010). My estimate is that about half is lost over a year, plus the investigation, so 1 to 2 crore."]
+    data: [1, "AO-1 imagery and telemetry are already sent unencrypted (P-020), so I count nothing newly exposed."]
+    regulation: [4, "Loss of control of an authorised satellite (P-172) could realistically lead to formal action or conditions."]
+  unsure: >-
+    Class: the text says "position at a supplier", which is B and would give 3. I took C because of the hardest-step rule and the
+    sentence on tampering before delivery. Whether a release held at a build service is a "product before delivery" is not clear.
+    Satellites: 4 (one satellite lost for good) is the other reading.
+    Data: software on board might read AO-1's stored command key, which would be 5. I treated that as beyond a realistic bad case.
+
+- id: T-006
+  class: B
+  state: Controlled
+  likelihood: 2
+  likelihood_why: >-
+    One route. Step 1, be in the office and the safe room. Class B. Badge entry, with a shorter badge list for the safe room (P-171).
+    Controlled. Step 2, open the safe. Class B. Opening it takes two people (P-079). Controlled. No fact shows a way around either
+    control. The seal check every 6 months (P-079) and the entry log (P-171) only detect, so they do not count for the state.
+  impact:
+    satellites: [5, "Whoever holds the keys has what is needed to make valid commands; AO-1's key can never be changed (P-083), and a copied key could go unnoticed for up to 6 months (P-079)."]
+    delivery: [2, "My estimate is about 1 day of interrupted service while the keys of AO-2 and AO-3 are changed in orbit, with no written procedure (P-081, P-082)."]
+    money: [3, "My estimate is INR 30 to 80 lakh for investigation, new keys and reduced use of AO-1."]
+    data: [5, "Command keys exposed, which is the wording of score 5."]
+    regulation: [4, "AO-1 would stay open to commands from others, so conditions on the authorisation (P-172) are realistic."]
+  unsure: >-
+    Satellites: using the keys also needs a transmitter, so a narrower reading scores only the theft (about 2). The highest column is 5 either way.
+
+- id: T-007
+  class: C
+  state: Controlled
+  likelihood: 1
+  likelihood_why: >-
+    Route 1, made-up commands. Class C. Every command to every satellite needs a valid authentication code (P-016), and the keys cannot be read out of
+    the key service or found at a station (P-078, P-084). Controlled. Route 2, recorded commands sent again. Class C. The counter blocks reuse
+    (P-016). Controlled. AO-1's unencrypted link (P-020) makes recording easy but is not a way around the code or the counter. AO-1's
+    unchangeable key (P-083) is not a way around them either. The rejected-command count that nobody checks (P-131) is about detection.
+  impact:
+    satellites: [5, "If it works, someone else can command a satellite, which is the wording of score 5."]
+    delivery: [3, "My estimate is 3 to 5 days while commanding is paused to find out how commands were accepted."]
+    money: [4, "My estimate is INR 1 to 4 crore: lasting damage to one satellite, lost orders and an outside investigation."]
+    data: [1, "Forged commands alone expose no customer images, personal data or keys."]
+    regulation: [4, "Commands from an unauthorised station to an authorised satellite (P-172) could realistically lead to formal action or conditions."]
+  unsure: >-
+    Impact: I scored what happens if the threat succeeds, because likelihood already counts the controls. Section 3 says impact also describes
+    the position with controls in place; scoring a rejected attempt would give 1 in every column.
+
+- id: T-011
+  class: A
+  state: Partial
+  likelihood: 4
+  likelihood_why: >-
+    Route 1, as described. Step 1, steal V-07's password remotely. Class A, Open: the account uses only a password (P-071) and V-07 has had no
+    security instructions or security terms (P-059, P-164). Step 2, use the account while it is on. Class A, Partial: it is normally off (P-071), but nobody
+    checks that it was switched off (P-072). The firewall lets the VPN in (P-085). Step 3, reach the server and modems. Class A, Partial at most: there are
+    passwords on the server and modems (P-069, P-077), but one is shared and rarely changed (P-069), the network is flat (P-086), the modem firmware
+    is from 2023 (P-112) and the server has no malware protection (P-119). Class A, Partial, so 4.
+    Route 2, someone at V-07 uses the account they hold. Class B, Partial, so 3. Route 1 counts.
+  impact:
+    satellites: [3, "Commanding moves to V-02 in about 4 hours (P-143), but V-02 can bring down only about a third of the imagery (P-027). My estimate is 10 days to rebuild (P-141, P-142, P-138), at about 2 satellite-days lost a day, so about 20."]
+    delivery: [4, "My estimate is about 10 days in which most customers' new images are late or missing, since V-02 carries only a third (P-027) and the station restore has never been tried (P-142)."]
+    money: [3, "Two thirds of about 6 lakh a day for 10 days is about INR 40 lakh (P-002, P-027), plus rebuild costs by my estimate, so 50 to 80 lakh."]
+    data: [3, "AO-1 imagery can be read at the station (P-019) and the server disk is not encrypted (P-095). My estimate is images for 2 to 9 customers; AO-2 and AO-3 data stay encrypted (P-018)."]
+    regulation: [3, "An intrusion at the authorised ground station (P-172), with local logs kept about 30 days (P-123), would realistically bring formal questions as well as a CERT-In report."]
+  unsure: >-
+    Satellites: if the attacker ruined a modem, the 14-week replacement (P-145) would give 4 here and 5 for delivery. I took the server rebuild as the
+    realistic case. The rules do not say how to count partly reduced satellite work or delivery; I counted the lost share.
+
+- id: T-016
+  class: C
+  state: Open
+  likelihood: 3
+  likelihood_why: >-
+    One route, transmitting false satellite-navigation signals from near the station. Class C (specialist radio equipment). The station takes its time from a
+    satellite-navigation clock (P-133). No fact shows a control the attacker has to get past: nobody compares the time (P-134), and nothing watches
+    the spectrum (P-023). The fence and guard (P-168) do not matter for someone transmitting from outside. Open, so 3.
+  impact:
+    satellites: [2, "Failed passes page the controller (P-007) and commanding can move to V-02 in about 4 hours (P-143). My estimate is 1 to 2 days of mostly lost passes before the clock is suspected, so 2 to 5 satellite-days."]
+    delivery: [2, "My estimate is 24 to 48 hours of late delivery, since 85 percent of passes use this station (P-026)."]
+    money: [2, "My estimate is INR 5 to 12 lakh: up to two days of income at about 6 lakh a day (P-002), service credits (P-004) and backup passes."]
+    data: [1, "No data is exposed."]
+    regulation: [2, "Deliberate interference with the station would be reported, with no further action expected."]
+  unsure: >-
+    Whether this counts as a reportable incident is not stated in the files, so regulation could be 1.
+
+- id: T-022
+  class: A
+  state: Partial
+  likelihood: 4
+  likelihood_why: >-
+    One route, phishing a staff member. Class A. Sign-in needs a second factor, which for most staff is a phone app (P-063), and staff take a
+    security course (P-055). Two mailboxes have already been taken over by phishing (P-149), so the state is at least Partial. It is not
+    Open, because there is a second factor to get past. Class A, Partial, so 4.
+  impact:
+    satellites: [1, "Email and documents do not carry commands; shared telemetry extracts (DF-30) do not stop satellite work."]
+    delivery: [1, "Delivery does not depend on email."]
+    money: [2, "My estimate is INR 3 to 10 lakh for investigation, customer contact and staff time."]
+    data: [3, "Nothing labels or checks confidential files (P-050, P-098). My estimate is contact or staff details of 30 to 100 people, or files of a few customers, in one mailbox and its shared folders."]
+    regulation: [2, "The two earlier cases were reported to CERT-In (P-150), and no further action is recorded."]
+  unsure: >-
+    Data: a sales mailbox could hold contacts for more than 100 of the 240 portal users (P-033), which would give 4. I took an average mailbox.
+
+- id: T-023
+  class: B
+  state: Controlled
+  likelihood: 2
+  likelihood_why: >-
+    One route. Step 1, steal a laptop. Class B (needs physical presence). Open or Partial: one was stolen before (P-149). Step 2, read the files.
+    Full-disk encryption is enforced (P-094). Controlled. Or, use its sign-ins: a second factor is needed, and a hardware key for controllers
+    and administrators (P-063). Controlled. No fact shows a way around either one. The best-controlled step sets the state, so Controlled, 2.
+  impact:
+    satellites: [1, "For a typical staff laptop, commanding still needs the controller role and a hardware key (P-063, P-064)."]
+    delivery: [1, "One laptop does not stop delivery."]
+    money: [2, "My estimate is INR 2 to 6 lakh for a new laptop, investigation and customer contact."]
+    data: [3, "My estimate is local files with details of 11 to 100 people or images of a few customers."]
+    regulation: [2, "A report would be due if data was exposed; the earlier theft was not reported (P-150)."]
+  unsure: >-
+    State: P-149 could be read as a success by the same route, which would make it Partial and 3. I did not read it that way, because the fact records a
+    stolen laptop, not data read from it.
+    Class: theft away from a site is not exactly "physical presence at a site", but A and C fit less well.
+
+- id: T-030
+  class: null
+  state: null
+  likelihood: 3
+  likelihood_why: >-
+    Mistake. The profile gives no history of a failed key change, only one successful test on each of AO-2 and AO-3 (P-081), so the default for mistakes applies: 3.
+    There is no schedule or written procedure (P-082). P-065 second approval and P-080 two-person key creation exist but do not change the default.
+  impact:
+    satellites: [4, "One satellite, AO-2 or AO-3, no longer accepts commands from anyone and no fact shows a way back, so it is lost for good. Both at once is not realistic, because keys would be changed one satellite at a time."]
+    delivery: [2, "AO-2 and AO-3 make about 85 percent of the imagery (P-010), so one makes about 42 percent. My estimate is waits of 2 to 7 days (score 3), lowered by one because fewer than half of the customers are affected."]
+    money: [5, "My estimate is INR 5 crore or more: one satellite earns about 9 crore a year (P-002, P-010), roughly half of that is lost for a year or more, and a replacement and launch have to be paid for."]
+    data: [1, "Nothing is exposed."]
+    regulation: [3, "A satellite that can no longer be commanded, under an authorisation (P-172), would bring formal questions."]
+  unsure: >-
+    Likelihood: key changes are rare (keys last created in 2025, P-080), so the real frequency is probably below once in 2 to 5 years, but the default rule gives 3.
+    Money: no satellite cost is in the profile; leaving out replacement would give 4.
+
+- id: T-035
+  class: null
+  state: null
+  likelihood: 3
+  likelihood_why: >-
+    Supplier failure. The profile records no past outage of the main region, so the default for supplier failures applies: 3. Backups and recovery (P-136, P-137, P-144)
+    limit the effect, not the frequency.
+  impact:
+    satellites: [2, "Mission control has a tested 4-hour target (P-137), but no fact shows the key store recovered in the second region (P-136 and P-144 do not list it). My estimate is 12 to 24 hours for three satellites, so 1.5 to 3 satellite-days. Safe mode starts only after 72 hours (P-011)."]
+    delivery: [2, "The portal target is 24 hours (P-137), and no fact shows the image pipeline in the backups or the recovery plan (P-136, P-144). My estimate is 24 to 40 hours."]
+    money: [2, "My estimate is INR 5 to 12 lakh: one to two days of income at about 6 lakh a day (P-002) and service credits (P-004)."]
+    data: [1, "Nothing is exposed or altered; up to a day of changes could be lost (P-136)."]
+    regulation: [1, "An outage at the provider with no attack is nothing to report, as far as the files show."]
+  unsure: >-
+    Satellites: if mission control, with keys, is back in 4 hours as tested, the loss is about 0.5 satellite-days and the score is 1.

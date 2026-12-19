@@ -381,9 +381,11 @@ def validate(generated: bool = True) -> list[str]:
     known = {x.get("id") for x in sources or []} | {x.get("id") for k in PROFILE_IDS for x in profile.get(k) or []}
     known |= {x.get("id") for k in ("elements", "boundaries") for x in (load("system.yml") or {}).get(k) or []}
     if not errors:
-        import threats   # imported here because threats.py imports this module
+        import second_rating   # imported here because these two import this module
+        import threats
         data = load("threats.yml")
         errors += threats.check(profile, load("system.yml"), data, load("sparta.yml"))
+        errors += [] if errors else second_rating.check(*second_rating.load(), data["threats"])
         known |= {x["id"] for k in ("threats", "cases") for x in data[k]}
     for md in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
         errors += validate_refs(md.read_text(encoding="utf-8"), md.name, known)

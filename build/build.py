@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 
 import diagrams
+import second_rating
 import threats
 import validate
 
@@ -120,6 +121,7 @@ def outputs() -> dict:
     out[ROOT / "docs" / "system-model.md"] = system_model(profile, system)
     data, sparta = validate.load("threats.yml"), validate.load("sparta.yml")
     out[ROOT / "docs" / "img" / "threat-matrix.svg"] = threats.matrix(data["threats"])
+    out[ROOT / "docs" / "second-rating.md"] = second_rating.page(*second_rating.load(), data["threats"])
     out[ROOT / "docs" / "threat-model.md"] = threats.page(profile, system, data, sparta)
     return out
 

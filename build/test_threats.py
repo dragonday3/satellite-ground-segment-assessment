@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import second_rating  # noqa: E402
 import threats  # noqa: E402
 import validate  # noqa: E402
 
@@ -55,6 +56,17 @@ def test_check():
     assert errs(lambda t: t.pop(3))                                   # nothing is dropped quietly
 
 
+def test_second_rating():
+    data, theirs = second_rating.load()
+    check = lambda d, t=DATA["threats"]: second_rating.check(d, theirs, t)  # noqa: E731
+    assert check(data) == [], check(data)
+    assert check({**data, "settled": data["settled"][1:]})            # a difference left out
+    assert check({**data, "seed": "another"})                         # a different draw
+    t = copy.deepcopy(DATA["threats"])
+    t[2]["impact"]["money"][0] = 2
+    assert check(data, t)                                             # threats.yml no longer holds the settled value
+
+
 def test_matrix():
     svg = threats.matrix(DATA["threats"])
     ET.fromstring(svg)
@@ -68,5 +80,6 @@ if __name__ == "__main__":
     test_tables_match_the_methodology()
     test_rating()
     test_check()
+    test_second_rating()
     test_matrix()
     print("ok")

@@ -58,14 +58,15 @@ def check(profile: dict, system: dict, data: dict, sparta: dict) -> list[str]:
         return ["threats.yml: needs exactly cases, threats and uncovered"]
     facts, elements = {f["id"] for f in profile["facts"]}, {e["id"] for e in system["elements"]}
     cases, techniques = {c["id"] for c in data["cases"]}, {x["id"] for x in sparta["techniques"]}
-    known = facts | elements | cases | {x["id"] for k in ("suppliers", "assets", "data_flows", "roles") for x in profile[k]} | {"S-02"}
+    known = facts | elements | cases | {x["id"] for k in ("suppliers", "assets", "data_flows", "roles") for x in profile[k]} | {"S-02", "S-10"}
     ids = [t.get("id") for t in data["threats"]]
+    known |= set(ids)
     if ids != [f"T-{n:03d}" for n in range(1, len(ids) + 1)]:
         err("ids", "must run from T-001 without gaps")
     base = {"id", "title", "kind", "sparta", "ccsds"}
     for t in data["threats"]:
         tid, kind = t.get("id"), t.get("kind")
-        for x in sorted(set(validate.REF.findall(" ".join(validate.strings(t)))) - known - {tid}):
+        for x in sorted(set(validate.REF.findall(" ".join(validate.strings(t)))) - known):
             err(tid, f"unknown reference {x}")
         for x in set(t.get("sparta") or []) - techniques:
             err(tid, f"{x} is not in data/sparta.yml, run build/sparta.py")
@@ -158,7 +159,7 @@ def matrix(threats: list) -> str:
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{total - 1}" fill="{C["paper"]}" stroke="{C["hairline"]}"/>',
         text(M, 32, ["Threats by likelihood and impact"], "title"), text(W - M, 32, ["Fictional organisation"], "muted", "end"),
         text(M, top - 10, ["Likelihood"], "muted"), text(left + 8, top - 28, ["Impact"], "muted"), head, *body,
-        text(M, y + 18, [f"Number of threats: {foot}. Grey cells hold no threat."], "muted"), "</svg>"]) + "\n"
+        text(M, y + 18, [f"Number of threats: {foot}. Cells without an ID hold no threat."], "muted"), "</svg>"]) + "\n"
 
 
 def page(profile: dict, system: dict, data: dict, sparta: dict) -> str:
@@ -208,12 +209,14 @@ def page(profile: dict, system: dict, data: dict, sparta: dict) -> str:
         "- For a deliberate act I record what the attacker needs (class A, B or C) and whether a control stands in the way (Open, Partial or "
         "Controlled). A table turns the two into a likelihood.\n"
         "- A route is only as easy as its hardest step and its best-controlled step. If there are several routes, the most likely one counts.\n"
+        "- A control that lets a person in because they are entitled to enter is not in their way. For insiders I count only what limits them after "
+        "that. If nothing does, the state is Open. If something does but a fact shows a way around it, the state is Partial.\n"
         "- The profile records no history for any failure, mistake or natural event here, so the fixed values apply: 3 for failures and mistakes, 2 for natural events.\n"
         "- Impact is the highest of five columns, for a realistic bad case.\n"
         "- The build multiplies the two and looks up the level. I type none of the four values.",
         "**Limits.** The ratings are my judgement and compare the threats with each other. They do not predict how often anything happens. "
         "With only five steps for likelihood and impact, many threats share a score. The table also has no class for means that only a state "
-        "has, which makes T-024 look more likely than I think it is.",
+        "has, which makes T-024 look more likely than I think it is. T-003 and T-011 are High, but one different judgement in each would make them Critical. Their notes say what it is and why I did not make it.",
         "A [second rating](second-rating.md) by a separate AI reviewer shows how far another reader of the same rules agrees.",
         "## Estimates used more than once",
         "These are my own estimates for the size of an event. They use profile facts where there are any and say so where there are none.",
