@@ -1,7 +1,7 @@
 # Satellite Ground Segment Security Assessment: Acme Orbital (fictional)
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> "Acme Orbital" does not exist. I wrote the company, its systems and its control gaps for this exercise, so they say nothing about any real operator. This is a self-directed exercise in space-sector threat modelling and governance, risk and compliance (GRC). It is not legal advice.
+> "Acme Orbital" does not exist. The company, its systems and its control gaps were written for this exercise, so they say nothing about any real operator. This is a self-directed exercise in space-sector threat modelling and governance, risk and compliance (GRC). It is not legal advice.
 
 Acme Orbital, based in Ahmedabad, India, flies three small Earth-observation satellites and sells the images. It has its own ground station in Gujarat, a rented backup station abroad and mission control in the cloud. This repository assesses how well it is protected and says what to fix first.
 
@@ -35,11 +35,11 @@ Acme Orbital, based in Ahmedabad, India, flies three small Earth-observation sat
 | Controls, against NIST IR 8401 | [controls assessment](docs/controls-assessment.md) | [controls.yml](data/controls.yml) |
 | Duties from CERT-In, IN-SPACe, geospatial and data protection rules | [Indian legal duties](docs/india-legal-duties.md) | [india.yml](data/india.yml) |
 | Risks and what to do about them | [risk register](docs/risk-register.md), [roadmap](docs/roadmap.md) | [risks.yml](data/risks.yml), [roadmap.yml](data/roadmap.yml) |
-| Official sources, with version and the date I checked them | [notes](research/notes/phase1-sources/) | [sources.yml](data/sources.yml) |
+| Official sources, with version and the date they were checked | [notes](research/notes/phase1-sources/) | [sources.yml](data/sources.yml) |
 
 ## How far you can trust it
 
-- I published the profile and the scoring rules, tagged `profile-v1`, before any assessment. Neither has changed since. This does not make the assessment independent, because I wrote both.
+- I published the profile and the scoring rules, tagged `profile-v1`, before any assessment. Neither has changed since. This does not make the assessment independent, because the profile, the rules and the assessment come from the same person and the same AI assistant.
 - The files in `data/` hold the judgements and the reasons. The build works out every score, level, status and count from them, and the checks fail if a page does not match the data.
 - Two AI second raters scored samples of the [threats](docs/second-rating.md) and the [controls](docs/controls-second-rating.md). They test how clear my rules are. They are not independent assessors.
 - The scores after treatment, the working days and the prices are my estimates. Nobody tested a treatment.
@@ -54,7 +54,7 @@ py -3.10 build/build.py --pdf     # writes the diagrams, the pages in docs/ and 
 py -3.10 build/validate.py        # checks the data, the IDs and that the generated files are current
 ```
 
-Each `build/test_*.py` runs by itself, for example `py -3.10 build/test_report.py`. GitHub Actions runs all of them on every push. [`DESIGN.md`](DESIGN.md) sets the style of the drawings and the report.
+Each `build/test_*.py` runs by itself, for example `py -3.10 build/test_report.py`. GitHub Actions runs all of them on every push. [`DESIGN.md`](DESIGN.md) sets the style of the drawings and the report. [`CHANGELOG.md`](CHANGELOG.md) lists what changed.
 
 ## Related work
 
@@ -62,7 +62,7 @@ Each `build/test_*.py` runs by itself, for example `py -3.10 build/test_report.p
 
 ## AI assistance
 
-I used an AI coding assistant (Claude) to help draft text, write the build scripts and review each stage. I choose the scope, check every framework citation against its official source and review each change before committing it.
+I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase.
 
 ## License
 

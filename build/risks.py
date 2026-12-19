@@ -292,7 +292,7 @@ def heat_map(reg: Register) -> str:
 
 
 HEAD = ("> **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**\n"
-        "> Acme Orbital does not exist. I wrote the company, its systems and its gaps for this exercise.")
+        "> Acme Orbital does not exist. The company, its systems and its gaps were written for this exercise.")
 
 
 def linker(reg: Register, page: str):
@@ -356,7 +356,7 @@ def register_page(reg: Register, system: dict) -> str:
         "- **After treatment** uses the same tables. For a deliberate act, the likelihood drops only if a step on the route gets a better control. For any other event it drops by one, and only if a cause is removed. "
         "The impact drops only if one event can do less damage. A duty with its own score drops when an action closes its gap. Each drop names the actions that cause it.\n"
         "- Actions that only help to notice or investigate something do not lower a score.\n"
-        "- The build works out every score, level and gap on this page. I type the judgements and the reasons.",
+        "- The build works out every score, level and gap on this page. The judgements and the reasons are typed.",
         "**Limits.** The treatments are planned, not tested, so the second score is my estimate. The order follows risk, not the severity of a control gap, because that severity measures distance from a target and not danger. "
         + prose("T-024 gets the same likelihood as a far more ordinary attack, which I think is too high. Its note in the threat model says why, and it does not set the score of R-19 alone."),
         "## Who may accept what is left",

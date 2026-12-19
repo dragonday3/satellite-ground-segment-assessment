@@ -1,10 +1,10 @@
 # Indian legal duties compared with the Acme Orbital profile. Fictional organisation.
-# Not legal advice and not a finding of compliance. Duties are in my own words. The official text decides.
+# Not legal advice and not a finding of compliance. The wording of the duties is not official. The official text decides.
 # The build works out the status of each duty (docs/methodology.md section 8) from the judgements here. No status is typed:
 #   not_applicable  a fact shows that the duty does not reach the company
 #   start           a later start date, with the readiness described in words
 #   readings        two readings of the official texts that lead to different results
-#   parts           the parts of the duty I checked. shown: yes, some or no
+#   parts           the parts of the duty that were checked. shown: yes, some or no
 meta:
   date: 2026-12-19
   label: Fictional organisation. Not legal advice. Not a finding of compliance.
@@ -17,7 +17,7 @@ laws:
     force: in force
     dates:
       - {date: 2022-06-27, what: "The Directions start 60 days after 28 April 2022. The text prints no calendar date, so this day is my calculation.", source: S-10}
-      - {date: 2022-09-25, what: "The Directions start for micro, small and medium enterprises. Both dates have passed, so I did not need to work out which group the company is in.", source: S-12}
+      - {date: 2022-09-25, what: "The Directions start for micro, small and medium enterprises. Both dates have passed, so it makes no difference which group the company is in.", source: S-12}
     about: >-
       Directions under section 70B(6) of the Information Technology Act, 2000. They bind every company ("body corporate").
       CERT-In's FAQ explains them but says it is not a legal document, so where the two differ I follow the Directions and show the FAQ reading.
@@ -33,7 +33,7 @@ laws:
       - {date: 2026-06-25, what: "Companion norms on space situational awareness are released. Users of tracking services need no authorisation, but must use authorised providers unless an exemption applies. L-19 has the one for satellite operators.", source: S-25}
       - {date: 2026-07-23, what: "Companion norms on planned re-entry are released. They still describe IN-SPACe's safety and security guidelines as something to come.", source: S-26}
     about: >-
-      India has no space law that I could find (S-16). The policy and the NGP are not statutes. They bind the company through its IN-SPACe authorisation,
+      India has no space law that could be found (S-16). The policy and the NGP are not statutes. They bind the company through its IN-SPACe authorisation,
       whose sample terms make the holder follow the NGP (S-15, Appendix I, clause 6.u). The real certificate may say more or less than the sample.
   - id: geo
     name: DST geospatial guidelines of 15 February 2021
@@ -56,7 +56,7 @@ laws:
       - {date: 2027-05-13, what: "Section 43A is removed, together with the power under which the 2011 rules were made.", source: S-23}
     about: >-
       These rules protect "sensitive personal data or information". Rule 3(i) lists passwords first, and Rule 2(1)(h) covers any secret word, code or key that gives access to information. Customers sign in to the portal with an email address and a password (P-074),
-      and each account carries a name (P-033). So I count customer passwords as sensitive personal data. The same holds for an API key (P-075) that belongs to an individual customer, and for a password of the company's own staff. Where these rows say password, they mean all of these, but I checked the customer side because the profile says more about it. The other kinds in Rule 3, such as bank, card and health data, are not mentioned in the profile. Names, email addresses and phone numbers are personal data, but not sensitive.
+      and each account carries a name (P-033). So I count customer passwords as sensitive personal data. The same holds for an API key (P-075) that belongs to an individual customer, and for a password of the company's own staff. Where these rows say password, they mean all of these, but the customer side was checked, because the profile says more about it. The other kinds in Rule 3, such as bank, card and health data, are not mentioned in the profile. Names, email addresses and phone numbers are personal data, but not sensitive.
       Not every rule is limited to sensitive data. Consent (Rule 5(1)), need (Rule 5(2)), the limit on keeping (Rule 5(4)) and disclosure (Rule 6) are. The privacy policy, the information given to people, the purpose limit, corrections, refusal, complaints and transfers (Rules 4, 5(3), 5(5), 5(6), 5(7), 5(9) and 7) speak of personal data or of information in general.
       A press note of 24 August 2011 says that the Rules apply to companies in India. It says that Rules 5 and 6 bind a company that serves the people who give the data under a direct contract (S-30). The nine individual consultants (P-003) are such customers. The users of the other customers have no contract of their own, so for them Rules 5 and 6 may not apply. The result of the rows is the same, because the nine are enough.
       The DPDP Act removes section 43A and clause (ob) of section 87(2), the power behind these rules (S-20, section 44(2)).
@@ -74,12 +74,12 @@ laws:
       The order of 5 October 2026 (S.O. 5458(E)) changed the wording of sections 9(1) and 10(2)(c)(ii) only. It moved no date.
       The company holds names, work email addresses, phone numbers and some billing addresses of customers (P-033), and data about its own staff (P-054).
 
-# Duties I read and left out. They have no link to security, data, records or running the satellites and the station, or nothing to compare yet.
+# Duties that were read and left out. They have no link to security, data, records or running the satellites and the station, or nothing to compare yet.
 left_out:
   - {what: "IN-SPACe's safety and security guidelines", where: "S-15, Chapter III, paragraph 8", why: "Holders must follow them once they are issued. They were still to come on 23 July 2026 (S-26, paragraph II.n), so there is no text to compare."}
   - {what: "Ownership, control, criminal cases and stopping the activity", where: "S-15, Chapter III, paragraphs 4, 20 and 27", why: "Company matters. The profile says nothing about ownership or directors."}
   - {what: "Notices within 24 hours about obligations under international law", where: "S-15, Appendix I, clauses 6.g and 6.m (pp. 81-82)", why: "Terms of the sample certificate about treaties. The profile says nothing on them. Dangerous incidents are in L-16."}
-  - {what: "Liability, insurance, launch and orbit filings", where: "S-15, Chapters VI, VIII and X", why: "Finance, launch and frequency planning, outside this assessment. I did not read Chapters VI and VIII in full."}
+  - {what: "Liability, insurance, launch and orbit filings", where: "S-15, Chapters VI, VIII and X", why: "Finance, launch and frequency planning, outside this assessment. Chapters VI and VIII were not read in full."}
   - {what: "Debris limits and disposal at the end of the mission", where: "S-15, Chapter III, paragraph 11 and Chapter XI, paragraph 3", why: "Spacecraft design and flight safety. Close-approach checks are included because they are daily operations."}
   - {what: "Planned re-entry", where: "S-26, section II", why: "Only for a controlled re-entry. The satellites have no propulsion (P-011) and the profile mentions no such plan."}
   - {what: "Records about satellites served for others, and supplying data only to their operators", where: "S-15, Chapter IX, paragraphs j and n (first sentence)", why: "Written for stations that serve other operators. The profile shows the station working only with the company's own satellites."}
@@ -140,7 +140,7 @@ duties:
     parts:
       - {what: The information it may ask for exists, shown: some, for: [P-122], against: [P-123, P-124], note: "Cloud and sign-in logs are kept for 400 days (P-122). Station logs are overwritten after about 30 days (P-123) and the modems keep none (P-124)."}
       - {what: Someone can answer an urgent order, shown: some, for: [P-152], against: [P-038, P-156], note: "A contact person is registered (P-152). The role has no deputy (P-038), and the company has no forensic skills or outside firm to call on (P-156)."}
-    notes: The profile does not mention an order so far. I checked only whether the company could answer one.
+    notes: The profile does not mention an order so far. The check is only whether the company could answer one.
     csf: [RS.CO-3, RS.CO-4, RS.AN-3]
     threats: [T-011, T-013, T-017]
 
@@ -263,7 +263,7 @@ duties:
     sources: [S-14, S-15]
     checked: 2026-12-19
     parts:
-      - {what: The ground station is authorised, shown: "yes", for: [P-172], against: [], note: "The authorisation covers the company's own station (P-172). The norms list command stations and image reception stations separately. I read the fact as covering both, because it names the station without a limit."}
+      - {what: The ground station is authorised, shown: "yes", for: [P-172], against: [], note: "The authorisation covers the company's own station (P-172). The norms list command stations and image reception stations separately. The fact is taken to cover both, because it names the station without a limit."}
       - {what: Mission control is authorised, shown: "yes", for: [P-172], against: [], note: The authorisation covers the mission control centre (P-172).}
     csf: [ID.GV-3]
     threats: []
@@ -292,7 +292,7 @@ duties:
     checked: 2026-12-19
     parts:
       - {what: The backup station in Europe is approved for image data, shown: "yes", for: [P-173], against: [], note: The authorisation papers name the station for all three satellites and the data it receives (P-173).}
-      - {what: The company's own station is approved for image data, shown: "yes", for: [P-172], against: [], note: "The company's own station is authorised (P-172). I read this as covering image reception too, as in L-11."}
+      - {what: The company's own station is approved for image data, shown: "yes", for: [P-172], against: [], note: "The company's own station is authorised (P-172). This is taken to cover image reception too, as in L-11."}
     csf: [ID.GV-3, ID.AM-4]
     threats: []
 
@@ -528,7 +528,7 @@ duties:
       An application is not a registration, so I do not count it as a part that is done. The NGP says that selling without registration is non-compliance with the Space Policy. Whether that is so for a real company is for IN-SPACe to decide, not for me.
       The duty covers images of Indian territory only. The profile does not say what the images show, but 58 of the 62 customers are in India (P-003).
       The Space Policy asks only for "intimation" (telling IN-SPACe) for coarser data, and the NGP adds registration. No fact shows either, so the result is the same.
-    open: How the Remote Sensing Data Policy of 2011 relates to this duty. I found no official copy of that policy (S-19).
+    open: How the Remote Sensing Data Policy of 2011 relates to this duty. No official copy of that policy was found (S-19).
     csf: [ID.GV-3]
     threats: []
 
@@ -771,7 +771,7 @@ duties:
     readiness: >-
       The portal and its backups are in India (P-031). The profile does not say where the supplier of the customer and billing records or the office software provider keeps data.
       The company needs to find that out before it can follow a restriction.
-    open: Whether the government has restricted a country or set conditions yet. I did not search for such an order.
+    open: Whether the government has restricted a country or set conditions yet. No search was made for such an order.
     csf: [ID.AM-4, ID.SC-2]
     threats: []
 
@@ -876,7 +876,7 @@ duties:
     parts:
       - {what: Someone checks for permission before data goes out, shown: "no", for: [], against: [P-098], note: "No fact shows a rule or a check for it. Outgoing email and shared folders are not checked for confidential data (P-098)."}
       - {what: Requests from agencies are checked, shown: "no", for: [], against: [], note: No fact shows who would do it.}
-    notes: The profile does not mention that a password was ever disclosed. The gap is that no step would stop it. The ban on passing data on (Rule 6(4)) binds the party that receives it, so I did not check it here.
+    notes: The profile does not mention that a password was ever disclosed. The gap is that no step would stop it. The ban on passing data on (Rule 6(4)) binds the party that receives it, so it is not checked here.
     csf: [PR.DS-5, RS.CO-3]
     threats: []
 
@@ -915,9 +915,9 @@ duties:
     csf: [ID.GV-1, PR.DS-1, PR.DS-2, PR.AC-7, RS.AN-3]
     threats: [T-017, T-018, T-019]
 
-# Points about the official texts that I could not confirm and that could change a row.
+# Points about the official texts that could not be confirmed and that could change a row.
 not_confirmed:
-  - {what: "Whether the government has exempted start-ups or other companies from some DPDP duties", rows: [L-32, L-36, L-39, L-41], why: "Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. I did not search for such a notification."}
-  - {what: "Whether the 2011 rules end on the same day as section 43A", rows: [L-44, L-45, L-46, L-47, L-48, L-49, L-50, L-51], why: "The DPDP Act removes section 43A and the power to make such rules (section 44(2)), but does not name the rules. I read this as their end. No official text that I read says so."}
-  - {what: "Whether Rules 5 and 6 also protect the users at the customers that are companies", rows: [L-45, L-46, L-47, L-48, L-49], why: "The press note (S-30) ties these rules to a direct contract with the person. These users work for a customer and have no such contract. No official text that I read settles it. The statuses do not depend on it, because of the nine individual consultants (P-003)."}
-  - {what: "What the company's real IN-SPACe certificate would say", rows: [L-10, L-12, L-16], why: "The profile mentions authorisation papers but not their terms. I compared the published norms and the sample certificate."}
+  - {what: "Whether the government has exempted start-ups or other companies from some DPDP duties", rows: [L-32, L-36, L-39, L-41], why: "Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. No search was made for such a notification."}
+  - {what: "Whether the 2011 rules end on the same day as section 43A", rows: [L-44, L-45, L-46, L-47, L-48, L-49, L-50, L-51], why: "The DPDP Act removes section 43A and the power to make such rules (section 44(2)), but does not name the rules. This is taken as their end. No official text that was read says so."}
+  - {what: "Whether Rules 5 and 6 also protect the users at the customers that are companies", rows: [L-45, L-46, L-47, L-48, L-49], why: "The press note (S-30) ties these rules to a direct contract with the person. These users work for a customer and have no such contract. No official text that was read settles it. The statuses do not depend on it, because of the nine individual consultants (P-003)."}
+  - {what: "What the company's real IN-SPACe certificate would say", rows: [L-10, L-12, L-16], why: "The profile mentions authorisation papers but not their terms. The comparison uses the published norms and the sample certificate."}

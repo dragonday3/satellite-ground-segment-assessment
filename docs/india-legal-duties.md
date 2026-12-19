@@ -3,9 +3,9 @@
 # Indian legal duties
 
 > **Fictional organisation. Portfolio exercise. This is not legal advice and not a finding of compliance or non-compliance.**
-> Acme Orbital does not exist. I wrote the company and its gaps for this exercise. I am not a lawyer. For a real company, ask one.
+> Acme Orbital does not exist. The company and its gaps were written for this exercise. I am not a lawyer. For a real company, ask one.
 
-This page compares the [profile](../data/profile.yml) with 51 duties from Indian rules on space, cyber incidents, geospatial data and personal data. Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. Open duties go on to the [risk register](risk-register.md), and duties that start later to the [roadmap](roadmap.md#duties-that-start-later).
+This page compares the [profile](../data/profile.yml) with 51 duties from Indian rules on space, cyber incidents, geospatial data and personal data. Each row gives the exact place in the official text, the facts for and against, and a status. The wording of the duties is not official, so read the official text before you rely on one. Open duties go on to the [risk register](risk-register.md), and duties that start later to the [roadmap](roadmap.md#duties-that-start-later).
 
 ## Personal data: what applies now and what starts later
 
@@ -43,14 +43,14 @@ The [methodology](methodology.md#8-indian-legal-duties) fixed six statuses befor
 | 1 | Not applicable | A fact shows that the duty does not reach the company. |
 | 2 | Not yet in force | The duty starts later. Readiness is described in words, not scored. |
 | 3 | Unclear | Official texts differ, and the readings lead to different results here. Both are given. |
-| 4 | Evidenced | Facts show every part I checked. |
+| 4 | Evidenced | Facts show every part that was checked. |
 | 5 | Partly evidenced | Facts show some parts. The missing ones are named. |
 | 6 | Not evidenced | No fact supports it, or a fact says it is not done. |
 
 **My own readings.** The methodology leaves these open:
 
 - If the profile says nothing about a part, I count the part as not shown. That does not mean a real company would fail it.
-- Some duties start only when something happens, such as an order or a demand. I check whether the company could do it. The profile need not mention such an event.
+- Some duties start only when something happens, such as an order or a demand. The check is whether the company could do it. The profile need not mention such an event.
 - Where official texts differ but the result is the same, I keep the status and say so in the row. The main case is where logs may be kept ([L-06](#l-06-keep-the-logs-in-india)).
 - The links to controls and threats are my choice. They show where the same weakness appears, and they change no level or rating there.
 
@@ -64,7 +64,7 @@ The [methodology](methodology.md#8-indian-legal-duties) fixed six statuses befor
 | 11 April 2011 | IT Act 43A | The rules on reasonable security and sensitive personal data are notified. They start on the day of their publication in the Gazette. | [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content) |
 | 15 February 2021 | DST | The guidelines are issued. They apply to images that are tied to positions on the ground. | [S-17](https://www.dst.gov.in/static/uploads/2025/10/09f91b3cfaabff1da35240951e0acb6b.pdf) |
 | 27 June 2022 | CERT-In | The Directions start 60 days after 28 April 2022. The text prints no calendar date, so this day is my calculation. | [S-10](https://www.cert-in.org.in/Directions70B.jsp) |
-| 25 September 2022 | CERT-In | The Directions start for micro, small and medium enterprises. Both dates have passed, so I did not need to work out which group the company is in. | [S-12](https://www.cert-in.org.in/Directions70B.jsp) |
+| 25 September 2022 | CERT-In | The Directions start for micro, small and medium enterprises. Both dates have passed, so it makes no difference which group the company is in. | [S-12](https://www.cert-in.org.in/Directions70B.jsp) |
 | 20 April 2023 | IN-SPACe | The Indian Space Policy 2023 is released. | [S-15](https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf) |
 | 3 May 2024 | IN-SPACe | The norms, guidelines and procedures (NGP) are issued. | [S-15](https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf) |
 | 13 November 2025 | DPDP | The first provisions start: the definitions and those that set up the Data Protection Board. | [S-21](https://egazette.gov.in/WriteReadData/2025/267647.pdf) |
@@ -199,7 +199,7 @@ Sources: [S-10](https://www.cert-in.org.in/Directions70B.jsp), [S-11](https://ww
 | The information it may ask for exists | partly shown | Cloud and sign-in logs are kept for 400 days (P-122). Station logs are overwritten after about 30 days (P-123) and the modems keep none (P-124). | P-122 | P-123, P-124 |
 | Someone can answer an urgent order | partly shown | A contact person is registered (P-152). The role has no deputy (P-038), and the company has no forensic skills or outside firm to call on (P-156). | P-152 | P-038, P-156 |
 
-**Note.** The profile does not mention an order so far. I checked only whether the company could answer one.
+**Note.** The profile does not mention an order so far. The check is only whether the company could answer one.
 
 **Controls:** [RS.CO-3](controls-assessment.md#rsco-3) (level 2), [RS.CO-4](controls-assessment.md#rsco-4) (level 1), [RS.AN-3](controls-assessment.md#rsan-3) (level 0). **Threats:** [T-011](threat-model.md#t-011-outsider-enters-the-station-through-the-integrators-support-account), [T-013](threat-model.md#t-013-shared-station-administrator-account-misused), [T-017](threat-model.md#t-017-cloud-systems-copied-then-encrypted-or-wiped).
 
@@ -278,7 +278,7 @@ Sources: [S-10](https://www.cert-in.org.in/Directions70B.jsp), [S-11](https://ww
 
 ## IN-SPACe norms (NGP) under the Indian Space Policy 2023
 
-India has no space law that I could find (S-16). The policy and the NGP are not statutes. They bind the company through its IN-SPACe authorisation, whose sample terms make the holder follow the NGP (S-15, Appendix I, clause 6.u). The real certificate may say more or less than the sample.
+India has no space law that could be found (S-16). The policy and the NGP are not statutes. They bind the company through its IN-SPACe authorisation, whose sample terms make the holder follow the NGP (S-15, Appendix I, clause 6.u). The real certificate may say more or less than the sample.
 
 Sources: [S-14](https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf), [S-15](https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf), [S-25](https://www.inspace.gov.in/inspace/sys_attachment.do?sys_id=bb786ff33b6d0b1063ff0a34c3e45ab5), [S-26](https://www.inspace.gov.in/sys_attachment.do?sys_id=8e3302ae479ec710d4bc5b31516d438b). In force: yes.
 
@@ -326,7 +326,7 @@ Sources: [S-14](https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf
 
 | Part | Result | What the profile shows | Facts for | Facts against |
 |---|---|---|---|---|
-| The ground station is authorised | shown | The authorisation covers the company's own station (P-172). The norms list command stations and image reception stations separately. I read the fact as covering both, because it names the station without a limit. | P-172 | none |
+| The ground station is authorised | shown | The authorisation covers the company's own station (P-172). The norms list command stations and image reception stations separately. The fact is taken to cover both, because it names the station without a limit. | P-172 | none |
 | Mission control is authorised | shown | The authorisation covers the mission control centre (P-172). | P-172 | none |
 
 **Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2). **Threats:** none.
@@ -359,7 +359,7 @@ Sources: [S-14](https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf
 | Part | Result | What the profile shows | Facts for | Facts against |
 |---|---|---|---|---|
 | The backup station in Europe is approved for image data | shown | The authorisation papers name the station for all three satellites and the data it receives (P-173). | P-173 | none |
-| The company's own station is approved for image data | shown | The company's own station is authorised (P-172). I read this as covering image reception too, as in [L-11](#l-11-hold-authorisation-for-the-ground-station-and-mission-control). | P-172 | none |
+| The company's own station is approved for image data | shown | The company's own station is authorised (P-172). This is taken to cover image reception too, as in [L-11](#l-11-hold-authorisation-for-the-ground-station-and-mission-control). | P-172 | none |
 
 **Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2), [ID.AM-4](controls-assessment.md#idam-4) (level 2). **Threats:** none.
 
@@ -583,7 +583,7 @@ Sources: [S-14](https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf
 
 **Note.** An application is not a registration, so I do not count it as a part that is done. The NGP says that selling without registration is non-compliance with the Space Policy. Whether that is so for a real company is for IN-SPACe to decide, not for me. The duty covers images of Indian territory only. The profile does not say what the images show, but 58 of the 62 customers are in India (P-003). The Space Policy asks only for "intimation" (telling IN-SPACe) for coarser data, and the NGP adds registration. No fact shows either, so the result is the same.
 
-**Unverified.** How the Remote Sensing Data Policy of 2011 relates to this duty. I found no official copy of that policy (S-19).
+**Unverified.** How the Remote Sensing Data Policy of 2011 relates to this duty. No official copy of that policy was found (S-19).
 
 **Controls:** [ID.GV-3](controls-assessment.md#idgv-3) (level 2). **Threats:** none.
 
@@ -622,7 +622,7 @@ Sources: [S-17](https://www.dst.gov.in/static/uploads/2025/10/09f91b3cfaabff1da3
 
 ## IT Act section 43A and the 2011 rules on sensitive personal data
 
-These rules protect "sensitive personal data or information". Rule 3(i) lists passwords first, and Rule 2(1)(h) covers any secret word, code or key that gives access to information. Customers sign in to the portal with an email address and a password (P-074), and each account carries a name (P-033). So I count customer passwords as sensitive personal data. The same holds for an API key (P-075) that belongs to an individual customer, and for a password of the company's own staff. Where these rows say password, they mean all of these, but I checked the customer side because the profile says more about it. The other kinds in Rule 3, such as bank, card and health data, are not mentioned in the profile. Names, email addresses and phone numbers are personal data, but not sensitive. Not every rule is limited to sensitive data. Consent (Rule 5(1)), need (Rule 5(2)), the limit on keeping (Rule 5(4)) and disclosure (Rule 6) are. The privacy policy, the information given to people, the purpose limit, corrections, refusal, complaints and transfers (Rules 4, 5(3), 5(5), 5(6), 5(7), 5(9) and 7) speak of personal data or of information in general. A press note of 24 August 2011 says that the Rules apply to companies in India. It says that Rules 5 and 6 bind a company that serves the people who give the data under a direct contract (S-30). The nine individual consultants (P-003) are such customers. The users of the other customers have no contract of their own, so for them Rules 5 and 6 may not apply. The result of the rows is the same, because the nine are enough. The DPDP Act removes section 43A and clause (ob) of section 87(2), the power behind these rules (S-20, section 44(2)).
+These rules protect "sensitive personal data or information". Rule 3(i) lists passwords first, and Rule 2(1)(h) covers any secret word, code or key that gives access to information. Customers sign in to the portal with an email address and a password (P-074), and each account carries a name (P-033). So I count customer passwords as sensitive personal data. The same holds for an API key (P-075) that belongs to an individual customer, and for a password of the company's own staff. Where these rows say password, they mean all of these, but the customer side was checked, because the profile says more about it. The other kinds in Rule 3, such as bank, card and health data, are not mentioned in the profile. Names, email addresses and phone numbers are personal data, but not sensitive. Not every rule is limited to sensitive data. Consent (Rule 5(1)), need (Rule 5(2)), the limit on keeping (Rule 5(4)) and disclosure (Rule 6) are. The privacy policy, the information given to people, the purpose limit, corrections, refusal, complaints and transfers (Rules 4, 5(3), 5(5), 5(6), 5(7), 5(9) and 7) speak of personal data or of information in general. A press note of 24 August 2011 says that the Rules apply to companies in India. It says that Rules 5 and 6 bind a company that serves the people who give the data under a direct contract (S-30). The nine individual consultants (P-003) are such customers. The users of the other customers have no contract of their own, so for them Rules 5 and 6 may not apply. The result of the rows is the same, because the nine are enough. The DPDP Act removes section 43A and clause (ob) of section 87(2), the power behind these rules (S-20, section 44(2)).
 
 Sources: [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](https://egazette.gov.in/WriteReadData/2025/267647.pdf), [S-23](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151), [S-28](https://indiacode.gov.in/server/api/core/items/d6b5c4f4-007b-4ed8-9a6f-a05c6305fb1d), [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content), [S-30](https://www.pib.gov.in/newsite/erelcontent.aspx?relid=74990&reg=48&lang=2). In force: yes until 13 May 2027.
 
@@ -721,7 +721,7 @@ Sources: [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](h
 | Someone checks for permission before data goes out | not shown | No fact shows a rule or a check for it. Outgoing email and shared folders are not checked for confidential data (P-098). | none | P-098 |
 | Requests from agencies are checked | not shown | No fact shows who would do it. | none | none |
 
-**Note.** The profile does not mention that a password was ever disclosed. The gap is that no step would stop it. The ban on passing data on (Rule 6(4)) binds the party that receives it, so I did not check it here.
+**Note.** The profile does not mention that a password was ever disclosed. The gap is that no step would stop it. The ban on passing data on (Rule 6(4)) binds the party that receives it, so it is not checked here.
 
 **Controls:** [PR.DS-5](controls-assessment.md#prds-5) (level 2), [RS.CO-3](controls-assessment.md#rsco-3) (level 2). **Threats:** none.
 
@@ -943,7 +943,7 @@ Sources: [S-20](https://egazette.gov.in/WriteReadData/2023/248045.pdf), [S-21](h
 
 **Facts for:** P-031. **Facts against:** none.
 
-**Unverified.** Whether the government has restricted a country or set conditions yet. I did not search for such an order.
+**Unverified.** Whether the government has restricted a country or set conditions yet. No search was made for such an order.
 
 **Controls:** [ID.AM-4](controls-assessment.md#idam-4) (level 2), [ID.SC-2](controls-assessment.md#idsc-2) (level 2). **Threats:** none.
 
@@ -970,25 +970,25 @@ I left these out on purpose:
 | IN-SPACe's safety and security guidelines | S-15, Chapter III, paragraph 8 | Holders must follow them once they are issued. They were still to come on 23 July 2026 (S-26, paragraph II.n), so there is no text to compare. |
 | Ownership, control, criminal cases and stopping the activity | S-15, Chapter III, paragraphs 4, 20 and 27 | Company matters. The profile says nothing about ownership or directors. |
 | Notices within 24 hours about obligations under international law | S-15, Appendix I, clauses 6.g and 6.m (pp. 81-82) | Terms of the sample certificate about treaties. The profile says nothing on them. Dangerous incidents are in [L-16](#l-16-report-dangerous-satellite-incidents-within-24-hours). |
-| Liability, insurance, launch and orbit filings | S-15, Chapters VI, VIII and X | Finance, launch and frequency planning, outside this assessment. I did not read Chapters VI and VIII in full. |
+| Liability, insurance, launch and orbit filings | S-15, Chapters VI, VIII and X | Finance, launch and frequency planning, outside this assessment. Chapters VI and VIII were not read in full. |
 | Debris limits and disposal at the end of the mission | S-15, Chapter III, paragraph 11 and Chapter XI, paragraph 3 | Spacecraft design and flight safety. Close-approach checks are included because they are daily operations. |
 | Planned re-entry | S-26, section II | Only for a controlled re-entry. The satellites have no propulsion (P-011) and the profile mentions no such plan. |
 | Records about satellites served for others, and supplying data only to their operators | S-15, Chapter IX, paragraphs j and n (first sentence) | Written for stations that serve other operators. The profile shows the station working only with the company's own satellites. |
 | Penalty for disclosing personal information in breach of a contract | Information Technology Act, section 72A (S-28, pp. 30-31 of the PDF) | It punishes a person who discloses with intent to cause loss or knowing that it is likely. It sets no routine task to compare. |
 | Accuracy of personal data | S-20, section 8(3) | Not in force yet, and only for data used in decisions about a person or passed to another company. No fact touches it. |
 
-## What I could not confirm
+## What could not be confirmed
 
-I read every duty above in the official text itself. These points around them stay open, and I marked them unverified instead of filling them from other websites:
+Every duty above was read in the official text itself. These points around them stay open. They are marked unverified instead of being filled from other websites:
 
 | Point | Rows | Why it is open |
 |---|---|---|
-| Whether the government has exempted start-ups or other companies from some DPDP duties | [L-32](#l-32-give-a-clear-notice), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-39](#l-39-let-people-use-their-rights), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary) | Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. I did not search for such a notification. |
-| Whether the 2011 rules end on the same day as section 43A | [L-44](#l-44-publish-a-privacy-policy), [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission), [L-50](#l-50-give-data-only-to-companies-that-protect-it-as-well), [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it) | The DPDP Act removes section 43A and the power to make such rules (section 44(2)), but does not name the rules. I read this as their end. No official text that I read says so. |
-| Whether Rules 5 and 6 also protect the users at the customers that are companies | [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission) | The press note (S-30) ties these rules to a direct contract with the person. These users work for a customer and have no such contract. No official text that I read settles it. The statuses do not depend on it, because of the nine individual consultants (P-003). |
-| What the company's real IN-SPACe certificate would say | [L-10](#l-10-extend-the-authorisation-before-a-satellite-outlives-its-planned-life), [L-12](#l-12-send-commands-from-abroad-only-with-permission), [L-16](#l-16-report-dangerous-satellite-incidents-within-24-hours) | The profile mentions authorisation papers but not their terms. I compared the published norms and the sample certificate. |
-| See the row | [L-27](#l-27-register-before-selling-images-and-report-every-sale) | How the Remote Sensing Data Policy of 2011 relates to this duty. I found no official copy of that policy (S-19). |
-| See the row | [L-42](#l-42-follow-limits-on-sending-personal-data-abroad) | Whether the government has restricted a country or set conditions yet. I did not search for such an order. |
+| Whether the government has exempted start-ups or other companies from some DPDP duties | [L-32](#l-32-give-a-clear-notice), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-39](#l-39-let-people-use-their-rights), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary) | Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. No search was made for such a notification. |
+| Whether the 2011 rules end on the same day as section 43A | [L-44](#l-44-publish-a-privacy-policy), [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission), [L-50](#l-50-give-data-only-to-companies-that-protect-it-as-well), [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it) | The DPDP Act removes section 43A and the power to make such rules (section 44(2)), but does not name the rules. This is taken as their end. No official text that was read says so. |
+| Whether Rules 5 and 6 also protect the users at the customers that are companies | [L-45](#l-45-collect-passwords-only-with-consent-and-clear-information), [L-46](#l-46-keep-passwords-no-longer-than-needed), [L-47](#l-47-let-people-check-and-correct-their-data), [L-48](#l-48-name-a-grievance-officer-and-settle-complaints-within-a-month), [L-49](#l-49-disclose-passwords-only-with-permission) | The press note (S-30) ties these rules to a direct contract with the person. These users work for a customer and have no such contract. No official text that was read settles it. The statuses do not depend on it, because of the nine individual consultants (P-003). |
+| What the company's real IN-SPACe certificate would say | [L-10](#l-10-extend-the-authorisation-before-a-satellite-outlives-its-planned-life), [L-12](#l-12-send-commands-from-abroad-only-with-permission), [L-16](#l-16-report-dangerous-satellite-incidents-within-24-hours) | The profile mentions authorisation papers but not their terms. The comparison uses the published norms and the sample certificate. |
+| See the row | [L-27](#l-27-register-before-selling-images-and-report-every-sale) | How the Remote Sensing Data Policy of 2011 relates to this duty. No official copy of that policy was found (S-19). |
+| See the row | [L-42](#l-42-follow-limits-on-sending-personal-data-abroad) | Whether the government has restricted a country or set conditions yet. No search was made for such an order. |
 
 Facts about the sources that are still unverified:
 
@@ -1000,11 +1000,11 @@ Facts about the sources that are still unverified:
 | [S-16](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245313) | No space activities law has been enacted as of 2026-12-19. | Negative result; Parliament bill lists and the India Code Act index were not checked after July 2026. |
 | [S-18](https://www.dst.gov.in/static/uploads/2025/10/6a53f187bcd8170e3c34c29b30d12ab5.pdf) | The policy sets no satellite imagery resolution limit or imagery-sales rule. | Keyword search found none, but the document was not read in full. |
 | [S-19](https://www.isro.gov.in/FAQ_Applications.html) | Remote Sensing Data Policy 2011 (RSDP-2011) | No official copy could be opened (dos.gov.in and nrsc.gov.in URLs returned 404). The URL is ISRO's FAQ page, which refers to the policy; the policy text, date and current status are not confirmed. |
-| [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content) | No later amendment of these Rules exists. | The India Code record names none, but I did not search the Gazette for one. |
+| [S-29](https://indiacode.gov.in/server/api/core/bitstreams/e9545daf-b012-49cd-a697-388039b9b7e0/content) | No later amendment of these Rules exists. | The India Code record names none, but the Gazette was not searched for one. |
 
 ## Limits
 
 - This is a comparison of texts with a fictional profile. Nobody interviewed anyone or looked at a document of a real company.
-- I checked the parts of each duty that the profile can speak to. A real review would look at more.
+- Only the parts of each duty that the profile can speak to were checked. A real review would look at more.
 - Other Indian laws can apply to such a company, for example the rest of the Information Technology Act and laws on telecommunications, employment, exports and tax. They are outside this page.
-- The texts are as I found them on 19 December 2026. Rules change, so check the dates before you use this.
+- The texts are as they stood on 19 December 2026. Rules change, so check the dates before you use this.

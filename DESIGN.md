@@ -103,4 +103,4 @@ Drawings and pages must be readable in greyscale and fit an A4 page without rota
 
 ## Where the ideas came from
 
-I looked at three entries on [getdesign.md](https://getdesign.md) before writing this: IBM for hairlines and flat surfaces, WIRED for a print-like page with black text and very little colour, and SpaceX to see how a space company uses plain contrast. I took general ideas only. The colours, type choices and diagram rules here are my own, and no logo, font or brand colour was copied.
+Three entries on [getdesign.md](https://getdesign.md) were the references for this: IBM for hairlines and flat surfaces, WIRED for a print-like page with black text and very little colour, and SpaceX to see how a space company uses plain contrast. Only general ideas were taken. The colours, type choices and diagram rules here belong to this project, and no logo, font or brand colour was copied.

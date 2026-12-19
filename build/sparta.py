@@ -21,7 +21,7 @@ HEADER = """\
 #
 # This file is a partial copy of SPARTA and stays under The Aerospace Corporation's licence, not CC BY 4.0.
 # The terms ask for Aerospace's copyright designation. Neither the terms page nor the dataset gives a separate
-# copyright line, so I reproduce the attribution and the licence text as they stand on the terms page.
+# copyright line, so the attribution and the licence text are reproduced as they stand on the terms page.
 """
 LICENCE = ("The Aerospace Corporation hereby grants you a non-exclusive, royalty-free license to use SPARTA for research, "
            "development, and commercial purposes. Any copy you make for such purposes is authorized provided that you "

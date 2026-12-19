@@ -97,7 +97,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
   th, td { padding: 1.1mm 3mm 1.1mm 0; }
   .scroll { overflow: visible; }
   .sev { min-width: 15mm; padding: 0 1.5mm; }
-  figure { margin: 3mm 0 5mm; } figure img { max-width: none; } figcaption { font-size: 8.5pt; }
+  figure { margin: 3mm 0 5mm; } figure img { max-width: none; width: calc(100% - 0.5mm); } figcaption { font-size: 8.5pt; }
   .titles, .facts { font-size: 8.5pt; } .titles li { margin-bottom: 1mm; }
   .facts { grid-template-columns: 30mm minmax(0, 1fr); gap: 1mm 4mm; margin: 2mm 0 3mm; } .facts dd { max-width: none; }
   article p { font-size: 9pt; max-width: 88ch; } article { margin-top: 6mm; padding-top: 2mm; break-inside: avoid; } article h3 { margin: 0 0 2mm; }
@@ -113,9 +113,9 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <div class="page">
 <header class="summary" id="summary">
 <h1>Acme Orbital: satellite ground segment security assessment</h1>
-<p class="muted"><strong>Fictional organisation. Portfolio exercise. Not a certification or compliance audit.</strong> Acme Orbital does not exist. I wrote the company and its weaknesses for this exercise. 19 December 2026.</p>
+<p class="muted"><strong>Fictional organisation. Portfolio exercise. Not a certification or compliance audit.</strong> Acme Orbital does not exist. The company and its weaknesses were written for this exercise. 19 December 2026.</p>
 
-<p class="lead">Acme Orbital has 35 people, flies 3 small Earth-observation satellites from Ahmedabad, Gujarat, India and sells the images. I rated 38 threats, scored 108 security controls against NIST IR 8401 and compared the company with 51 duties in Indian law. The result is 24 risks. The cloud systems are better protected than the ground station, and the Critical risk is losing that station for months.</p>
+<p class="lead">Acme Orbital has 35 people, flies 3 small Earth-observation satellites from Ahmedabad, Gujarat, India and sells the images. This report rates 38 threats, scores 108 security controls against NIST IR 8401 and compares the company with 51 duties in Indian law. The result is 24 risks. The cloud systems are better protected than the ground station, and the Critical risk is losing that station for months.</p>
 
 <h2>Top risks and what stays High</h2>
 <div class="scroll" role="region" aria-label="Top risks, today and after the plan" tabindex="0"><table>
@@ -178,7 +178,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <section id="scope">
 <h2>Scope and method</h2>
 <p>The subject is the ground segment: the station in Gujarat, the rented backup station, mission control in the cloud, the office, the suppliers and the customer portal. The satellites are in the threats and the risks, but their own controls are not scored, because NIST IR 8401 covers the ground segment.</p>
-<p>I worked in a fixed order. First I wrote a profile of the company with 177 numbered facts, and the scoring rules. I published both, tagged <code>profile-v1</code>, before I rated anything. Every rating after that cites facts from the profile. IDs such as P-145 in this report are those facts.</p>
+<p>The work had a fixed order. The profile of the company, with 177 numbered facts, and the scoring rules came first. I published both, tagged <code>profile-v1</code>, before anything was rated. Every rating after that cites facts from the profile. IDs such as P-145 in this report are those facts.</p>
 <div class="scroll" role="region" aria-label="What was assessed, with which rules" tabindex="0"><table>
 <thead><tr><th>Part</th><th>Compared with</th><th>How it is scored</th></tr></thead>
 <tbody>
@@ -264,7 +264,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 
 <section id="law" class="fresh">
 <h2>Indian legal duties</h2>
-<p><strong>This is not legal advice and not a finding of compliance or non-compliance.</strong> I compared the profile with 51 duties, read in the official texts. 28 are in force and not fully shown, so they go to the risk register. 13 start later and go to the roadmap.</p>
+<p><strong>This is not legal advice and not a finding of compliance or non-compliance.</strong> The profile is compared with 51 duties, taken from the official texts. 28 are in force and not fully shown, so they go to the risk register. 13 start later and go to the roadmap.</p>
 <div class="scroll" role="region" aria-label="Duties by law and status" tabindex="0"><table>
 <caption>Duties by law and status</caption>
 <thead><tr><th>Rules</th><th class="num">Not applicable</th><th class="num">Not yet in force</th><th class="num">Unclear</th><th class="num">Evidenced</th><th class="num">Partly evidenced</th><th class="num">Not evidenced</th><th class="num">All</th></tr></thead>
@@ -294,7 +294,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <tr><td class="id"><a href="#l-49">L-49</a></td><td>Disclose passwords only with permission</td><td>IT Act 43A</td><td><a href="#r-24">R-24</a> </td></tr>
 </tbody>
 </table>
-</div><p>The <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/docs/india-legal-duties.md">page on legal duties</a> has the parts of each duty, the facts for and against, and the points I could not confirm.</p>
+</div><p>The <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/docs/india-legal-duties.md">page on legal duties</a> has the parts of each duty, the facts for and against, and the points that could not be confirmed.</p>
 </section>
 
 <section id="risks" class="fresh">
@@ -427,13 +427,13 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <h2>Limits, licences and sources</h2>
 <h3>What this report is not</h3>
 <ul>
-<li><strong>Fictional company.</strong> I wrote Acme Orbital, its systems and its weaknesses. The number of gaps comes from the exercise and says nothing about real companies.</li>
+<li><strong>Fictional company.</strong> Acme Orbital, its systems and its weaknesses were written for this exercise. The number of gaps comes from the exercise and says nothing about real companies.</li>
 <li><strong>Not a certification, audit or finding of compliance.</strong> No standards body, authority or company named here has reviewed it.</li>
-<li><strong>Not legal advice.</strong> I am not a lawyer. Rules change, and the texts are as I found them on 19 December 2026.</li>
-<li><strong>Not independent.</strong> I wrote both the company and the assessment. The public tag shows that the facts and the rules came first. It shows nothing more.</li>
-<li><strong>AI assistance.</strong> I used an AI assistant (Claude) to help draft the text, write the build scripts and review each stage.</li>
-<li><strong>AI second raters.</strong> An AI model rated 10 threats again and gave the same level in 10. Another run scored 15 control rows again and gave the same level in 15. They are not independent assessors: they belong to the same model family as the assistant, and they used my rules and my facts. A later AI review led me to lower 4 control rows. The differences are on the pages for the <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/docs/second-rating.md">threats</a> and the <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/docs/controls-second-rating.md">controls</a>.</li>
-<li><strong>Estimates.</strong> All scores are my judgement under fixed rules. The scores after the plan, the working days and the prices are estimates. Nobody tested a treatment.</li>
+<li><strong>Not legal advice.</strong> I am not a lawyer. Rules change, and the texts are as they stood on 19 December 2026.</li>
+<li><strong>Not independent.</strong> The company and the assessment come from the same person and the same AI assistant. The public tag shows that the facts and the rules came first. It shows nothing more.</li>
+<li><strong>AI assistance.</strong> I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase.</li>
+<li><strong>AI second raters.</strong> An AI model rated 10 threats again and gave the same level in 10. Another run scored 15 control rows again and gave the same level in 15. They are not independent assessors: they belong to the same model family as the assistant, and they used the same rules and the same facts. After a later AI review, 4 control rows were lowered. The differences are on the pages for the <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/docs/second-rating.md">threats</a> and the <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/docs/controls-second-rating.md">controls</a>.</li>
+<li><strong>Estimates.</strong> All scores are judgements under fixed rules. The scores after the plan, the working days and the prices are estimates. Nobody tested a treatment.</li>
 </ul>
 <h3>Licences</h3>
 <p>SPARTA technique IDs in this report stay under the licence of The Aerospace Corporation:</p>
@@ -622,7 +622,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 
 <section id="appendix-c">
 <h2>Appendix C: all legal duties</h2>
-<p>Not legal advice. The titles are in my own words. Read the official text before you rely on one.</p>
+<p>Not legal advice. The titles are not the official wording. Read the official text before you rely on one.</p>
 <div class="scroll" role="region" aria-label="Deadlines after an event" tabindex="0"><table>
 <caption>Deadlines after an event</caption>
 <thead><tr><th>Event</th><th>Deadline</th><th>Who must be told</th><th>Duty</th><th>In force</th></tr></thead>
@@ -1350,7 +1350,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 
 <section id="appendix-f">
 <h2>Appendix F: sources</h2>
-<p>I took every fact about a framework or a law from the official publication, except where a source is marked unverified. Verified means that I opened the official document and checked its title, version and date.</p>
+<p>Every fact about a framework or a law comes from the official publication, except where a source is marked unverified. Verified means that the official document was opened and its title, version and date were checked.</p>
 <div class="scroll" role="region" aria-label="Sources" tabindex="0"><table>
 <thead><tr><th>ID</th><th>Title and publisher</th><th>Version</th><th>Published</th><th>Checked</th><th>Status</th></tr></thead>
 <tbody>
@@ -1387,7 +1387,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 </tbody>
 </table>
 </div><p><strong>S-19 is unverified.</strong> No official copy could be opened (dos.gov.in and nrsc.gov.in URLs returned 404). The URL is ISRO&#39;s FAQ page, which refers to the policy; the policy text, date and current status are not confirmed.</p>
-<p>Single facts about the sources that I could not confirm are marked in <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/data/sources.yml">sources.yml</a>, with the reason.</p>
+<p>Single facts about the sources that could not be confirmed are marked in <a href="https://github.com/dragonday3/satellite-ground-segment-assessment/blob/main/data/sources.yml">sources.yml</a>, with the reason.</p>
 </section>
 </main>
 </div>

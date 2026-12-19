@@ -3,7 +3,7 @@
 # Risk register
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> Acme Orbital does not exist. I wrote the company, its systems and its gaps for this exercise.
+> Acme Orbital does not exist. The company, its systems and its gaps were written for this exercise.
 
 This page turns 37 threats and 28 open legal duties into 24 risks. Each risk has an owner, a treatment, a score today and a score as if the treatment were finished. The [roadmap](roadmap.md) says what to do first.
 
@@ -56,7 +56,7 @@ The rules are in the [methodology](methodology.md#7-risk-register), section 7, w
 - A duty without a matching threat has a likelihood of 2 if it is partly evidenced and 3 if it is not evidenced. Its impact is my judgement, from the regulation column.
 - **After treatment** uses the same tables. For a deliberate act, the likelihood drops only if a step on the route gets a better control. For any other event it drops by one, and only if a cause is removed. The impact drops only if one event can do less damage. A duty with its own score drops when an action closes its gap. Each drop names the actions that cause it.
 - Actions that only help to notice or investigate something do not lower a score.
-- The build works out every score, level and gap on this page. I type the judgements and the reasons.
+- The build works out every score, level and gap on this page. The judgements and the reasons are typed.
 
 **Limits.** The treatments are planned, not tested, so the second score is my estimate. The order follows risk, not the severity of a control gap, because that severity measures distance from a target and not danger. [T-024](threat-model.md#t-024-satellite-attacked-with-a-weapon-or-high-energy-beam) gets the same likelihood as a far more ordinary attack, which I think is too high. Its note in the threat model says why, and it does not set the score of [R-19](#r-19-a-satellite-is-lost-or-stops-working) alone.
 

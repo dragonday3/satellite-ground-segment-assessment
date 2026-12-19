@@ -3,7 +3,7 @@
 # Controls assessment
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> Acme Orbital does not exist. I wrote the company, its systems and its control gaps for this exercise.
+> Acme Orbital does not exist. The company, its systems and its control gaps were written for this exercise.
 
 This page compares the controls in the [profile](../data/profile.yml) with NIST IR 8401, which applies the NIST Cybersecurity Framework (CSF) to the ground segment of a satellite system. It has a row for each of the 108 subcategories. 108 are scored and 0 are marked not applicable. A row may be marked that way only if the company has nothing it could apply to, never because a control is missing. The target is level 3 for every row, so a row below that is a gap.
 

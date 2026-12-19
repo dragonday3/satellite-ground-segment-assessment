@@ -3,7 +3,7 @@
 # Roadmap
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> Acme Orbital does not exist. I wrote the company, its systems and its gaps for this exercise.
+> Acme Orbital does not exist. The company, its systems and its gaps were written for this exercise.
 
 This page puts the 46 actions behind the [risk register](risk-register.md) in order. Day 0 is 19 December 2026. Nothing here has been done.
 

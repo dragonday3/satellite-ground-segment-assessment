@@ -24,9 +24,9 @@ An AI reviewer scored 15 of the 108 rows of the [controls assessment](controls-a
 | Systems left out of scope (asset rows) | 6 | 7 |
 | Systems that meet all four conditions (asset rows) | 4 | 7 |
 
-**Facts.** We both cited 66 facts, counted row by row. The second rater cited 59 that I had not, and I cited 4 that it had not. The methodology asks for every fact that bears on a row, so this was a weakness in my first version. I added all but 17 of them, which I think do not bear on their rows. Then I went through the other rows and added missing facts there too. None of these additions changed a level.
+**Facts.** We both cited 66 facts, counted row by row. The second rater cited 59 that I had not, and I cited 4 that it had not. The methodology asks for every fact that bears on a row, so this was a weakness in my first version. All but 17 of them were added. Those 17 do not bear on their rows. Missing facts were added to the other rows too. None of these additions changed a level.
 
-**Units.** The methodology accepts the company as the unit only if the practice is company-wide. For ID.GV-2 and RS.CO-1 I had named the company, although coverage fails there. The second rater named a supplier and a team, which fits the rule better. I corrected both, and PR.IP-11, RC.IM-1 and RC.IM-2 for the same reason.
+**Units.** The methodology accepts the company as the unit only if the practice is company-wide. For ID.GV-2 and RS.CO-1 I had named the company, although coverage fails there. The second rater named a supplier and a team, which fits the rule better. Both were corrected, and PR.IP-11, RC.IM-1 and RC.IM-2 for the same reason.
 
 ## Results
 
@@ -48,7 +48,7 @@ An AI reviewer scored 15 of the 108 rows of the [controls assessment](controls-a
 | RC.CO-1 | Public relations are managed | 1, Medium | 1, Medium | 1, Medium |
 | RC.CO-3 | Recovery activities are communicated to internal and external stakeholders as well as executive and management teams | 2, Low | 2, Low | 2, Low |
 
-## Differences and how I settled them
+## Differences and how they were settled
 
 | ID | What | Mine | Second rater | Settled | Why |
 |---|---|---|---|---|---|
@@ -63,9 +63,9 @@ An AI reviewer scored 15 of the 108 rows of the [controls assessment](controls-a
 | RS.CO-1 | Conditions that fail | coverage, content | coverage | coverage, content | The second rater says the missing station steps could also be called a content failure. I keep both, because nobody is named to take over from the IT and Security Lead (P-038). |
 | RC.CO-1 | Conditions that fail | content | content, evidence | content, evidence | The second rater is right. No fact mentions a record. |
 
-## Levels I changed later
+## Levels changed later
 
-After the second rating, another AI reviewer read every row against its facts. It found rows with the same evidence at different levels. I checked its points and changed these:
+After the second rating, another AI reviewer read every row against its facts. It found rows with the same evidence at different levels. These levels changed after that:
 
 | ID | Subcategory | First | Now | Why |
 |---|---|---|---|---|
@@ -92,8 +92,8 @@ The second rater named these. I have not changed the methodology.
 
 ## What this does not show
 
-- The second rater is an AI model of the same family as the assistant that helped me draft the assessment. The two may share habits and mistakes. Full agreement on the level is therefore weaker evidence than it looks.
-- It read the same profile and the same rules, and I wrote both. The rules leave little room, and they push in one direction: when in doubt, the lower level.
+- The second rater is an AI model of the same family as the assistant that drafted the assessment and the scores called mine here. The two may share habits and mistakes. Full agreement on the level is therefore weaker evidence than it looks.
+- It read the same profile and the same rules, and both come from the same person and assistant as the scores. The rules leave little room, and they push in one direction: when in doubt, the lower level.
 - Most rows in the sample are at one level (2 at level 0, 3 at level 1, 10 at level 2), which makes agreement easier. The sample has no row at level 3.
 - It started with this project's general working instructions in view, and it knew that this was a second rating. It reported that the instructions held no scores and that it opened only the files it was given.
-- The push shows that my scores came first. It does not show that the answers are unedited. For that you have my word.
+- The push shows that my scores came first. Nothing here proves that the answers are unedited.

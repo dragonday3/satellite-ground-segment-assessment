@@ -114,7 +114,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
   th, td { padding: 1.1mm 3mm 1.1mm 0; }
   .scroll { overflow: visible; }
   .sev { min-width: 15mm; padding: 0 1.5mm; }
-  figure { margin: 3mm 0 5mm; } figure img { max-width: none; } figcaption { font-size: 8.5pt; }
+  figure { margin: 3mm 0 5mm; } figure img { max-width: none; width: calc(100% - 0.5mm); } figcaption { font-size: 8.5pt; }
   .titles, .facts { font-size: 8.5pt; } .titles li { margin-bottom: 1mm; }
   .facts { grid-template-columns: 30mm minmax(0, 1fr); gap: 1mm 4mm; margin: 2mm 0 3mm; } .facts dd { max-width: none; }
   article p { font-size: 9pt; max-width: 88ch; } article { margin-top: 6mm; padding-top: 2mm; break-inside: avoid; } article h3 { margin: 0 0 2mm; }
@@ -130,9 +130,9 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <div class="page">
 <header class="summary" id="summary">
 <h1>Acme Orbital: satellite ground segment security assessment</h1>
-<p class="muted"><strong>{{ profile.meta.label }}</strong> Acme Orbital does not exist. I wrote the company and its weaknesses for this exercise. {{ day(reg.start) }}.</p>
+<p class="muted"><strong>{{ profile.meta.label }}</strong> Acme Orbital does not exist. The company and its weaknesses were written for this exercise. {{ day(reg.start) }}.</p>
 
-<p class="lead">Acme Orbital has {{ profile.company.staff }} people, flies {{ n.satellites }} small Earth-observation satellites from {{ profile.company.base }} and sells the images. I rated {{ n.rated }} threats, scored {{ n.scored }} security controls against NIST IR 8401 and compared the company with {{ n.duty_count }} duties in Indian law. The result is {{ n.risks }} risks. The cloud systems are better protected than the ground station, and the {{ reg.current(first).level }} risk is losing that station for months.</p>
+<p class="lead">Acme Orbital has {{ profile.company.staff }} people, flies {{ n.satellites }} small Earth-observation satellites from {{ profile.company.base }} and sells the images. This report rates {{ n.rated }} threats, scores {{ n.scored }} security controls against NIST IR 8401 and compares the company with {{ n.duty_count }} duties in Indian law. The result is {{ n.risks }} risks. The cloud systems are better protected than the ground station, and the {{ reg.current(first).level }} risk is losing that station for months.</p>
 
 <h2>Top risks and what stays High</h2>
 {% call wide("Top risks, today and after the plan") %}
@@ -183,7 +183,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <section id="scope">
 <h2>Scope and method</h2>
 <p>The subject is the ground segment: the station in Gujarat, the rented backup station, mission control in the cloud, the office, the suppliers and the customer portal. The satellites are in the threats and the risks, but their own controls are not scored, because NIST IR 8401 covers the ground segment.</p>
-<p>I worked in a fixed order. First I wrote a profile of the company with {{ profile.facts|length }} numbered facts, and the scoring rules. I published both, tagged <code>profile-v1</code>, before I rated anything. Every rating after that cites facts from the profile. IDs such as P-145 in this report are those facts.</p>
+<p>The work had a fixed order. The profile of the company, with {{ profile.facts|length }} numbered facts, and the scoring rules came first. I published both, tagged <code>profile-v1</code>, before anything was rated. Every rating after that cites facts from the profile. IDs such as P-145 in this report are those facts.</p>
 {% call wide("What was assessed, with which rules") %}
 <table>
 <thead><tr><th>Part</th><th>Compared with</th><th>How it is scored</th></tr></thead>
@@ -258,7 +258,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 
 <section id="law" class="fresh">
 <h2>Indian legal duties</h2>
-<p><strong>This is not legal advice and not a finding of compliance or non-compliance.</strong> I compared the profile with {{ n.duty_count }} duties, read in the official texts. {{ n.open }} are in force and not fully shown, so they go to the risk register. {{ n.later }} start later and go to the roadmap.</p>
+<p><strong>This is not legal advice and not a finding of compliance or non-compliance.</strong> The profile is compared with {{ n.duty_count }} duties, taken from the official texts. {{ n.open }} are in force and not fully shown, so they go to the risk register. {{ n.later }} start later and go to the roadmap.</p>
 {% call wide("Duties by law and status") %}
 <table>
 <caption>Duties by law and status</caption>
@@ -282,7 +282,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 </tbody>
 </table>
 {% endcall %}
-<p>The <a href="{{ doc }}/india-legal-duties.md">page on legal duties</a> has the parts of each duty, the facts for and against, and the points I could not confirm.</p>
+<p>The <a href="{{ doc }}/india-legal-duties.md">page on legal duties</a> has the parts of each duty, the facts for and against, and the points that could not be confirmed.</p>
 </section>
 
 <section id="risks" class="fresh">
@@ -339,13 +339,13 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 <h2>Limits, licences and sources</h2>
 <h3>What this report is not</h3>
 <ul>
-<li><strong>Fictional company.</strong> I wrote Acme Orbital, its systems and its weaknesses. The number of gaps comes from the exercise and says nothing about real companies.</li>
+<li><strong>Fictional company.</strong> Acme Orbital, its systems and its weaknesses were written for this exercise. The number of gaps comes from the exercise and says nothing about real companies.</li>
 <li><strong>Not a certification, audit or finding of compliance.</strong> No standards body, authority or company named here has reviewed it.</li>
-<li><strong>Not legal advice.</strong> I am not a lawyer. Rules change, and the texts are as I found them on {{ day(duties.today) }}.</li>
-<li><strong>Not independent.</strong> I wrote both the company and the assessment. The public tag shows that the facts and the rules came first. It shows nothing more.</li>
-<li><strong>AI assistance.</strong> I used an AI assistant (Claude) to help draft the text, write the build scripts and review each stage.</li>
-<li><strong>AI second raters.</strong> An AI model rated {{ second.threats["Level"][1] }} threats again and gave the same level in {{ second.threats["Level"][0] }}. Another run scored {{ second.rows }} control rows again and gave the same level in {{ second.same }}. They are not independent assessors: they belong to the same model family as the assistant, and they used my rules and my facts. A later AI review led me to lower {{ second.lowered }} control rows. The differences are on the pages for the <a href="{{ doc }}/second-rating.md">threats</a> and the <a href="{{ doc }}/controls-second-rating.md">controls</a>.</li>
-<li><strong>Estimates.</strong> All scores are my judgement under fixed rules. The scores after the plan, the working days and the prices are estimates. Nobody tested a treatment.</li>
+<li><strong>Not legal advice.</strong> I am not a lawyer. Rules change, and the texts are as they stood on {{ day(duties.today) }}.</li>
+<li><strong>Not independent.</strong> The company and the assessment come from the same person and the same AI assistant. The public tag shows that the facts and the rules came first. It shows nothing more.</li>
+<li><strong>AI assistance.</strong> I used an AI assistant (Claude) throughout. It drafted the company profile, the ratings, the text and the build scripts, checked the citations against the official documents and reviewed each phase.</li>
+<li><strong>AI second raters.</strong> An AI model rated {{ second.threats["Level"][1] }} threats again and gave the same level in {{ second.threats["Level"][0] }}. Another run scored {{ second.rows }} control rows again and gave the same level in {{ second.same }}. They are not independent assessors: they belong to the same model family as the assistant, and they used the same rules and the same facts. After a later AI review, {{ second.lowered }} control rows were lowered. The differences are on the pages for the <a href="{{ doc }}/second-rating.md">threats</a> and the <a href="{{ doc }}/controls-second-rating.md">controls</a>.</li>
+<li><strong>Estimates.</strong> All scores are judgements under fixed rules. The scores after the plan, the working days and the prices are estimates. Nobody tested a treatment.</li>
 </ul>
 <h3>Licences</h3>
 <p>SPARTA technique IDs in this report stay under the licence of The Aerospace Corporation:</p>
@@ -397,7 +397,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 
 <section id="appendix-c">
 <h2>Appendix C: all legal duties</h2>
-<p>Not legal advice. The titles are in my own words. Read the official text before you rely on one.</p>
+<p>Not legal advice. The titles are not the official wording. Read the official text before you rely on one.</p>
 {% call wide("Deadlines after an event") %}
 <table>
 <caption>Deadlines after an event</caption>
@@ -482,7 +482,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 
 <section id="appendix-f">
 <h2>Appendix F: sources</h2>
-<p>I took every fact about a framework or a law from the official publication, except where a source is marked unverified. Verified means that I opened the official document and checked its title, version and date.</p>
+<p>Every fact about a framework or a law comes from the official publication, except where a source is marked unverified. Verified means that the official document was opened and its title, version and date were checked.</p>
 {% call wide("Sources") %}
 <table>
 <thead><tr><th>ID</th><th>Title and publisher</th><th>Version</th><th>Published</th><th>Checked</th><th>Status</th></tr></thead>
@@ -494,7 +494,7 @@ blockquote { margin: 0 0 12px; padding: 12px 16px; background: var(--surface); m
 {% endcall %}
 {% for i, s in duties.sources.items() if s.status != "verified" %}<p><strong>{{ i }} is {{ s.status }}.</strong> {{ prose(s.unverified_reason) }}</p>
 {% endfor %}
-<p>Single facts about the sources that I could not confirm are marked in <a href="{{ repo }}/blob/main/data/sources.yml">sources.yml</a>, with the reason.</p>
+<p>Single facts about the sources that could not be confirmed are marked in <a href="{{ repo }}/blob/main/data/sources.yml">sources.yml</a>, with the reason.</p>
 </section>
 </main>
 </div>

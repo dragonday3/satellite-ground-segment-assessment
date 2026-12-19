@@ -44,9 +44,9 @@ Class, state and likelihood count only the 8 deliberate threats in the sample. F
 | T-030 | Key change goes wrong | 3 × 5 = 15 High | 3 × 5 = 15 High | 3 × 5 = 15 High |
 | T-035 | Main cloud region goes down | 3 × 2 = 6 Medium | 3 × 2 = 6 Medium | 3 × 2 = 6 Medium |
 
-## Differences and how I settled them
+## Differences and how they were settled
 
-Where the second rater's reading fits the rules or the facts better, I took it. Where both values are estimates with no fact behind them, I took the higher one. When a difference came from something shared with other threats, I changed those threats too.
+Where the second rater's reading fits the rules or the facts better, it was taken. Where both values are estimates with no fact behind them, the higher one was taken. When a difference came from something shared with other threats, those threats changed too.
 
 | ID | What | Mine | Second rater | Settled | Why |
 |---|---|---|---|---|---|
@@ -76,9 +76,9 @@ The second rater named these. I have not changed the methodology.
 
 ## What this does not show
 
-- The second rater is an AI model of the same family as the assistant that helped me draft the threat model. The two may share habits and mistakes, so agreement between them is weaker evidence than agreement between two people.
-- It read the same profile, which I wrote, and my description of each threat.
+- The second rater is an AI model of the same family as the assistant that drafted the threat model and the ratings called mine here. The two may share habits and mistakes, so agreement between them is weaker evidence than agreement between two people.
+- It read the same profile and the same description of each threat.
 - It started with this project's general working instructions in view. They contain no ratings, and it reported opening only the files it was given.
 - I published both commits at the same time, so nobody else can verify that my ratings came first or that the answers are unedited.
-- The second rater did not see every weakness. A later AI review of all the threats found that I had treated insiders unevenly. I corrected that in threats outside this sample, and one of them became Critical.
+- The second rater did not see every weakness. A later AI review of all the threats found that insiders were treated unevenly. That was corrected in threats outside this sample, and one of them became Critical.
 - Ten threats are few. In this sample every level is High or Medium, so agreeing on the level is easier than it sounds. The single impact scores are the harder test.

@@ -3,7 +3,7 @@
 # Threat model
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> Acme Orbital does not exist. I wrote the company and its systems for this exercise.
+> Acme Orbital does not exist. The company and its systems were written for this exercise.
 
 This page lists what could go wrong at Acme Orbital and how serious each case is today, with the controls the [profile](../data/profile.yml) describes. It has 42 threats. 38 apply and are rated: 24 deliberate, 6 failures, 5 mistakes and 3 natural events. The other 4 do not apply and stay in the list with the reason.
 
@@ -65,7 +65,7 @@ The rules are in the [methodology](methodology.md), sections 3 and 6, which I fi
 - A control that lets a person in because they are entitled to enter is not in their way. For insiders I count only what limits them after that. If nothing does, the state is Open. If something does but a fact shows a way around it, the state is Partial.
 - The profile records no history for any failure, mistake or natural event here, so the fixed values apply: 3 for failures and mistakes, 2 for natural events.
 - Impact is the highest of five columns, for a realistic bad case.
-- The build multiplies the two and looks up the level. I type none of the four values.
+- The build multiplies the two and looks up the level. None of the four values is typed.
 
 **Limits.** The ratings are my judgement and compare the threats with each other. They do not predict how often anything happens. With only five steps for likelihood and impact, many threats share a score. The table also has no class for means that only a state has, which makes T-024 look more likely than I think it is. T-003 and T-011 are High, but one different judgement in each would make them Critical. Their notes say what it is and why I did not make it.
 
@@ -1177,6 +1177,6 @@ The rented station in Europe stops its service, or its access token no longer wo
 
 > The Aerospace Corporation hereby grants you a non-exclusive, royalty-free license to use SPARTA for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce Aerospace's copyright designation and this license in any such copy.
 
-That is the licence text from the [terms of service](https://sparta.aerospace.org/terms-of-service). It covers the technique IDs, titles and tactics on this page, which are not under this repository's CC BY licence. I checked all 36 technique IDs used here against the official dataset.
+That is the licence text from the [terms of service](https://sparta.aerospace.org/terms-of-service). It covers the technique IDs, titles and tactics on this page, which are not under this repository's CC BY licence. All 36 technique IDs used here were checked against the official dataset.
 
 **CCSDS 350.1-G-3**, *Security Threats against Space Missions*, Issue 3, February 2022 (S-02). I cite section numbers and headings only.

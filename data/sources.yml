@@ -732,7 +732,7 @@ sources:
       - claim: No later amendment of these Rules exists.
         locator: India Code record
         status: unverified
-        unverified_reason: The India Code record names none, but I did not search the Gazette for one.
+        unverified_reason: The India Code record names none, but the Gazette was not searched for one.
 
   - id: S-30
     title: Clarification on Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 Under Section 43A of the Information Technology Act, 2000

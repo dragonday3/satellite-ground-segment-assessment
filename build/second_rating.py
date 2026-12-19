@@ -105,22 +105,22 @@ def page(data: dict, theirs: dict, items: list) -> str:
         f"Class, state and likelihood count only the {c['acts']} deliberate threats in the sample. For the others the methodology fixes the likelihood.",
         "## Results",
         table(["ID", "Threat", "Mine, first", "Second rater", "Settled"], results),
-        "## Differences and how I settled them",
-        "Where the second rater's reading fits the rules or the facts better, I took it. Where both values are estimates with no fact behind them, "
-        "I took the higher one. When a difference came from something shared with other threats, I changed those threats too.",
+        "## Differences and how they were settled",
+        "Where the second rater's reading fits the rules or the facts better, it was taken. Where both values are estimates with no fact behind them, "
+        "the higher one was taken. When a difference came from something shared with other threats, those threats changed too.",
         table(["ID", "What", "Mine", "Second rater", "Settled", "Why"],
               [[s["id"], low(s["field"]), c["mine"][s["id"]][s["field"]], theirs[s["id"]][s["field"]], s["settled"], s["why"]] for s in data["settled"]]),
         "## Where the rules were unclear",
         "The second rater named these. I have not changed the methodology.",
         table(["ID", "Point"], [[u["about"], u["text"]] for u in data["unclear"]]),
         "## What this does not show",
-        "- The second rater is an AI model of the same family as the assistant that helped me draft the threat model. The two may share habits and "
+        "- The second rater is an AI model of the same family as the assistant that drafted the threat model and the ratings called mine here. The two may share habits and "
         "mistakes, so agreement between them is weaker evidence than agreement between two people.\n"
-        "- It read the same profile, which I wrote, and my description of each threat.\n"
+        "- It read the same profile and the same description of each threat.\n"
         "- It started with this project's general working instructions in view. They contain no ratings, and it reported opening only the files it was given.\n"
         "- I published both commits at the same time, so nobody else can verify that my ratings came first or that the answers are unedited.\n"
-        "- The second rater did not see every weakness. A later AI review of all the threats found that I had treated insiders unevenly. "
-        "I corrected that in threats outside this sample, and one of them became Critical.\n"
+        "- The second rater did not see every weakness. A later AI review of all the threats found that insiders were treated unevenly. "
+        "That was corrected in threats outside this sample, and one of them became Critical.\n"
         "- Ten threats are few. In this sample every level is High or Medium, so agreeing on the level is easier than it sounds. "
         "The single impact scores are the harder test.",
     ]) + "\n"

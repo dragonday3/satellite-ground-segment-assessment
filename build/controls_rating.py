@@ -101,29 +101,29 @@ def page(data: dict, theirs: dict, a: controls.Assessment) -> str:
             ["Systems left out of scope (asset rows)", *same(assets, lambda r: set(r["left_out"]))],
             ["Systems that meet all four conditions (asset rows)", *same(assets, lambda r: set(r["covered"]))]]),
         f"**Facts.** We both cited {both} facts, counted row by row. The second rater cited {only_t} that I had not, and I cited {only_m} that it had not. "
-        f"The methodology asks for every fact that bears on a row, so this was a weakness in my first version. I added all but {skipped} of them, which I think "
-        "do not bear on their rows. Then I went through the other rows and added missing facts there too. None of these additions changed a level.",
+        f"The methodology asks for every fact that bears on a row, so this was a weakness in my first version. All but {skipped} of them were added. Those {skipped} "
+        "do not bear on their rows. Missing facts were added to the other rows too. None of these additions changed a level.",
         f"**Units.** {data['units']}",
         "## Results",
         table(["ID", "Subcategory", "Mine, first", "Second rater", "Now"],
               [[m["id"], a.csf[m["id"]]["text"].strip().rstrip("."), cell(m), cell(t), now[m["id"]]] for m, t in pairs]),
-        "## Differences and how I settled them",
+        "## Differences and how they were settled",
         table(["ID", "What", "Mine", "Second rater", "Settled", "Why"],
               [[s["id"], LISTS[s["field"]], show(next(m for m, _ in pairs if m["id"] == s["id"])[s["field"]]), show(theirs[s["id"]][s["field"]]),
                 show(s["settled"]), s["why"]] for s in data["settled"]]),
-        "## Levels I changed later",
-        "After the second rating, another AI reviewer read every row against its facts. It found rows with the same evidence at different levels. I checked its points and changed these:",
+        "## Levels changed later",
+        "After the second rating, another AI reviewer read every row against its facts. It found rows with the same evidence at different levels. These levels changed after that:",
         table(["ID", "Subcategory", "First", "Now", "Why"], [[x["id"], a.csf[x["id"]]["text"].strip().rstrip("."), x["first"], x["now"], x["why"]] for x in data["later"]]),
         f"In the sample: {', '.join(x['id'] for x in data['later'] if x['id'] in theirs) or 'none'}. Where a row in the sample changed, the second rater and I had made the same mistake.",
         "## Where the rules were unclear",
         "The second rater named these. I have not changed the methodology.",
         table(["Rows", "Point"], [[u["about"], u["text"]] for u in data["unclear"]]),
         "## What this does not show",
-        "- The second rater is an AI model of the same family as the assistant that helped me draft the assessment. The two may share habits and mistakes. "
+        "- The second rater is an AI model of the same family as the assistant that drafted the assessment and the scores called mine here. The two may share habits and mistakes. "
         "Full agreement on the level is therefore weaker evidence than it looks.\n"
-        "- It read the same profile and the same rules, and I wrote both. The rules leave little room, and they push in one direction: when in doubt, the lower level.\n"
+        "- It read the same profile and the same rules, and both come from the same person and assistant as the scores. The rules leave little room, and they push in one direction: when in doubt, the lower level.\n"
         f"- Most rows in the sample are at one level ({', '.join(f'{v} at level {n}' for n, v in spread.items() if v)}), which makes agreement easier. The sample has no row at level 3.\n"
         "- It started with this project's general working instructions in view, and it knew that this was a second rating. It reported that the instructions held no scores and "
         "that it opened only the files it was given.\n"
-        "- The push shows that my scores came first. It does not show that the answers are unedited. For that you have my word.",
+        "- The push shows that my scores came first. Nothing here proves that the answers are unedited.",
     ]) + "\n"

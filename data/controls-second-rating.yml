@@ -1,4 +1,4 @@
-# Second rating of 15 subcategories by an AI reviewer, and how I settled the differences.
+# Second rating of 15 subcategories by an AI reviewer, and how the differences were settled.
 #
 # FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. The second rater is an AI model, not an independent assessor.
 # answers: the rater's file, unedited. mine: my ratings as they stood in first_commit, before the second rating.
@@ -39,9 +39,9 @@ settled:
   - {id: RS.CO-1, field: fails, settled: [coverage, content], why: "The second rater says the missing station steps could also be called a content failure. I keep both, because nobody is named to take over from the IT and Security Lead (P-038)."}
   - {id: RC.CO-1, field: fails, settled: [content, evidence], why: "The second rater is right. No fact mentions a record."}
 
-units: "The methodology accepts the company as the unit only if the practice is company-wide. For ID.GV-2 and RS.CO-1 I had named the company, although coverage fails there. The second rater named a supplier and a team, which fits the rule better. I corrected both, and PR.IP-11, RC.IM-1 and RC.IM-2 for the same reason."
+units: "The methodology accepts the company as the unit only if the practice is company-wide. For ID.GV-2 and RS.CO-1 I had named the company, although coverage fails there. The second rater named a supplier and a team, which fits the rule better. Both were corrected, and PR.IP-11, RC.IM-1 and RC.IM-2 for the same reason."
 
-# Levels I changed after the second rating. A second AI reviewer read all 108 rows against the facts and found rows
+# Levels changed after the second rating. A second AI reviewer read all 108 rows against the facts and found rows
 # with the same evidence at different levels.
 later:
   - {id: ID.GV-1, first: 3, now: 2, why: "PR.AT-4 fails on evidence because no fact mentions a record. The same is true here: no fact mentions a record that staff were told about the policy."}

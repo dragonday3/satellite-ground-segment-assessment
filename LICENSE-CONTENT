@@ -22,7 +22,8 @@ identifier and cited with their source. They are not reproduced beyond brief, ci
 quotations, and are not covered by this license.
 
 SPARTA technique IDs, titles and tactics, in data/sparta.yml, data/threats.yml,
-docs/threat-model.md and any report generated from them, are not under CC BY 4.0.
+data/sources.yml, docs/threat-model.md, research/ and any report generated from
+them, are not under CC BY 4.0.
 They stay under The Aerospace Corporation's licence:
 
   "The Aerospace Corporation. This work is reproduced and distributed with the

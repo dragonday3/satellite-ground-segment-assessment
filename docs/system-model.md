@@ -3,7 +3,7 @@
 # System model
 
 > **Fictional organisation. Portfolio exercise. Not a certification or compliance audit.**
-> Acme Orbital does not exist. I wrote the company and its systems for this exercise.
+> Acme Orbital does not exist. The company and its systems were written for this exercise.
 
 This page shows how Acme Orbital's systems fit together, where data goes and where control passes from one party to another. It restates the [profile](../data/profile.yml) and adds no facts about the company. The grouping, the boundaries and the short labels are mine and are in [`data/system.yml`](../data/system.yml). It contains no threats, ratings or findings.
 
