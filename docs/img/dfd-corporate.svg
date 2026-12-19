@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="993" viewBox="0 0 840 993" role="img" aria-labelledby="dfd-corporate-t dfd-corporate-d">
+<title id="dfd-corporate-t">Office, staff devices and supplier-run software (fictional organisation)</title>
+<desc id="dfd-corporate-d">Data-flow diagram. DF-01 from Operations room workstations to Mission control and mission planning; DF-39 from Operations room workstations to Mission control and mission planning; DF-39 from Staff laptops to Mission control and mission planning; DF-33 from Staff laptops to Mission control and mission planning; DF-36 from Code repositories and build pipeline to Satellite engineering model; DF-35 from Staff laptops to Code repositories and build pipeline; DF-25 from Code repositories and build pipeline to Mission control and mission planning; DF-26 from Code repositories and build pipeline to Mission control and mission planning; DF-26 from Code repositories and build pipeline to Image pipeline, customer portal; DF-38 from Code repositories and build pipeline to Backup storage; DF-27 from Identity provider to All cloud systems; DF-28 from Identity provider to Central log store; DF-27 from Identity provider to Code repositories and build pipeline; DF-27 from Identity provider to Email, documents and chat; DF-27 from Identity provider to Customer and billing records; DF-30 from Email, documents and chat to Satellite bus manufacturer.</desc>
+<style>text{font-family:'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;font-size:12px;fill:#1B2430}.title{font-size:18px;font-weight:600}.name{font-size:13px;font-weight:600}.muted{fill:#4F5B69}.tb{fill:#4F5B69;font-weight:600}.flow{fill:none;stroke:#66727F;stroke-width:1.25}.cmd{fill:none;stroke:#00566B;stroke-width:3}.head{fill:#00566B}.box{fill:#FFFFFF;stroke:#66727F;stroke-width:1}.cbox{fill:#E3F0F3;stroke:#00566B;stroke-width:3}.out{fill:#E4E9EE;stroke:#66727F;stroke-width:1}.bound{fill:#F4F6F8;stroke:#4F5B69;stroke-width:1.25;stroke-dasharray:6 4}.band{fill:#E4E9EE}</style>
+<rect x="0.5" y="0.5" width="839" height="992" fill="#FFFFFF" stroke="#C3CBD4"/>
+<text class="title" text-anchor="start"><tspan x="24" y="32">Office, staff devices and supplier-run software</tspan></text>
+<text class="muted" text-anchor="end"><tspan x="816" y="32">Fictional organisation</tspan></text>
+<rect class="bound" x="24" y="66" width="396" height="264" rx="3"/>
+<text class="tb" text-anchor="start"><tspan x="32" y="82">TB-05 Office and staff devices</tspan></text>
+<rect class="bound" x="166" y="88" width="156" height="108" rx="3"/>
+<text class="tb" text-anchor="start"><tspan x="174" y="104">TB-10 Operations room</tspan></text>
+<rect class="bound" x="584" y="66" width="232" height="712" rx="3"/>
+<text class="tb" text-anchor="start"><tspan x="592" y="82">TB-03 Cloud</tspan></text>
+<rect class="bound" x="24" y="400" width="396" height="240" rx="3"/>
+<text class="tb" text-anchor="start"><tspan x="284" y="416">TB-08 Code hosting</tspan></text>
+<rect class="bound" x="24" y="660" width="396" height="120" rx="3"/>
+<text class="tb" text-anchor="start"><tspan x="32" y="676">TB-07 Identity and office software</tspan></text>
+<rect class="bound" x="254" y="824" width="166" height="88" rx="3"/>
+<text class="tb" text-anchor="start"><tspan x="262" y="840">TB-09</tspan></text>
+<path class="flow" d="M90 428L90 298"/><path class="flow" d="M86.5 305.2L90 298L93.5 305.2"/>
+<path class="flow" d="M270 314L270 428"/><path class="flow" d="M273.5 420.8L270 428L266.5 420.8"/>
+<path class="flow" d="M404 494L600 494"/><path class="flow" d="M592.8 490.5L600 494L592.8 497.5"/>
+<path class="flow" d="M404 550L600 550"/><path class="flow" d="M592.8 546.5L600 550L592.8 553.5"/>
+<path class="flow" d="M404 608L600 608"/><path class="flow" d="M592.8 604.5L600 608L592.8 611.5"/>
+<path class="flow" d="M404 686L600 686"/><path class="flow" d="M592.8 682.5L600 686L592.8 689.5"/>
+<path class="flow" d="M404 744L600 744"/><path class="flow" d="M592.8 740.5L600 744L592.8 747.5"/>
+<path class="flow" d="M320 670L320 628"/><path class="flow" d="M316.5 635.2L320 628L323.5 635.2"/>
+<path class="flow" d="M270 742L170 742"/><path class="flow" d="M177.2 745.5L170 742L177.2 738.5"/>
+<path class="flow" d="M320 768L320 850"/><path class="flow" d="M323.5 842.8L320 850L316.5 842.8"/>
+<path class="flow" d="M90 768L90 840"/><path class="flow" d="M93.5 832.8L90 840L86.5 832.8"/>
+<path class="cmd" d="M302 132L592 132"/><path class="head" d="M588.1 126.7L600 132L588.1 137.3Z"/>
+<path class="cmd" d="M302 172L592 172"/><path class="head" d="M588.1 166.7L600 172L588.1 177.3Z"/>
+<path class="cmd" d="M302 244L592 244"/><path class="head" d="M588.1 238.7L600 244L588.1 249.3Z"/>
+<path class="cmd" d="M302 296L592 296"/><path class="head" d="M588.1 290.7L600 296L588.1 301.3Z"/>
+<path class="cmd" d="M404 444L592 444"/><path class="head" d="M588.1 438.7L600 444L588.1 449.3Z"/>
+<rect class="box" x="40" y="226" width="112" height="72" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="96" y="243.5">Satellite</tspan><tspan x="96" y="258.5">engineering</tspan><tspan x="96" y="273.5">model</tspan></text><text class="muted" text-anchor="middle"><tspan x="96" y="288.5">E-18</tspan></text>
+<rect class="cbox" x="186" y="114" width="116" height="72" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="244" y="131.5">Operations</tspan><tspan x="244" y="146.5">room</tspan><tspan x="244" y="161.5">workstations</tspan></text><text class="muted" text-anchor="middle"><tspan x="244" y="176.5">E-11</tspan></text>
+<rect class="cbox" x="186" y="226" width="116" height="88" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="244" y="259">Staff</tspan><tspan x="244" y="274">laptops</tspan></text><text class="muted" text-anchor="middle"><tspan x="244" y="289">E-17</tspan></text>
+<rect class="cbox" x="334" y="102" width="70" height="164" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="369" y="173">Office</tspan><tspan x="369" y="188">network</tspan></text><text class="muted" text-anchor="middle"><tspan x="369" y="203">E-22</tspan></text>
+<rect class="cbox" x="600" y="100" width="200" height="408" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="700" y="293">Mission control and</tspan><tspan x="700" y="308">mission planning</tspan></text><text class="muted" text-anchor="middle"><tspan x="700" y="323">E-08, E-09</tspan></text>
+<rect class="box" x="600" y="522" width="200" height="52" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="700" y="537">Image pipeline,</tspan><tspan x="700" y="552">customer portal</tspan></text><text class="muted" text-anchor="middle"><tspan x="700" y="567">E-12, E-14</tspan></text>
+<rect class="box" x="600" y="588" width="200" height="42" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="700" y="605.5">Backup storage</tspan></text><text class="muted" text-anchor="middle"><tspan x="700" y="620.5">E-20</tspan></text>
+<rect class="box" x="600" y="648" width="200" height="56" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="700" y="665">All cloud systems</tspan></text><text class="muted" text-anchor="middle"><tspan x="700" y="680">E-08 to E-10, E-12 to E-14,</tspan><tspan x="700" y="695">E-19, E-20</tspan></text>
+<rect class="box" x="600" y="722" width="200" height="42" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="700" y="739.5">Central log store</tspan></text><text class="muted" text-anchor="middle"><tspan x="700" y="754.5">E-19</tspan></text>
+<rect class="cbox" x="40" y="428" width="364" height="200" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="222" y="524.5">Code repositories and build pipeline</tspan></text><text class="muted" text-anchor="middle"><tspan x="222" y="539.5">E-16</tspan></text>
+<rect class="box" x="40" y="696" width="130" height="72" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="105" y="713.5">Email,</tspan><tspan x="105" y="728.5">documents and</tspan><tspan x="105" y="743.5">chat</tspan></text><text class="muted" text-anchor="middle"><tspan x="105" y="758.5">E-23</tspan></text>
+<rect class="box" x="270" y="670" width="134" height="98" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="337" y="708">Identity</tspan><tspan x="337" y="723">provider</tspan></text><text class="muted" text-anchor="middle"><tspan x="337" y="738">E-15</tspan></text>
+<rect class="out" x="40" y="840" width="130" height="56" rx="0"/>
+<text class="name" text-anchor="middle"><tspan x="105" y="857">Satellite bus</tspan><tspan x="105" y="872">manufacturer</tspan></text><text class="muted" text-anchor="middle"><tspan x="105" y="887">E-30</tspan></text>
+<rect class="box" x="270" y="850" width="134" height="52" rx="3"/>
+<text class="name" text-anchor="middle"><tspan x="337" y="865">Customer and</tspan><tspan x="337" y="880">billing records</tspan></text><text class="muted" text-anchor="middle"><tspan x="337" y="895">E-24</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="109">DF-01</tspan><tspan x="432" y="124">command entry</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="149">DF-39</tspan><tspan x="432" y="164">schedule approval</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="221">DF-39</tspan><tspan x="432" y="236">schedule approval</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="273">DF-33</tspan><tspan x="432" y="288">on-call command entry</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="98" y="356">DF-36</tspan><tspan x="98" y="371">software for testing</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="278" y="356">DF-35</tspan><tspan x="278" y="371">source code</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="421">DF-25</tspan><tspan x="432" y="436">flight software</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="471">DF-26</tspan><tspan x="432" y="486">ground software</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="527">DF-26</tspan><tspan x="432" y="542">ground software</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="585">DF-38</tspan><tspan x="432" y="600">code copies</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="678">DF-27 sign-in</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="432" y="736">DF-28 logs</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="328" y="654">DF-27</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="178" y="719">DF-27</tspan><tspan x="178" y="734">staff sign-in</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="328" y="800">DF-27</tspan><tspan x="328" y="815">staff sign-in</tspan></text>
+<text class="lab" text-anchor="start"><tspan x="98" y="800">DF-30</tspan><tspan x="98" y="815">telemetry extracts</tspan></text>
+<text class="muted" text-anchor="start"><tspan x="24" y="930">Also through E-22 (office network): DF-35, DF-36</tspan></text>
+<path d="M24 951H816" stroke="#C3CBD4"/>
+<path class="cmd" d="M24 969L54 969"/><path class="head" d="M50.1 963.7L62 969L50.1 974.3Z"/><text class="lab" text-anchor="start"><tspan x="70" y="973">Command path</tspan></text>
+<path class="flow" d="M174 969L212 969"/><path class="flow" d="M204.8 965.5L212 969L204.8 972.5"/><text class="lab" text-anchor="start"><tspan x="220" y="973">Other data flow</tspan></text>
+<rect class="cbox" x="332" y="961" width="24" height="16" rx="3"/><text class="lab" text-anchor="start"><tspan x="364" y="973">On the command path</tspan></text>
+<rect class="bound" x="508" y="961" width="24" height="16" rx="3"/><text class="lab" text-anchor="start"><tspan x="540" y="973">Trust boundary</tspan></text>
+<rect class="out" x="650" y="961" width="24" height="16"/><text class="lab" text-anchor="start"><tspan x="682" y="973">Outside party</tspan></text>
+</svg>

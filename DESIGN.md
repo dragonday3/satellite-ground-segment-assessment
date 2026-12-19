@@ -1,0 +1,74 @@
+---
+# Design tokens. build/diagrams.py reads this block, so the drawings always match this file.
+colors:
+  paper: "#FFFFFF"
+  surface: "#F4F6F8"
+  surface-strong: "#E4E9EE"
+  hairline: "#C3CBD4"
+  ink: "#1B2430"
+  muted: "#4F5B69"
+  line: "#66727F"
+  accent: "#00566B"
+  accent-soft: "#E3F0F3"
+severity:
+  low: {fill: "#DCE8E1", text: "#1B2430"}
+  medium: {fill: "#EBC85E", text: "#1B2430"}
+  high: {fill: "#B5531F", text: "#FFFFFF"}
+  critical: {fill: "#6E0F24", text: "#FFFFFF"}
+type:
+  family: "'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif"
+  title: 18
+  body: 13
+  label: 12
+  line-height: 15
+space: [4, 8, 12, 16, 24, 32, 48]
+svg:
+  width: 840
+  margin: 24
+  radius: 3
+  flow: 1.25
+  command: 3
+---
+
+# Design
+
+One style for everything in this project that has something to look at: the system diagrams now, and later the threat matrix, the heat map and the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
+
+## Character
+
+A technical document that prints well. White paper, dark ink, thin rules, one accent colour. No shadows, gradients, background pictures or decorative icons.
+
+## Colour
+
+- **Ink and neutrals** do almost all the work. Text is `ink` or `muted`. Both pass WCAG AA on `paper`, `surface`, `surface-strong` and `accent-soft`.
+- **Accent** has one meaning in the diagrams: the command path. In the report it may also mark links. It is never decoration.
+- **Severity** colours are set here for the later phases and are not used yet. They get darker from low to critical, so the order survives greyscale. A severity is always written as a word next to its colour.
+
+Colour never carries a meaning alone.
+
+## Type
+
+System fonts only, so nothing is downloaded and the files stay small. Sizes are 18 for titles, 13 for names and body, and 12 for labels. Nothing is smaller than 12. Weight 600 is for names and titles. No all-capitals text.
+
+## Spacing and shape
+
+Pages and the report use the spacing steps in `space`. Diagram positions are set by hand. Boxes have a thin 1 px border and a 3 px corner. Depth comes from a change of surface, never from a shadow.
+
+## Diagrams
+
+- Drawn as SVG by `build/build.py` from the YAML data. Positions are set by hand in `build/diagrams.py`. IDs, directions, the command path and the names of single elements come from the data. A box or arrow that stands for several elements or flows has a name I wrote.
+- 840 px wide, which is about the width of a README on GitHub, so text shows at its real size.
+- Every drawing has its own white background and border. It looks the same in GitHub's light and dark modes and on paper.
+- **Command path:** a 3 px line with a large solid arrowhead, and a 3 px box border. A box gets that border only if everything in it is on the command path. Other flows have a 1.25 px line with a small open arrowhead. The difference is thickness and shape first, colour second.
+- **Trust boundary:** a dashed outline with its `TB-NN` label at the top, moved aside where a line would touch it.
+- **Outside party:** square corners and a grey fill.
+- Labels sit beside lines, never on them. No label may touch another label, a box or a line. `build/test_build.py` checks this.
+- Each drawing has a title and a text description for screen readers. The tables in `docs/system-model.md` give the same content as text.
+
+## Print
+
+Drawings and pages must be readable in greyscale and fit an A4 page without rotating it.
+
+## Where the ideas came from
+
+I looked at three entries on [getdesign.md](https://getdesign.md) before writing this: IBM for hairlines and flat surfaces, WIRED for a print-like page with black text and very little colour, and SpaceX to see how a space company uses plain contrast. I took general ideas only. The colours, type choices and diagram rules here are my own, and no logo, font or brand colour was copied.

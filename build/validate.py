@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate the assessment data. Grows phase by phase; today it checks data/sources.yml,
-data/profile.yml and the P-NNN / S-NN references in README.md and docs/.
+data/profile.yml, data/system.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
 
 Usage:
     py -3.10 build/validate.py
@@ -132,7 +132,7 @@ BANNED = {
     "email address": re.compile(r"[\w.+-]+@[\w-]+\.\w+"),
     "exact frequency": re.compile(r"\b\d+(?:\.\d+)?\s?[kMG]Hz\b", re.I),
 }
-REF = re.compile(r"\b(?:P-\d{3}|S-\d{2}|DF-\d{2}|A-\d{2}|V-\d{2}|EXT-\d{2}|ROLE-[A-Z]+)\b")
+REF = re.compile(r"\b(?:P-\d{3}|S-\d{2}|DF-\d{2}|A-\d{2}|V-\d{2}|EXT-\d{2}|E-\d{2}|TB-\d{2}|ROLE-[A-Z]+)\b")
 SITES = {"orbit", "station", "cloud", "office", "supplier"}
 PROFILE_IDS = {"segments": r"[a-z]+", "roles": r"ROLE-[A-Z]+", "suppliers": r"V-\d{2}", "external": r"EXT-\d{2}",
                "assets": r"A-\d{2}", "data_flows": r"DF-\d{2}", "facts": r"P-\d{3}"}
@@ -253,14 +253,112 @@ def validate_profile(p: dict) -> list[str]:
     for key in ["company", *PROFILE_IDS]:
         rows = p.get(key) or []
         for x in rows if isinstance(rows, list) else [rows]:
-            where = x.get("id", key)
-            for text in strings(x):
-                for what, pattern in BANNED.items():
-                    m = pattern.search(text)
-                    if m:
-                        err(where, f"{what} not allowed in the profile: {m.group()}")
-                for ref in set(REF.findall(text)) - known:
-                    err(where, f"unknown reference {ref}")
+            for msg in impure(x, known):
+                err(x.get("id", key), msg)
+    return errors
+
+
+def impure(row: dict, known: set):
+    """Ratings, threat words, framework IDs and unknown references in any string of a row."""
+    for text in strings(row):
+        for what, pattern in BANNED.items():
+            m = pattern.search(text)
+            if m:
+                yield f"{what} not allowed here: {m.group()}"
+        for ref in sorted(set(REF.findall(text)) - known):
+            yield f"unknown reference {ref}"
+
+
+def crossings(profile: dict, system: dict) -> dict:
+    """Flow ID -> the boundaries it crosses: one end inside, the other not."""
+    eid = {e["ref"]: e["id"] for e in system["elements"] if "ref" in e}
+    return {f["id"]: [b["id"] for b in system["boundaries"]
+                      if any((eid[x] in b["inside"]) != (eid[y] in b["inside"]) for x in f["from"] for y in f["to"])]
+            for f in profile["data_flows"]}
+
+
+def validate_system(p: dict, s: dict) -> list[str]:
+    errors = []
+    err = lambda where, msg: errors.append(f"system.yml {where}: {msg}")  # noqa: E731
+    if set(s) != {"elements", "boundaries", "flows"}:
+        err("file", "needs exactly elements, boundaries and flows")
+        return errors
+    ids = {k: {x["id"] for x in p[k]} for k in PROFILE_IDS}
+    assets = {a["id"]: a for a in p["assets"]}
+    flows = {f["id"]: f for f in p["data_flows"]}
+    elements = {e.get("id") for e in s["elements"]}
+    known = set().union(*ids.values()) | elements | {b.get("id") for b in s["boundaries"]}
+    for key, pattern in (("elements", r"E-\d{2}"), ("boundaries", r"TB-\d{2}"), ("flows", r"DF-\d{2}")):
+        found = [str(x.get("id")) for x in s[key]]
+        for x in sorted(set(found)):
+            if not re.fullmatch(pattern, x):
+                err(x, f"bad id in {key}")
+            if found.count(x) > 1:
+                err(x, "duplicate id")
+        for row in s[key]:
+            for msg in impure(row, known):
+                err(row.get("id"), msg)
+
+    for e in s["elements"]:
+        if set(e) not in ({"id", "ref", "label"}, {"id", "flows", "label"}):
+            err(e.get("id"), "needs id, label and either ref or flows")
+    refs = [e["ref"] for e in s["elements"] if "ref" in e]
+    ends = {x for f in flows.values() for x in f["from"] + f["to"]}
+    if len(refs) != len(set(refs)):
+        err("elements", "two elements share a ref")
+    for x in sorted((ids["assets"] | ends) - set(refs)):
+        err(x, "has no element")
+    for x in sorted(set(refs) - ids["assets"] - ends):
+        err(x, "element for something that is not an asset or the end of a flow")
+    if errors:
+        return errors       # the checks below need every element to resolve
+
+    for b in s["boundaries"]:
+        if set(b) - {"hosted_by"} != {"id", "name", "inside", "run_by", "basis", "why"}:
+            err(b["id"], "needs id, name, inside, run_by, basis and why, and may have hosted_by")
+            continue
+        if set(b["inside"]) - elements:
+            err(b["id"], f"unknown elements {sorted(set(b['inside']) - elements)}")
+        facts = [f for f in p["facts"] if f["id"] in b["basis"]]
+        said = " ".join([*b["basis"], *(str(f.get("text") or f.get("what")) for f in facts)])
+        for k in ("run_by", "hosted_by"):
+            if b.get(k, "Acme Orbital") != "Acme Orbital" and (b[k] not in ids["suppliers"] or b[k] not in said):
+                err(b["id"], f"{k} {b[k]} is not a supplier named in the basis")
+        mine = {e["ref"] for e in s["elements"] if e["id"] in b["inside"] and "ref" in e}
+        for f in facts:
+            if f["assets"] and not mine & set(f["assets"]):
+                err(b["id"], f"basis {f['id']} is about none of the assets inside")
+        if not b["basis"] or set(b["basis"]) - ids["facts"] - ids["suppliers"]:
+            err(b["id"], "basis must list profile facts or suppliers")
+        for other in s["boundaries"]:
+            one, two = set(b["inside"]), set(other["inside"])
+            if one & two and not (one <= two or two <= one):
+                err(b["id"], f"overlaps {other['id']} without being nested")
+    inside = {x for b in s["boundaries"] for x in b["inside"]}
+    for e in s["elements"]:
+        if (e.get("ref") in assets) != (e["id"] in inside):
+            err(e["id"], "assets belong inside a boundary, and nothing else does")
+
+    if {f["id"] for f in s["flows"]} != set(flows):
+        err("flows", f"must list every profile flow once: {sorted({f['id'] for f in s['flows']} ^ set(flows))}")
+        return errors
+    reached = set()
+    for f in s["flows"]:
+        if set(f) - {"via", "command_path"} != {"id", "short"}:
+            err(f["id"], "needs id and short, and may have via and command_path")
+        if blank(f.get("short")) or not isinstance(f.get("command_path", False), bool):
+            err(f["id"], "short must not be blank, and command_path must be true or false")
+        for x in f.get("via") or []:
+            if x not in assets:
+                err(f["id"], f"unknown via {x}")
+        if f.get("command_path"):
+            a, b = ([x for x in flows[f["id"]][k] if assets.get(x, {}).get("command_path")] for k in ("from", "to"))
+            if not a or not b:
+                err(f["id"], "command-path flow must run between command-path assets")
+            reached |= {*a, *b, *(f.get("via") or [])}
+    flagged = {x for x, a in assets.items() if a["command_path"]}
+    for x in sorted(flagged ^ reached):
+        err(x, "command_path in the profile and the command-path flows here disagree")
     return errors
 
 
@@ -275,21 +373,30 @@ def load(name: str):
         return yaml.safe_load(fh)
 
 
-def validate() -> list[str]:
+def validate(generated: bool = True) -> list[str]:
     sources, profile = (load("sources.yml") or {}).get("sources"), load("profile.yml") or {}
     errors = validate_sources(sources) + validate_profile(profile)
+    if not errors:
+        errors += validate_system(profile, load("system.yml") or {})
     known = {x.get("id") for x in sources or []} | {x.get("id") for k in PROFILE_IDS for x in profile.get(k) or []}
+    known |= {x.get("id") for k in ("elements", "boundaries") for x in (load("system.yml") or {}).get(k) or []}
     for md in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
         errors += validate_refs(md.read_text(encoding="utf-8"), md.name, known)
+    if generated and not errors:
+        import build     # imported here because build.py imports this module
+        errors += [f"{p}: out of date, run build/build.py" for p in build.stale()]
     return errors
 
 
 def counts() -> str:
-    s, p = load("sources.yml")["sources"], load("profile.yml")
+    s, p, m = load("sources.yml")["sources"], load("profile.yml"), load("system.yml")
     kinds = [f["kind"] for f in p["facts"]]
     return (f"{len(s)} sources, {len(p['facts'])} profile facts ({kinds.count('context')} context, "
             f"{kinds.count('control')} control), {len(p['assets'])} assets, {len(p['data_flows'])} data flows, "
-            f"{len(p['suppliers'])} suppliers, {len(p['roles'])} roles")
+            f"{len(p['suppliers'])} suppliers, {len(p['roles'])} roles\n"
+            f"{len(m['elements'])} system elements, {len(m['boundaries'])} trust boundaries, "
+            f"{sum(map(bool, crossings(p, m).values()))} flows cross a boundary, "
+            f"{sum(bool(f.get('command_path')) for f in m['flows'])} flows on the command path")
 
 
 if __name__ == "__main__":

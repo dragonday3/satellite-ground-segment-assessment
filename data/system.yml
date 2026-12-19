@@ -1,0 +1,118 @@
+# Acme Orbital system model.
+#
+# FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. NOT A CERTIFICATION OR COMPLIANCE AUDIT.
+# Everything here is taken from data/profile.yml (tag profile-v1). This file adds no facts about the
+# company. It says how I group and draw what the profile already states.
+#
+# elements: what the model is made of. Each one points to one of these:
+#   ref: an asset (A-NN), a supplier (V-NN) or an external party (EXT-NN) in the profile, or
+#   flows: the radio flows (DF-NN) that make up one link-segment element.
+#   Full names, segments, owners and the command_path flag are read from the profile, not repeated here.
+#   label: the short name used in the diagrams.
+# boundaries: places where control passes from one party, site or account to another.
+#   inside: the elements inside. Boundaries can be nested.
+#   run_by: who runs what is inside. "Acme Orbital" or a supplier ID.
+#   hosted_by: the supplier whose infrastructure it runs on, when that is someone else.
+#   basis: the profile entries the boundary rests on.
+#   A flow crosses a boundary when one end is inside and the other is not. The build works this out.
+# flows: one row for every data flow in the profile.
+#   short: the label used in the diagrams.
+#   via: assets the flow passes through between its two ends.
+#   command_path: true when the flow carries telecommands, command schedules (or their approval) or flight
+#   software images towards a satellite, or the use of command keys. This is the profile's definition, applied to flows.
+
+elements:
+  - {id: E-01, ref: A-01, label: AO-1}
+  - {id: E-02, ref: A-02, label: AO-2}
+  - {id: E-03, ref: A-03, label: AO-3}
+  - {id: E-04, ref: A-04, label: Antennas and radio chain}
+  - {id: E-05, ref: A-05, label: Modems and front-end computer}
+  - {id: E-06, ref: A-06, label: Station control server}
+  - {id: E-07, ref: A-07, label: Station network and VPN gateway}
+  - {id: E-08, ref: A-08, label: Mission control}
+  - {id: E-09, ref: A-09, label: Mission planning}
+  - {id: E-10, ref: A-10, label: Key store}
+  - {id: E-11, ref: A-11, label: Operations room workstations}
+  - {id: E-12, ref: A-12, label: Image pipeline}
+  - {id: E-13, ref: A-13, label: Imagery archive}
+  - {id: E-14, ref: A-14, label: Customer portal and API}
+  - {id: E-15, ref: A-15, label: Identity provider}
+  - {id: E-16, ref: A-16, label: Code repositories and build pipeline}
+  - {id: E-17, ref: A-17, label: Staff laptops}
+  - {id: E-18, ref: A-18, label: Satellite engineering model}
+  - {id: E-19, ref: A-19, label: Central log store}
+  - {id: E-20, ref: A-20, label: Backup storage}
+  - {id: E-21, ref: A-21, label: Backup ground station}
+  - {id: E-22, ref: A-22, label: Office network}
+  - {id: E-23, ref: A-23, label: "Email, documents and chat"}
+  - {id: E-24, ref: A-24, label: Customer and billing records}
+  - {id: E-25, ref: A-25, label: "Cameras, weather sensor, power controller"}
+  - {id: E-26, flows: [DF-07, DF-08, DF-09, DF-10], label: Radio link to the own station}
+  - {id: E-27, flows: [DF-16, DF-17], label: Radio link to the backup station}
+  - {id: E-28, ref: EXT-01, label: Customers}
+  - {id: E-29, ref: EXT-02, label: Orbit data service}
+  - {id: E-30, ref: V-03, label: Satellite bus manufacturer}
+  - {id: E-31, ref: V-07, label: Station equipment integrator}
+
+boundaries:
+  - {id: TB-01, name: Satellites in orbit, inside: [E-01, E-02, E-03], run_by: Acme Orbital, basis: [P-008, P-015],
+     why: "Only radio reaches the satellites. Everything on the ground is on the other side."}
+  - {id: TB-02, name: Own ground station, inside: [E-04, E-05, E-06, E-07, E-25], run_by: Acme Orbital, basis: [P-024, P-025, P-070],
+     why: "A separate site that runs without Acme Orbital staff on site. The only remote way in is the company VPN."}
+  - {id: TB-03, name: Cloud, inside: [E-08, E-09, E-10, E-12, E-13, E-14, E-19, E-20], run_by: Acme Orbital, hosted_by: V-01, basis: [P-031, P-078, P-079, P-122],
+     why: "Acme Orbital's systems on V-01's infrastructure in India. One exception: the offline copy of the keys, which is part of E-10, is in the office safe."}
+  - {id: TB-04, name: Portal account, inside: [E-14], run_by: Acme Orbital, hosted_by: V-01, basis: [P-031, P-087],
+     why: "The customer portal has its own cloud account. Only listed connections to the mission systems are allowed."}
+  - {id: TB-05, name: Office and staff devices, inside: [E-11, E-17, E-18, E-22], run_by: Acme Orbital, basis: [P-001, P-006, P-047, P-089],
+     why: "Equipment Acme Orbital manages at the office. Laptops stay inside this boundary when the on-call controller uses one at home."}
+  - {id: TB-06, name: Backup ground station, inside: [E-21], run_by: V-02, basis: [P-026, P-030],
+     why: "A rented service in Europe. V-02 runs the antennas and the cloud storage behind them."}
+  - {id: TB-07, name: Identity and office software, inside: [E-15, E-23], run_by: V-06, basis: [P-063, V-06],
+     why: "Software as a service run by V-06."}
+  - {id: TB-08, name: Code hosting, inside: [E-16], run_by: V-10, basis: [P-125, V-10],
+     why: "Software as a service run by V-10."}
+  - {id: TB-09, name: Customer records, inside: [E-24], run_by: V-11, basis: [P-125, V-11],
+     why: "Software as a service run by V-11."}
+  - {id: TB-10, name: Operations room, inside: [E-11], run_by: Acme Orbital, basis: [P-088],
+     why: "A network segment of its own inside the office."}
+
+flows:
+  - {id: DF-01, short: command entry, via: [A-22], command_path: true}
+  - {id: DF-02, short: command schedules, command_path: true}
+  - {id: DF-03, short: use of keys, command_path: true}
+  - {id: DF-04, short: command files, via: [A-07], command_path: true}
+  - {id: DF-05, short: command frames, via: [A-07], command_path: true}
+  - {id: DF-06, short: command signal, command_path: true}
+  - {id: DF-07, short: telecommands, command_path: true}
+  - {id: DF-08, short: telemetry}
+  - {id: DF-09, short: imagery}
+  - {id: DF-10, short: health beacon}
+  - {id: DF-11, short: received signals}
+  - {id: DF-12, short: telemetry and imagery, via: [A-07]}
+  - {id: DF-13, short: telemetry, via: [A-07]}
+  - {id: DF-14, short: raw imagery, via: [A-07]}
+  - {id: DF-15, short: command files, command_path: true}
+  - {id: DF-16, short: telecommands, command_path: true}
+  - {id: DF-17, short: telemetry and imagery}
+  - {id: DF-18, short: telemetry and raw imagery}
+  - {id: DF-19, short: requests and account details}
+  - {id: DF-20, short: imaging requests}
+  - {id: DF-21, short: finished products}
+  - {id: DF-22, short: products for delivery}
+  - {id: DF-23, short: image products}
+  - {id: DF-24, short: orbit data and warnings}
+  - {id: DF-25, short: flight software, command_path: true}
+  - {id: DF-26, short: ground software}
+  - {id: DF-27, short: staff sign-in}
+  - {id: DF-28, short: logs}
+  - {id: DF-29, short: backups}
+  - {id: DF-30, short: telemetry extracts}
+  - {id: DF-31, short: accounts and orders}
+  - {id: DF-32, short: remote support, via: [A-07]}
+  - {id: DF-33, short: on-call command entry, command_path: true}
+  - {id: DF-34, short: station operation and upkeep, via: [A-22, A-07]}
+  - {id: DF-35, short: source code, via: [A-22]}
+  - {id: DF-36, short: software for testing, via: [A-22]}
+  - {id: DF-37, short: "weather, power, alarms", via: [A-07]}
+  - {id: DF-38, short: code copies}
+  - {id: DF-39, short: schedule approval, via: [A-22], command_path: true}
