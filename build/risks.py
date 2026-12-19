@@ -52,6 +52,8 @@ class Register:
 
     def changed(self, tid: str, change: dict) -> dict:
         """The threat as it would be if the treatment were complete."""
+        if not change:
+            return self.threats[tid]
         t = copy.deepcopy(self.threats[tid])
         for s in change.get("states", []):
             next(x for r in t["routes"] if r["name"] == s["route"] for x in r["steps"] if x["step"] == s["step"])["state"] = s["to"]
@@ -303,6 +305,24 @@ def linker(reg: Register, page: str):
     return ref, lambda s: re.sub(r"\b(?:T?R|L)-\d{2}\b|\bT-\d{3}\b", lambda m: ref(m[0]), " ".join(s.split()))
 
 
+def drops(reg: Register, r: dict) -> list:
+    """What lowers the score of a risk: (threats, change, actions, reason). Threats with the same change share an entry."""
+    out = {}
+    for kind, i, x in reg.changes(r):
+        if kind == "duty":
+            continue
+        t = reg.threats[i]
+        if kind == "states":
+            old = next(y["state"] for z in t["routes"] if z["name"] == x["route"] for y in z["steps"] if y["step"] == x["step"])
+            what = f"{x['route']}, \"{x['step']}\": {old} → {x['to']}"
+        elif kind == "impact":
+            what = f"{threats.COLUMNS[x['column']]}: {t['impact'][x['column']][0]} → {x['to']}"
+        else:
+            what = f"Cause removed, likelihood: {reg.threat(i)['likelihood']} → {reg.threat(i)['likelihood'] - 1}"
+        out.setdefault((what, tuple(x["by"]), x["why"]), []).append(i)
+    return [(ids, *k) for k, ids in out.items()]
+
+
 def register_page(reg: Register, system: dict) -> str:
     from build import table
     ref, prose = linker(reg, "risk-register.md")
@@ -334,7 +354,7 @@ def register_page(reg: Register, system: dict) -> str:
         "- **Today** is not judged again. It is the likelihood and impact of the threat or duty with the highest score in the risk.\n"
         "- A duty without a matching threat has a likelihood of 2 if it is partly evidenced and 3 if it is not evidenced. Its impact is my judgement, from the regulation column.\n"
         "- **After treatment** uses the same tables. For a deliberate act, the likelihood drops only if a step on the route gets a better control. For any other event it drops by one, and only if a cause is removed. "
-        "The impact drops only if one event can do less damage. Each drop names the actions that cause it.\n"
+        "The impact drops only if one event can do less damage. A duty with its own score drops when an action closes its gap. Each drop names the actions that cause it.\n"
         "- Actions that only help to notice or investigate something do not lower a score.\n"
         "- The build works out every score, level and gap on this page. I type the judgements and the reasons.",
         "**Limits.** The treatments are planned, not tested, so the second score is my estimate. The order follows risk, not the severity of a control gap, because that severity measures distance from a target and not danger. "
@@ -357,21 +377,8 @@ def register_page(reg: Register, system: dict) -> str:
         rows = [[ref(t), reg.threats[t]["title"], says(reg.threat(t)), says(reg.threat(t, c))] for t, c in r["threats"].items()]
         rows += [[ref(i), reg.legal[i]["title"], says(reg.duty(i, x)), says(reg.duty(i, x, True))] for i, x in r["duties"].items() if reg.alone(i)]
         parts.append(table(["Threat or duty", "Title", "Today", "After treatment"], rows))
-        drops = {}       # threats with the same change share a row
-        for kind, i, x in reg.changes(r):
-            if kind == "duty":
-                continue
-            t = reg.threats[i]
-            if kind == "states":
-                old = next(y["state"] for z in t["routes"] if z["name"] == x["route"] for y in z["steps"] if y["step"] == x["step"])
-                what = f"{x['route']}, \"{x['step']}\": {old} → {x['to']}"
-            elif kind == "impact":
-                what = f"{threats.COLUMNS[x['column']]}: {t['impact'][x['column']][0]} → {x['to']}"
-            else:
-                what = f"Cause removed, likelihood: {reg.threat(i)['likelihood']} → {reg.threat(i)['likelihood'] - 1}"
-            drops.setdefault((what, many(x["by"]), prose(x["why"])), []).append(i)
-        if drops:
-            parts += ["**What lowers the score:**", table(["Threat", "Change", "Action", "Why"], [[many(ids), *k] for k, ids in drops.items()])]
+        if lower := drops(reg, r):
+            parts += ["**What lowers the score:**", table(["Threat", "Change", "Action", "Why"], [[many(ids), what, many(by), prose(why)] for ids, what, by, why in lower])]
         if r["duties"]:
             parts += ["**Legal duties:**", table(["Duty", "Title", "Status today", "With these actions", "Action", "Why"], [
                 [ref(i), reg.legal[i]["title"], reg.open[i], x["after"], many(x["by"]),
@@ -408,15 +415,32 @@ def span(reg: Register, group: str) -> str:
     return f"{at(a)} to {at(b)}" if b else f"from {at(a)}"
 
 
+def name(group: str) -> str:
+    return "Later" if group == "later" else f"Days {group.replace('-', ' to ')}"
+
+
+def workload(reg: Register):
+    """Working days of an owner's actions in a group, and the owners with the most work first."""
+    work = lambda i, g: sum(a["days"] for a in reg.actions if a["owner"] == i and a["group"] == g)  # noqa: E731
+    return work, sorted((i for i in reg.roles if any(a["owner"] == i for a in reg.actions)), key=lambda i: -sum(work(i, g) for g in GROUPS))
+
+
+def capacity(reg: Register) -> str:
+    work, order = workload(reg)
+    weekdays, second = (sum((reg.start + datetime.timedelta(n)).weekday() < 5 for n in r) for r in (range(91), range(31, 91)))
+    return (
+        f"Two owners have a heavy load and no team. The IT and Security Lead has no deputy today (P-038), and about half of the role goes to IT support (P-037). The other half is routine security work that goes on. "
+        f"The plan adds {work('ROLE-SEC', '0-30') + work('ROLE-SEC', '31-90')} working days in the first 90 days, which have {weekdays} weekdays. "
+        "That fits only if TR-45 takes over IT support from day 1, although its score puts it lower in the list. "
+        f"The {reg.roles['ROLE-CTO']} has no team either, and gets {work('ROLE-CTO', '31-90')} days of work in the second group, which has {second} weekdays. If one of the two falls behind, the work for May 2027 can be late. "
+        f"The {reg.roles[order[0]]} has the most work, {sum(work(order[0], g) for g in GROUPS)} days, and needs the team for it.")
+
+
 def roadmap_page(reg: Register) -> str:
     from build import table
     ref, prose = linker(reg, "roadmap.md")
     many = lambda ids: ", ".join(map(ref, ids)) or "none"  # noqa: E731
-    name = lambda g: "Later" if g == "later" else f"Days {g.replace('-', ' to ')}"  # noqa: E731
-    work = lambda i, g: sum(a["days"] for a in reg.actions if a["owner"] == i and a["group"] == g)  # noqa: E731
-    order = sorted((i for i in reg.roles if any(a["owner"] == i for a in reg.actions)), key=lambda i: -sum(work(i, g) for g in GROUPS))
-    early = work("ROLE-SEC", "0-30") + work("ROLE-SEC", "31-90")
-    weekdays, second = (sum((reg.start + datetime.timedelta(n)).weekday() < 5 for n in r) for r in (range(91), range(31, 91)))
+    work, order = workload(reg)
     parts = [
         "<!-- Generated by build/build.py from data/roadmap.yml, data/risks.yml, data/threats.yml, data/india.yml and data/profile.yml. Do not edit by hand. -->",
         "# Roadmap", HEAD,
@@ -432,11 +456,7 @@ def roadmap_page(reg: Register) -> str:
         "## Is there enough time?",
         "Working days of each owner's actions, by the group in which they start:",
         table(["Owner", *map(name, GROUPS), "All"], [[reg.roles[i], *(work(i, g) or "" for g in GROUPS), sum(work(i, g) for g in GROUPS)] for i in order]),
-        f"Two owners have nobody to share the work with. The IT and Security Lead has no deputy today (P-038), and about half of the role goes to IT support (P-037). The other half is routine security work that goes on. "
-        f"The plan adds {early} working days in the first 90 days, which have {weekdays} weekdays. "
-        + prose("That fits only if TR-45 takes over IT support from day 1, although its score puts it lower in the list.")
-        + f" The {reg.roles['ROLE-CTO']} has no team either, and gets {work('ROLE-CTO', '31-90')} days of work in the second group, which has {second} weekdays. If one of the two falls behind, the work for May 2027 is late."
-        + f" The {reg.roles[order[0]]} has the most work, {sum(work(order[0], g) for g in GROUPS)} days, and needs the team for it.",
+        prose(capacity(reg)),
     ]
     for g in GROUPS:
         parts += [f"## {name(g)}", f"Dates: {span(reg, g)}.",

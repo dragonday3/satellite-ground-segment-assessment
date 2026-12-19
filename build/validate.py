@@ -370,7 +370,7 @@ def validate_refs(text: str, where: str, known: set) -> list[str]:
 
 def load(name: str):
     with open(ROOT / "data" / name, encoding="utf-8") as fh:
-        return yaml.safe_load(fh)
+        return yaml.load(fh, getattr(yaml, "CSafeLoader", yaml.SafeLoader))      # the same safe rules, read faster
 
 
 def validate(generated: bool = True) -> list[str]:

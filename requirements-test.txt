@@ -1,0 +1,4 @@
+-r requirements.txt
+# Only for build/test_report.py, which reads the text of the PDF.
+pypdf==6.14.2
+typing_extensions==4.16.0

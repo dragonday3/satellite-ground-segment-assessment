@@ -39,7 +39,7 @@ svg:
 
 # Design
 
-One style for everything in this project that has something to look at: the system diagrams, the threat matrix, the maturity chart and the risk heat map now, and later the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
+One style for everything in this project that has something to look at: the system diagrams, the threat matrix, the maturity chart, the risk heat map, and the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
 
 ## Character
 
@@ -85,9 +85,21 @@ Drawn by `build/controls.py`, with the same width, background and border as the 
 
 Drawn by `build/risks.py`, with the same width, background and border as the diagrams. Two grids of the same size: today on the left, after the planned treatment on the right. They share one likelihood scale, so a risk can be followed from left to right by its ID. As in the threat matrix, every cell says its level as a word and only cells that hold a risk are filled.
 
+## Report
+
+One HTML file from `build/templates/report.html.j2`, with the colours and the font from the block above. The PDF is the same file printed by the browser.
+
+- **Order:** the summary comes first and fits on one printed page. Long tables are in the appendices.
+- **Headings:** 34, 26 and 18 px on screen. A 2 px rule in `ink` starts a section, and a 1 px rule starts a risk in appendix D. Body text is 16 px and at most 72 characters wide. Tables are 14 px and use the full width.
+- **Tables:** hairlines between rows, no zebra stripes and no boxes. Numbers are right-aligned.
+- **Severity label:** the level as a word on its colour, with the score beside it in plain text. All labels have the same minimum width, so a column can be scanned.
+- **Links** use the accent colour and an underline on screen. In print they look like text.
+- **Screen:** the contents stay on the left. Below 960 px they move under the summary, and wide tables and drawings scroll inside their own frame.
+- The file loads nothing from other places. The drawings are inside it.
+
 ## Print
 
-Drawings and pages must be readable in greyscale and fit an A4 page without rotating it.
+Drawings and pages must be readable in greyscale and fit an A4 page without rotating it. Body text is 10 pt, tables are 8.5 pt and the labels in drawings are about 7.5 pt. Rows never split across pages, and a table repeats its head on each page. Every page says that the company is fictional.
 
 ## Where the ideas came from
 

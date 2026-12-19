@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Generate the committed outputs from the YAML data: docs/img/*.svg and the pages in docs/ that say so on their first line.
+"""Generate the committed outputs from the YAML data: docs/img/*.svg, the pages in docs/ that say so on their first line,
+out/report.html and the key numbers in README.md.
 
 Usage:
     py -3.10 build/build.py            # write the files
+    py -3.10 build/build.py --pdf      # also print out/report.pdf with Chrome or Edge
     py -3.10 build/build.py --check    # exit 1 if a committed file does not match the data
 """
 from __future__ import annotations
 
+import re
 import sys
 
 import controls
 import controls_rating
 import diagrams
 import india
+import report
 import risks
 import second_rating
 import threats
@@ -118,6 +122,23 @@ def system_model(profile: dict, system: dict) -> str:
     return "\n\n".join(parts) + "\n"
 
 
+def readme(n: dict) -> str:
+    """README.md with fresh key numbers between its two markers."""
+    short = lambda t: ", ".join(f"{v} {k}" for k, v in t.items() if v)  # noqa: E731
+    block = table(["Part", "Result"], [
+        ["Threats", f"{n['rated']} rated: {short(n['threats'])}. {n['not_rated']} do not apply"],
+        ["Controls (NIST IR 8401)", f"{n['scored']} of {n['rows']} scored, {sum(n['levels'][controls.TARGET:])} at my target. Gaps: {short(n['gaps'])}"],
+        ["Indian legal duties", f"{n['duty_count']} checked: {short(n['duties'])}"],
+        ["Risks today", f"{n['risks']}: {short(n['today'])}"],
+        ["Risks after the plan (my estimate)", f"{n['risks']}: {short(n['after'])}"],
+        ["Roadmap", f"{n['actions']} actions, {n['first']} of them start in the first 30 days"]])
+    text, count = re.subn(r"(<!-- numbers:start[^>]*-->\n).*?(<!-- numbers:end -->)", lambda m: f"{m[1]}\n{block}\n\n{m[2]}",
+                          (ROOT / "README.md").read_text(encoding="utf-8"), flags=re.S)
+    if count != 1:
+        raise ValueError("README.md needs one pair of numbers markers")
+    return text
+
+
 def outputs() -> dict:
     profile, system = validate.load("profile.yml"), validate.load("system.yml")
     m = diagrams.Model(profile, system)
@@ -136,11 +157,12 @@ def outputs() -> dict:
     out[ROOT / "docs" / "img" / "risk-heat-map.svg"] = risks.heat_map(reg)
     out[ROOT / "docs" / "risk-register.md"] = risks.register_page(reg, system)
     out[ROOT / "docs" / "roadmap.md"] = risks.roadmap_page(reg)
+    out[ROOT / "README.md"] = readme(report.numbers(reg, india.load(), a))
     return out
 
 
 def stale() -> list:
-    return [p.relative_to(ROOT).as_posix() for p, s in outputs().items()
+    return [p.relative_to(ROOT).as_posix() for p, s in {**outputs(), report.HTML: report.html()}.items()
             if not p.exists() or p.read_text(encoding="utf-8") != s]
 
 
@@ -156,3 +178,8 @@ if __name__ == "__main__":
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
         print("wrote", path.relative_to(ROOT).as_posix())
+    report.HTML.write_text(report.html(), encoding="utf-8", newline="\n")        # after the drawings, because it holds them
+    print("wrote out/report.html")
+    if "--pdf" in sys.argv:
+        report.print_pdf()
+        print("wrote out/report.pdf")

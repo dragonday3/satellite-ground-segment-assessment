@@ -97,11 +97,6 @@ def test_second_rating():
         assert controls_rating.severity(A, now) == A.rate(r)["severity"], r["id"]
 
 
-def test_readme():
-    reached = any(A.rate(r)["level"] >= controls.TARGET for r in A.rows)
-    assert ("no row reaches it" in (validate.ROOT / "README.md").read_text(encoding="utf-8")) != reached
-
-
 def test_chart():
     svg = controls.chart(A)
     ET.fromstring(svg)
@@ -124,6 +119,5 @@ if __name__ == "__main__":
     test_check()
     test_links()
     test_second_rating()
-    test_readme()
     test_chart()
     print("ok")

@@ -54,7 +54,7 @@ The rules are in the [methodology](methodology.md#7-risk-register), section 7, w
 
 - **Today** is not judged again. It is the likelihood and impact of the threat or duty with the highest score in the risk.
 - A duty without a matching threat has a likelihood of 2 if it is partly evidenced and 3 if it is not evidenced. Its impact is my judgement, from the regulation column.
-- **After treatment** uses the same tables. For a deliberate act, the likelihood drops only if a step on the route gets a better control. For any other event it drops by one, and only if a cause is removed. The impact drops only if one event can do less damage. Each drop names the actions that cause it.
+- **After treatment** uses the same tables. For a deliberate act, the likelihood drops only if a step on the route gets a better control. For any other event it drops by one, and only if a cause is removed. The impact drops only if one event can do less damage. A duty with its own score drops when an action closes its gap. Each drop names the actions that cause it.
 - Actions that only help to notice or investigate something do not lower a score.
 - The build works out every score, level and gap on this page. I type the judgements and the reasons.
 

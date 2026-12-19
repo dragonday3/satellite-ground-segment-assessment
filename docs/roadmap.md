@@ -41,7 +41,7 @@ Working days of each owner's actions, by the group in which they start:
 | Flight Software Lead | 2 | 20 |  |  | 22 |
 | Chief Executive Officer | 6 | 10 | 3 |  | 19 |
 
-Two owners have nobody to share the work with. The IT and Security Lead has no deputy today (P-038), and about half of the role goes to IT support (P-037). The other half is routine security work that goes on. The plan adds 30 working days in the first 90 days, which have 65 weekdays. That fits only if [TR-45](#tr-45-free-the-it-and-security-lead-from-it-support) takes over IT support from day 1, although its score puts it lower in the list. The Chief Technology Officer has no team either, and gets 35 days of work in the second group, which has 44 weekdays. If one of the two falls behind, the work for May 2027 is late. The Ground Segment Lead has the most work, 134 days, and needs the team for it.
+Two owners have a heavy load and no team. The IT and Security Lead has no deputy today (P-038), and about half of the role goes to IT support (P-037). The other half is routine security work that goes on. The plan adds 30 working days in the first 90 days, which have 65 weekdays. That fits only if [TR-45](#tr-45-free-the-it-and-security-lead-from-it-support) takes over IT support from day 1, although its score puts it lower in the list. The Chief Technology Officer has no team either, and gets 35 days of work in the second group, which has 44 weekdays. If one of the two falls behind, the work for May 2027 can be late. The Ground Segment Lead has the most work, 134 days, and needs the team for it.
 
 ## Days 0 to 30
 
