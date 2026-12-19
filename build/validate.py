@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate the assessment data. Grows phase by phase; today it checks data/sources.yml,
-data/profile.yml, data/system.yml, data/threats.yml, data/controls.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
+data/profile.yml, data/system.yml, data/threats.yml, data/controls.yml, data/india.yml, the IDs mentioned in README.md and docs/, and that generated files are current.
 
 Usage:
     py -3.10 build/validate.py
@@ -132,7 +132,7 @@ BANNED = {
     "email address": re.compile(r"[\w.+-]+@[\w-]+\.\w+"),
     "exact frequency": re.compile(r"\b\d+(?:\.\d+)?\s?[kMG]Hz\b", re.I),
 }
-REF = re.compile(r"\b(?:P-\d{3}|S-\d{2}|DF-\d{2}|A-\d{2}|V-\d{2}|EXT-\d{2}|E-\d{2}|TB-\d{2}|T-\d{3}|CASE-\d{2}|ROLE-[A-Z]+)\b")
+REF = re.compile(r"\b(?:P-\d{3}|S-\d{2}|DF-\d{2}|A-\d{2}|V-\d{2}|EXT-\d{2}|E-\d{2}|TB-\d{2}|T-\d{3}|L-\d{2}|CASE-\d{2}|ROLE-[A-Z]+)\b")
 SITES = {"orbit", "station", "cloud", "office", "supplier"}
 PROFILE_IDS = {"segments": r"[a-z]+", "roles": r"ROLE-[A-Z]+", "suppliers": r"V-\d{2}", "external": r"EXT-\d{2}",
                "assets": r"A-\d{2}", "data_flows": r"DF-\d{2}", "facts": r"P-\d{3}"}
@@ -383,6 +383,7 @@ def validate(generated: bool = True) -> list[str]:
     if not errors:
         import controls        # imported here because these import this module
         import controls_rating
+        import india
         import second_rating
         import threats
         data = load("threats.yml")
@@ -390,7 +391,8 @@ def validate(generated: bool = True) -> list[str]:
         errors += [] if errors else second_rating.check(*second_rating.load(), data["threats"])
         errors += [] if errors else controls.load().check()
         errors += [] if errors else controls_rating.check(*controls_rating.load(), controls.load())
-        known |= {x["id"] for k in ("threats", "cases") for x in data[k]}
+        errors += [] if errors else india.load().check()
+        known |= {x["id"] for k in ("threats", "cases") for x in data[k]} | {x["id"] for x in load("india.yml")["duties"]}
     for md in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
         errors += validate_refs(md.read_text(encoding="utf-8"), md.name, known)
     if generated and not errors:
@@ -402,11 +404,13 @@ def validate(generated: bool = True) -> list[str]:
 def counts() -> str:
     s, p, m = load("sources.yml")["sources"], load("profile.yml"), load("system.yml")
     import controls
+    import india
     import threats
     t = load("threats.yml")["threats"]
     a = controls.load()
     rows = [r for r in map(a.rate, a.rows) if r]
     c = controls.tally(rows)
+    d = india.load()
     live = [x for x in t if threats.rate(x)]
     kinds = [f["kind"] for f in p["facts"]]
     return (f"{len(s)} sources, {len(p['facts'])} profile facts ({kinds.count('context')} context, "
@@ -418,7 +422,8 @@ def counts() -> str:
             f"{len(t)} threats: {len(live)} rated ({', '.join(f'{k} {v}' for k, v in threats.tally(t).items())}), "
             f"{len(t) - len(live)} not applicable; {len(load('sparta.yml')['techniques'])} SPARTA techniques used\n"
             f"{len(a.rows)} subcategories: {len(rows)} scored (level {', level '.join(f'{k}: {v}' for k, v in enumerate(c['levels']))}), "
-            f"{len(a.rows) - len(rows)} not applicable; {sum(c['gaps'].values())} gaps ({', '.join(f'{k} {v}' for k, v in c['gaps'].items())})")
+            f"{len(a.rows) - len(rows)} not applicable; {sum(c['gaps'].values())} gaps ({', '.join(f'{k} {v}' for k, v in c['gaps'].items())})\n"
+            f"{len(d.rows)} legal duties: {', '.join(f'{k} {v}' for k, v in d.tally().items())}")
 
 
 if __name__ == "__main__":

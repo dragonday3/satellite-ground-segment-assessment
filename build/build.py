@@ -12,6 +12,7 @@ import sys
 import controls
 import controls_rating
 import diagrams
+import india
 import second_rating
 import threats
 import validate
@@ -129,6 +130,7 @@ def outputs() -> dict:
     out[ROOT / "docs" / "img" / "maturity.svg"] = controls.chart(a)
     out[ROOT / "docs" / "controls-assessment.md"] = controls.page(a)
     out[ROOT / "docs" / "controls-second-rating.md"] = controls_rating.page(*controls_rating.load(), a)
+    out[ROOT / "docs" / "india-legal-duties.md"] = india.page(india.load())
     return out
 
 

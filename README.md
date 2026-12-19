@@ -41,6 +41,12 @@ The scale and the target are mine. IR 8401 is voluntary and has no rating scale.
 
 An AI second rater scored 15 random rows without seeing my scores, which were already public at that point. [`docs/controls-second-rating.md`](docs/controls-second-rating.md) shows the agreement, every difference, and the levels I lowered after a later review. It is not an independent assessment.
 
+## Indian legal duties
+
+[`docs/india-legal-duties.md`](docs/india-legal-duties.md) compares the profile with duties from CERT-In's directions, IN-SPACe's norms, the geospatial guidelines and the Digital Personal Data Protection Act and Rules. Each duty has its exact place in the official text, the date I checked it, the facts for and against, and one of six statuses that I fixed in advance. Duties that start later have their start date and a readiness note instead of a score. Where official texts differ, the page gives both readings. It also has the deadlines for reporting and the duties that go to the risk register.
+
+This is not legal advice and not a finding of compliance. The judgements are in [`data/india.yml`](data/india.yml), and the build works out every status from them.
+
 ## Status
 
 Work in progress. Sources are recorded in [`data/sources.yml`](data/sources.yml): each entry has its official URL, version, publication date and the date I checked it. Notes with locators and short quotes are in [`research/notes/phase1-sources/`](research/notes/phase1-sources/). Anything I could not confirm from the official text is marked unverified, with the reason.
@@ -49,7 +55,7 @@ The operator profile is in [`data/profile.yml`](data/profile.yml) and the scorin
 
 The system model is done. It only restates the profile, so the profile has not changed since the tag.
 
-The threat model is done. The controls assessment is done. The methodology has not changed since the tag. Legal duties and the risk register follow.
+The threat model is done. The controls assessment is done. The Indian legal duties are done. The methodology has not changed since the tag. The risk register, the plan for fixing things and the report follow.
 
 ## How it is built
 
@@ -63,6 +69,7 @@ py -3.10 build/test_validate.py
 py -3.10 build/test_build.py      # checks the system model and the diagram layout
 py -3.10 build/test_threats.py    # checks the rating rules against the methodology, and the second rating
 py -3.10 build/test_controls.py   # checks the scoring rules, the links to threats, the chart and the second rating of the controls
+py -3.10 build/test_india.py      # checks the status rules for legal duties against the methodology, and the links on the page
 ```
 
 `build/sparta.py` checks every SPARTA technique ID against the official v4.0.1 dataset, which you download from the address in [`data/sparta.yml`](data/sparta.yml). `build/csf.py` reads the subcategory texts and the CSF 2.0 mapping from a NIST workbook (S-08 in [`data/sources.yml`](data/sources.yml)) and writes [`data/csf.yml`](data/csf.yml).

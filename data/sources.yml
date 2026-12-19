@@ -300,10 +300,15 @@ sources:
       - claim: An initial report may be partial, with more detail later within reasonable time.
         locator: Q 30
         status: verified
-      - claim: Whether the reporting duty can be passed to a vendor (Q 13) and PoC rules for entities without an Indian presence (Q 29).
-        locator: Q 13, Q 29
-        status: unverified
-        unverified_reason: Not re-read in full in this phase.
+      - claim: The entity that notices an incident reports it, and the duty cannot be passed to a vendor.
+        locator: Q 13, p. 6
+        status: verified
+      - claim: An entity that offers services to users in India without being present there must name a Point of Contact.
+        locator: Q 29, p. 10
+        status: verified
+      - claim: Ties the 6-hour limit to Annexure I incidents that also meet criteria such as severe incidents on public infrastructure, data breaches or leaks, and large-scale incidents, which is narrower than direction (ii) of S-10.
+        locator: Q 30, p. 11
+        status: verified
 
   - id: S-12
     title: Extension of timelines for enforcement of Cyber Security Directions (MSMEs and validation)
@@ -363,7 +368,7 @@ sources:
     publisher: Government of India (PDF hosted by ISRO, Department of Space; the PDF names no issuing office)
     identifier: none printed
     version: "2023"
-    published: "2023-04"
+    published: "2023-04-20"
     doc_status: in force (policy, not a statute)
     url: https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf
     retrieved_on: 2026-12-19
@@ -381,10 +386,9 @@ sources:
       - claim: Applies to any space activity to or from Indian territory or within India's jurisdiction.
         locator: s. 9, p. 11
         status: verified
-      - claim: Exact day of issue in April 2023.
-        locator: PDF carries no date; month from IN-SPACe NGP preface (S-15, p. v)
-        status: unverified
-        unverified_reason: Day-level date seen only in a search snippet, not on an official page.
+      - claim: Released in public on 20 April 2023.
+        locator: the PDF carries no date; S-15 Chapter II definition 14, p. 3
+        status: verified
 
   - id: S-15
     title: >-
@@ -394,7 +398,7 @@ sources:
     identifier: IN:ISP2023:NGP2024/V1.0
     version: V1.0 (dated 3 May 2024)
     published: "2024-05-03"
-    doc_status: in force; no later version confirmed
+    doc_status: in force; still the version cited by the companion norms of 23 July 2026 (S-26)
     url: https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf
     retrieved_on: 2026-12-19
     terms: No reuse statement retrieved (copyright page is a JavaScript application); cited briefly with attribution.
@@ -402,6 +406,12 @@ sources:
     notes: research/notes/phase1-sources/india-legal.md#3-in-space-ngp-authorisation-of-space-activities
     status: verified
     facts:
+      - claim: Authorisation of a satellite is valid until the end of its declared operational life; a life extension must be requested no later than 6 months before the end of life.
+        locator: Chapter V para q, p. 34; Chapter XI para 5, p. 66
+        status: verified
+      - claim: Incidents that threaten security, safety or the environment, and anything that prevents control of a satellite, must be notified within 24 hours.
+        locator: Chapter III paras 24 and 26, pp. 14-15
+        status: verified
       - claim: Any satellite owned by an Indian entity needs IN-SPACe authorisation to be established or operated for EO/remote-sensing services.
         locator: Chapter V para a, p. 31
         status: verified
@@ -519,6 +529,9 @@ sources:
     notes: research/notes/phase1-sources/india-legal.md#6-digital-personal-data-protection-act-2023
     status: verified
     facts:
+      - claim: S.O. 5458(E), made on 5 and published on 6 Oct 2026, changes only the wording of s. 9(1) (child or person with disability) and s. 10(2)(c)(ii) (data audit).
+        locator: S.O. 5458(E), read in full (https://egazette.gov.in/WriteReadData/2026/276885.pdf)
+        status: verified
       - claim: Personal data means any data about an individual who is identifiable by or in relation to such data.
         locator: s. 2(t)
         status: verified
@@ -615,4 +628,61 @@ sources:
     facts:
       - claim: Private applications are evaluated under IN-SPACe's NGP, and IN-SPACe is preparing dedicated Safety and Security Guidelines (not yet issued as of the release).
         locator: release text
+        status: verified
+
+  - id: S-25
+    title: Norms, Guidelines and Procedures for Implementation of Indian Space Policy-2023 in respect of Authorisation for Undertaking Space Situational Awareness (SSA) related Activities
+    publisher: Indian National Space Promotion and Authorization Centre (IN-SPACe), Department of Space
+    identifier: IN:ISP2023:NGP-SSA:2026/V1.0
+    version: V1.0 (June 2026)
+    published: "2026-06-25"
+    doc_status: in force; read together with S-15
+    url: https://www.inspace.gov.in/inspace/sys_attachment.do?sys_id=bb786ff33b6d0b1063ff0a34c3e45ab5
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (copyright page is a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#3a-in-space-companion-norms-of-2026
+    status: verified
+    facts:
+      - claim: Users of SSA services need no authorisation, but users in India must use authorised providers unless exempt. Authorised satellite operators may use any provider for basic services, and conjunction notices published by recognised international sources are exempt.
+        locator: section C.III paras b, c(i) and c(iii), pp. 25-26
+        status: verified
+
+  - id: S-26
+    title: Norms, Guidelines and Procedures for Implementation of Indian Space Policy-2023 in respect of Authorisation for Undertaking Planned Re-entry of Space Objects
+    publisher: Indian National Space Promotion and Authorisation Centre (IN-SPACe), Department of Space
+    identifier: IN:ISP2023:NGP-Re-entry:2026/V1.0
+    version: V1.0 (July 2026)
+    published: "2026-07-23"
+    doc_status: in force; read together with S-15
+    url: https://www.inspace.gov.in/sys_attachment.do?sys_id=8e3302ae479ec710d4bc5b31516d438b
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (copyright page is a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#3a-in-space-companion-norms-of-2026
+    status: verified
+    facts:
+      - claim: Separate authorisation is needed for a planned re-entry, not for natural decay in which the object burns up.
+        locator: section II paras a and c, pp. 1-2
+        status: verified
+      - claim: IN-SPACe's Safety and Security Guidelines were still to be brought out on 23 July 2026.
+        locator: section II para n, p. 3
+        status: verified
+
+  - id: S-27
+    title: List of Features/Installations and their sensitive attributes with reference to the Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps
+    publisher: Department of Science and Technology (DST), Ministry of Science and Technology
+    identifier: none printed (DST central-documents record 11244)
+    version: original
+    published: "2021-02-15"
+    doc_status: current on the DST site; the PDF has no date of its own, the day comes from the DST record
+    url: https://www.dst.gov.in/static/uploads/2025/10/377573618229195cf17d8745e5f0042c.pdf
+    retrieved_on: 2026-12-19
+    terms: No reuse statement retrieved (DST site is a JavaScript application); cited briefly with attribution.
+    used_for: [india-layer]
+    notes: research/notes/phase1-sources/india-legal.md#5a-2-dst-list-of-sensitive-features
+    status: verified
+    facts:
+      - claim: Lists security, military, nuclear, space and other sites that must not be labelled in geospatial data and maps.
+        locator: items 1-51, pp. 1-6
         status: verified

@@ -7,7 +7,7 @@
 
 This page compares the controls in the [profile](../data/profile.yml) with NIST IR 8401, which applies the NIST Cybersecurity Framework (CSF) to the ground segment of a satellite system. It has a row for each of the 108 subcategories. 108 are scored and 0 are marked not applicable. A row may be marked that way only if the company has nothing it could apply to, never because a control is missing. The target is level 3 for every row, so a row below that is a gap.
 
-It contains no risk register, no plan for fixing anything and no view on Indian legal duties. Those come later.
+It contains no risk register and no plan for fixing anything. Those come later. [Indian legal duties](india-legal-duties.md) have their own page.
 
 ## Result
 

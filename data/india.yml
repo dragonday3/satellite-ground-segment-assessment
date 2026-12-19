@@ -1,0 +1,779 @@
+# Indian legal duties compared with the Acme Orbital profile. Fictional organisation.
+# Not legal advice and not a finding of compliance. Duties are in my own words. The official text decides.
+# The build works out the status of each duty (docs/methodology.md section 8) from the judgements here. No status is typed:
+#   not_applicable  a fact shows that the duty does not reach the company
+#   start           a later start date, with the readiness described in words
+#   readings        two readings of the official texts that lead to different results
+#   parts           the parts of the duty I checked. shown: yes, some or no
+meta:
+  date: 2026-12-19
+  label: Fictional organisation. Not legal advice. Not a finding of compliance.
+
+laws:
+  - id: certin
+    name: CERT-In Directions of 28 April 2022
+    short: CERT-In
+    sources: [S-10, S-11, S-12, S-13]
+    force: in force
+    dates:
+      - {date: 2022-06-27, what: "The Directions start 60 days after 28 April 2022. The text prints no calendar date, so this day is my calculation.", source: S-10}
+      - {date: 2022-09-25, what: "The Directions start for micro, small and medium enterprises. Both dates have passed, so I did not need to work out which group the company is in.", source: S-12}
+    about: >-
+      Directions under section 70B(6) of the Information Technology Act, 2000. They bind every company ("body corporate").
+      CERT-In's FAQ explains them but says it is not a legal document, so where the two differ I follow the Directions and show the FAQ reading.
+      Section 70B(7) sets the penalty for not following them: up to one year in prison, a fine of up to one crore rupees, or both (S-13).
+  - id: space
+    name: IN-SPACe norms (NGP) under the Indian Space Policy 2023
+    short: IN-SPACe
+    sources: [S-14, S-15, S-25, S-26]
+    force: in force
+    dates:
+      - {date: 2023-04-20, what: The Indian Space Policy 2023 is released., source: S-15}
+      - {date: 2024-05-03, what: "The norms, guidelines and procedures (NGP) are issued.", source: S-15}
+      - {date: 2026-06-25, what: "Companion norms on space situational awareness are released. Users of tracking services need no authorisation, but must use authorised providers unless an exemption applies. L-19 has the one for satellite operators.", source: S-25}
+      - {date: 2026-07-23, what: "Companion norms on planned re-entry are released. They still describe IN-SPACe's safety and security guidelines as something to come.", source: S-26}
+    about: >-
+      India has no space law that I could find (S-16). The policy and the NGP are not statutes. They bind the company through its IN-SPACe authorisation,
+      whose sample terms make the holder follow the NGP (S-15, Appendix I, clause 6.u). The real certificate may say more or less than the sample.
+  - id: geo
+    name: DST geospatial guidelines of 15 February 2021
+    short: DST
+    sources: [S-17, S-27]
+    force: in force
+    dates:
+      - {date: 2021-02-15, what: The guidelines are issued. They apply to images that are tied to positions on the ground., source: S-17}
+    about: >-
+      Guidelines of the Department of Science and Technology. They count positioned satellite images as geospatial data, and the NGP tells satellite operators to follow them (S-15, Chapter V, paragraph r).
+  - id: dpdp
+    name: Digital Personal Data Protection Act, 2023 and Rules, 2025
+    short: DPDP
+    sources: [S-20, S-21, S-22, S-23]
+    force: mostly from 13 May 2027
+    dates:
+      - {date: 2025-11-13, what: "The first provisions start: the definitions and those that set up the Data Protection Board.", source: S-21}
+      - {date: 2026-11-13, what: The consent manager provisions start., source: S-21}
+      - {date: 2027-05-13, what: "The duties of companies that hold personal data start, with the rights of people and the penalties.", source: S-23}
+    about: >-
+      The duties for companies start eighteen months after 13 November 2025. The Gazette gives the period, and a government press release gives the day as 13 May 2027 (S-23).
+      The order of 5 October 2026 (S.O. 5458(E)) changed the wording of sections 9(1) and 10(2)(c)(ii) only. It moved no date.
+      The company holds names, work email addresses, phone numbers and some billing addresses of customers (P-033), and data about its own staff (P-054).
+
+# Duties I read and left out. They have no link to security, data, records or running the satellites and the station, or nothing to compare yet.
+left_out:
+  - {what: "IN-SPACe's safety and security guidelines", where: "S-15, Chapter III, paragraph 8", why: "Holders must follow them once they are issued. They were still to come on 23 July 2026 (S-26, paragraph II.n), so there is no text to compare."}
+  - {what: "Ownership, control, criminal cases and stopping the activity", where: "S-15, Chapter III, paragraphs 4, 20 and 27", why: "Company matters. The profile says nothing about ownership or directors."}
+  - {what: "Notices within 24 hours about obligations under international law", where: "S-15, Appendix I, clauses 6.g and 6.m (pp. 81-82)", why: "Terms of the sample certificate about treaties. The profile says nothing on them. Dangerous incidents are in L-16."}
+  - {what: "Liability, insurance, launch and orbit filings", where: "S-15, Chapters VI, VIII and X", why: "Finance, launch and frequency planning, outside this assessment. I did not read Chapters VI and VIII in full."}
+  - {what: "Debris limits and disposal at the end of the mission", where: "S-15, Chapter III, paragraph 11 and Chapter XI, paragraph 3", why: "Spacecraft design and flight safety. Close-approach checks are included because they are daily operations."}
+  - {what: "Planned re-entry", where: "S-26, section II", why: "Only for a controlled re-entry. The satellites have no propulsion (P-011) and the profile mentions no such plan."}
+  - {what: "Records about satellites served for others, and supplying data only to their operators", where: "S-15, Chapter IX, paragraphs j and n (first sentence)", why: "Written for stations that serve other operators. The profile shows the station working only with the company's own satellites."}
+  - {what: "Accuracy of personal data", where: "S-20, section 8(3)", why: "Not in force yet, and only for data used in decisions about a person or passed to another company. No fact touches it."}
+
+duties:
+  - id: L-01
+    law: certin
+    title: Synchronise all clocks to an accepted time source
+    duty: >-
+      Set the clocks of all computer systems from the time servers of NIC or NPL, or from servers traceable to them.
+      A company with systems in several regions may use another accurate source, if it does not drift from NIC and NPL time.
+    where: Direction (i), p. 2; FAQ Q 41 and Q 42, pp. 13-14
+    sources: [S-10, S-11]
+    checked: 2026-12-19
+    parts:
+      - {what: Clocks are set from a shared source, shown: some, for: [P-133], against: [], note: "Cloud systems use the cloud provider's time service and the station uses a satellite-navigation clock (P-133). The profile says nothing about laptops and workstations."}
+      - {what: "The source is NIC or NPL, or is shown to agree with them", shown: "no", for: [], against: [P-134], note: "Nobody compares the station's time with the cloud's (P-134), and no fact compares either with NIC or NPL."}
+    notes: >-
+      The FAQ lets cloud customers keep the cloud's own time service. The Directions ask for traceable servers.
+      This does not change the result: under both readings the station clock is unchecked, so the duty is partly evidenced.
+    csf: [PR.PT-1, DE.AE-3]
+    threats: [T-016]
+
+  - id: L-02
+    law: certin
+    title: Report listed cyber incidents within 6 hours
+    duty: >-
+      Report every incident of a type listed in Annexure I to CERT-In within 6 hours of noticing it or being told about it.
+      The first report may be incomplete. The duty cannot be passed to a supplier.
+    where: Direction (ii), p. 2; Annexure I, pp. 5-6; FAQ Q 13 (p. 6), Q 24 (p. 9), Q 30 (p. 11)
+    sources: [S-10, S-11]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 6, limit: 6 hours, event: A listed cyber incident is noticed or reported to the company, tell: CERT-In}
+    parts:
+      - {what: Listed incidents so far were reported in time, shown: some, for: [P-149, P-150], against: [], note: "The company has recorded three incidents (P-149). Both email account incidents were reported within 6 hours, and the laptop theft was not reported (P-150). Annexure I does not name the theft of a device. It does name data breaches. Laptop disks are encrypted (P-094), but no fact says whether anyone decided if data was exposed."}
+      - {what: The procedure has the form and the time limit, shown: "yes", for: [P-152], against: [], note: "The runbook includes the report form and the 6-hour limit (P-152)."}
+      - {what: The procedure covers every system where a listed incident can happen, shown: "no", for: [], against: [P-151], note: "The runbook has no steps for the ground station or a satellite (P-151). Annexure I includes attacks on operational technology and on wireless networks."}
+      - {what: A report can go out at any hour, shown: "no", for: [], against: [P-038, P-128], note: "Security alerts wait until the next working day (P-128) and the one person who handles them has no deputy (P-038). The 6 hours start when the incident is noticed, so a late look at an alert delays the report."}
+    notes: >-
+      The FAQ ties the 6 hours to listed incidents that are also severe, large-scale, a data breach or leak, or a danger to people (Q 30). The Directions have no such limit.
+      I use the Directions. The result is the same under both, because the missing parts do not depend on how severe an incident is.
+    csf: [RS.CO-2, RS.AN-1, RS.AN-4, DE.DP-2, DE.DP-4]
+    threats: [T-011, T-013, T-017, T-021, T-022, T-023]
+
+  - id: L-03
+    law: certin
+    title: Act or give information when CERT-In orders it
+    duty: >-
+      Take action, or give CERT-In information or help, when it orders this to respond to an incident or to protect against one, in the format and by the time the order sets.
+    where: Direction (iii), p. 3
+    sources: [S-10]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 0, limit: set by the order, event: CERT-In orders action or information, tell: CERT-In}
+    parts:
+      - {what: The information it may ask for exists, shown: some, for: [P-122], against: [P-123, P-124], note: "Cloud and sign-in logs are kept for 400 days (P-122). Station logs are overwritten after about 30 days (P-123) and the modems keep none (P-124)."}
+      - {what: Someone can answer an urgent order, shown: some, for: [P-152], against: [P-038, P-156], note: "A contact person is registered (P-152). The role has no deputy (P-038), and the company has no forensic skills or outside firm to call on (P-156)."}
+    notes: The profile does not mention an order so far. I checked only whether the company could answer one.
+    csf: [RS.CO-3, RS.CO-4, RS.AN-3]
+    threats: [T-011, T-013, T-017]
+
+  - id: L-04
+    law: certin
+    title: Name a point of contact for CERT-In
+    duty: Name a point of contact, send the details to CERT-In in the set format and keep them up to date.
+    where: Direction (iii), p. 3; Annexure II, p. 7
+    sources: [S-10]
+    checked: 2026-12-19
+    parts:
+      - {what: A contact is named and sent to CERT-In, shown: "yes", for: [P-152], against: [], note: The IT and Security Lead is registered as the company's point of contact (P-152).}
+      - {what: The details are kept up to date, shown: "yes", for: [P-152], against: [], note: The details are checked every year (P-152).}
+    notes: No deputy is named for the role (P-038). The Directions do not ask for one.
+    csf: [ID.AM-6, RS.CO-1]
+    threats: []
+
+  - id: L-05
+    law: certin
+    title: Keep logs of all systems for 180 days
+    duty: >-
+      Switch on logs for all computer systems, keep them securely for a rolling 180 days, and give them to CERT-In with an incident report or when ordered.
+    where: Direction (iv), p. 3; FAQ Q 37, p. 12
+    sources: [S-10, S-11]
+    checked: 2026-12-19
+    keep: 180 days
+    parts:
+      - {what: Cloud and sign-in logs, shown: "yes", for: [P-122], against: [], note: "Kept for 400 days in a store where nobody can edit them (P-122)."}
+      - {what: Logs of the code hosting and customer record services, shown: some, for: [P-125], against: [], note: "Both suppliers keep sign-in and change logs for 180 days (P-125). No fact says how the logs are protected."}
+      - {what: Ground station logs, shown: "no", for: [], against: [P-123, P-124], note: "Overwritten after about 30 days (P-123). The modems keep no logs at all (P-124)."}
+      - {what: "Logs of laptops, workstations and the rented station", shown: "no", for: [], against: [], note: "No fact says that these are kept for 180 days. The rented station gives access logs on request (P-163), which does not say how long it keeps them."}
+      - {what: "Logs of email, documents and the office network", shown: "no", for: [], against: [], note: "No fact mentions them. The FAQ names mail and firewall logs as examples."}
+      - {what: Logs go to CERT-In with an incident report, shown: "no", for: [], against: [], note: No fact says that logs were sent with the two reports (P-150) or that the runbook asks for it.}
+    csf: [PR.PT-1, DE.AE-3, DE.CM-1]
+    threats: [T-011, T-013, T-017]
+
+  - id: L-06
+    law: certin
+    title: Keep the logs in India
+    duty: Keep the logs of the 180 days within the Indian jurisdiction.
+    where: Direction (iv), p. 3; FAQ Q 35 and Q 36, p. 12; FAQ note, p. 2
+    sources: [S-10, S-11]
+    checked: 2026-12-19
+    parts:
+      - {what: "Cloud, sign-in and station logs are in India", shown: "yes", for: [P-024, P-122, P-123], against: [], note: "Cloud and sign-in logs go to a store in India (P-122). The station's computers keep their logs locally (P-123), and the station is in Gujarat (P-024)."}
+      - {what: "Logs kept by suppliers are in India or, under the FAQ reading, can be produced in reasonable time", shown: some, for: [P-125, P-163], against: [], note: "The company can look at the code hosting and customer record logs (P-125), and the rented station in Europe must give access logs on request (P-163). No fact says where any of these logs are. No fact mentions logs of email and documents."}
+    notes: >-
+      Two official readings. The Directions say that the logs must be kept within India. FAQ Q 35 says that they may be outside India if the company can produce them to CERT-In in reasonable time.
+      The FAQ calls itself not a legal document and says that it changes no part of the Act or the CERT-In Rules, and its next answer (Q 36) again speaks of keeping logs in Indian jurisdiction.
+      The result is the same here. Under the Directions, the place of the supplier logs is not shown. Under Q 35, nothing shows that the email and document logs could be produced. So the duty is partly evidenced, not unclear.
+      The safe reading is to keep the logs in India. This row is only about where logs are. How long they are kept is L-05.
+    csf: [PR.PT-1, ID.SC-3]
+    threats: []
+
+  - id: L-07
+    law: certin
+    title: Keep customer registers for five years (hosting and VPN providers)
+    duty: Register customers and keep their details, such as names, periods of use and IP addresses, for at least five years after they leave.
+    where: Direction (v), p. 3; FAQ Q 34, p. 12
+    sources: [S-10, S-11]
+    checked: 2026-12-19
+    not_applicable: >-
+      The duty is for data centres and for providers of virtual servers, cloud services and VPN services. The company earns its income from imagery (P-002)
+      and is itself a customer of a cloud provider (P-031). Its VPN is for its own staff and one support supplier (P-070, P-071), and the FAQ says company VPNs are not meant.
+    csf: []
+    threats: []
+
+  - id: L-08
+    law: certin
+    title: Keep identity and transaction records (virtual asset providers)
+    duty: Keep customer identity records and records of financial transactions for five years.
+    where: Direction (vi), p. 4
+    sources: [S-10]
+    checked: 2026-12-19
+    not_applicable: >-
+      The duty is for virtual asset service providers, exchanges and custodian wallets. All of the company's income comes from imagery subscriptions and image orders (P-002).
+    csf: []
+    threats: []
+
+  - id: L-09
+    law: space
+    title: Hold authorisation for the satellites
+    duty: Have IN-SPACe authorisation to set up and operate every satellite the company owns.
+    where: NGP Chapter III, paragraph 1 (p. 11) and Chapter V, paragraph a (p. 31); Space Policy section 5, item 1.a (p. 7)
+    sources: [S-14, S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: All three satellites are authorised, shown: "yes", for: [P-172], against: [], note: The company holds authorisation to operate its three satellites (P-172).}
+    notes: Whether the authorisation of AO-1 still covers its extra years in orbit is a separate duty, L-10.
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-10
+    law: space
+    title: Extend the authorisation before a satellite outlives its planned life
+    duty: >-
+      An authorisation lasts until the end of the satellite's declared operational life. To go on after that, ask IN-SPACe for an extension, with the state of the satellite,
+      no later than 6 months before the end of the planned life.
+    where: NGP Chapter III, paragraph 19 (p. 13); Chapter V, paragraph q (p. 34); Chapter XI, paragraph 5 (p. 66)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 90000, limit: 6 months before the planned end of life, event: A satellite is to be used beyond its planned life, tell: IN-SPACe}
+    parts:
+      - {what: A current authorisation is held, shown: "yes", for: [P-172], against: [], note: The company holds authorisation for all three satellites (P-172).}
+      - {what: An extension was asked for before AO-1 passed its planned life, shown: "no", for: [], against: [P-010], note: AO-1 is past its two-year design life and still sells images (P-010). No fact mentions a request for an extension or the life declared to IN-SPACe.}
+      - {what: End dates are tracked, shown: "yes", for: [P-043], against: [], note: Renewal dates of authorisations are in a calendar that is checked every month (P-043).}
+    notes: >-
+      Chapter III counts from the declared operational life and Chapter XI from the "planned/design mission life". AO-1 is past its design life, so under Chapter XI a request was due.
+      Under Chapter III it depends on the life declared, which the profile does not give. The first step is to read the certificate.
+      The sample certificate asks for the request 12 months before the end (Appendix I, clause 6.b, p. 79), not 6. This does not change the result here.
+    csf: [ID.GV-3]
+    threats: [T-025]
+
+  - id: L-11
+    law: space
+    title: Hold authorisation for the ground station and mission control
+    duty: Have IN-SPACe authorisation to operate a satellite control centre, a station for telemetry and commands, a mission control centre and a station that receives image data.
+    where: NGP Chapter V, paragraph k (p. 33) and Chapter IX, paragraph a (p. 54); Space Policy section 5, items 1.e and 1.f (p. 7)
+    sources: [S-14, S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: The ground station is authorised, shown: "yes", for: [P-172], against: [], note: "The authorisation covers the company's own station (P-172). The norms list command stations and image reception stations separately. I read the fact as covering both, because it names the station without a limit."}
+      - {what: Mission control is authorised, shown: "yes", for: [P-172], against: [], note: The authorisation covers the mission control centre (P-172).}
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-12
+    law: space
+    title: Send commands from abroad only with permission
+    duty: >-
+      Keep command stations and mission control in India as a rule. A station outside India may be used for commands and telemetry if IN-SPACe permits it. The company has to show a significant technical or business advantage and no threat to national security or foreign relations. At least one mission control centre must be in India.
+    where: NGP Chapter V, paragraph g (pp. 32-33)
+    sources: [S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: Mission control is in India, shown: "yes", for: [P-031], against: [], note: Mission control runs in a cloud region in India (P-031).}
+      - {what: IN-SPACe permits commands through the backup station in Europe, shown: some, for: [P-173], against: [], note: "The authorisation papers name the station for all three satellites and the data it receives (P-173). No fact says that they also cover sending commands, which the company practises there every month (P-143)."}
+    notes: To settle it, check whether the papers mention commands as well as received data.
+    csf: [ID.GV-3, ID.SC-3]
+    threats: [T-042]
+
+  - id: L-13
+    law: space
+    title: Get approval for every station that receives image data
+    duty: A station that receives image data may be outside India. Adding one or moving one needs IN-SPACe approval, and IN-SPACe may ask for details of a foreign one.
+    where: NGP Chapter V, paragraphs l and m (p. 33)
+    sources: [S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: The backup station in Europe is approved for image data, shown: "yes", for: [P-173], against: [], note: The authorisation papers name the station for all three satellites and the data it receives (P-173).}
+      - {what: The company's own station is approved for image data, shown: "yes", for: [P-172], against: [], note: "The company's own station is authorised (P-172). I read this as covering image reception too, as in L-11."}
+    csf: [ID.GV-3, ID.AM-4]
+    threats: []
+
+  - id: L-14
+    law: space
+    title: Get approval before changing the station
+    duty: Get IN-SPACe approval before moving the ground station or mission control, and a new or amended authorisation before a change that affects what the station can do, such as another antenna, frequency, power or modem system.
+    where: NGP Chapter V, paragraph j (p. 33) and Chapter IX, paragraphs h and i (p. 55)
+    sources: [S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: Station changes are checked against the authorisation first, shown: "no", for: [], against: [P-103, P-104], note: "Changes to the antennas, modems and control server need no approval inside the company (P-104) and are written in a logbook afterwards (P-103). No step in this asks whether IN-SPACe has to agree."}
+    notes: The profile does not mention a change that needed approval. The gap is that no step would catch one.
+    csf: [PR.IP-1, PR.IP-3, ID.GV-3]
+    threats: [T-032]
+
+  - id: L-15
+    law: space
+    title: Tell IN-SPACe about anything that affects the authorisation
+    duty: Tell IN-SPACe in writing within 30 days about an event that could affect the authorisation, or a change in the conditions under which it was given.
+    where: NGP Chapter III, paragraph 23 (p. 14)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 720, limit: 30 days, event: Something could affect the authorisation or its conditions, tell: IN-SPACe}
+    parts:
+      - {what: Someone looks for such events and reports them, shown: "no", for: [], against: [P-044], note: "The company has no list of the rules on security, privacy and logs that apply to it (P-044). The calendar of renewal dates (P-043) shows when an authorisation ends, not what could affect it earlier."}
+    notes: The sample certificate has the same 30 days for events that change the nature of the authorised activity (Appendix I, clause 7.c, p. 86).
+    csf: [ID.GV-3, RS.CO-2]
+    threats: []
+
+  - id: L-16
+    law: space
+    title: Report dangerous satellite incidents within 24 hours
+    duty: >-
+      If an accident, fault or other incident with a satellite threatens national security, public order, people, property or the environment of India, act at once to limit it,
+      tell IN-SPACe within 24 hours of it happening, and send details of the measures within 7 working days.
+    where: NGP Chapter III, paragraph 24 (p. 14); sample certificate, clause 7 (pp. 85-86)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 24, limit: 24 hours from the incident itself, event: "A satellite incident threatens security, people, property or the environment", tell: IN-SPACe}
+      - {hours: 168, limit: 7 working days, event: "A dangerous satellite incident: details of the measures taken", tell: IN-SPACe}
+    parts:
+      - {what: The company can act at once, shown: some, for: [P-129, P-143], against: [P-151], note: "Values out of range page a controller at any hour (P-129), and commanding can move to the backup station (P-143). The procedures do not consider deliberate action (P-151)."}
+      - {what: IN-SPACe is told within 24 hours, shown: "no", for: [], against: [P-158], note: "The CEO speaks to regulators during an incident (P-157), but no fact shows a notice to IN-SPACe or a time limit. No messages to regulators are prepared (P-158)."}
+      - {what: Details follow within 7 working days, shown: "no", for: [], against: [P-155], note: "The company's own review has a limit of 10 working days (P-155), which is later than the NGP allows."}
+    notes: >-
+      The 24 hours run from the incident, not from the moment somebody notices it as in L-02. About half of the passes run without a controller in the room, who is paged if one fails (P-007), so part of the time can be gone before anyone knows.
+      The sample certificate also counts threats to other objects in space and events that make India liable (clause 7.a). It says 7 days where the NGP says 7 working days. Both are shorter than the company's 10.
+    csf: [RS.CO-2, RS.RP-1, RS.AN-4]
+    threats: [T-001, T-002, T-003, T-007, T-025, T-027]
+
+  - id: L-17
+    law: space
+    title: Report loss of control or unusual operation within 24 hours
+    duty: Tell IN-SPACe in writing within 24 hours about anything that prevents control of a satellite or changes its normal operation.
+    where: NGP Chapter III, paragraph 26 (p. 15)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 24, limit: 24 hours, event: A satellite cannot be controlled or leaves normal operation, tell: IN-SPACe}
+    parts:
+      - {what: IN-SPACe is told within 24 hours, shown: "no", for: [], against: [P-158], note: "Faults page a controller at any hour (P-129), so the company would know. No fact shows that it would tell IN-SPACe. The CEO is the only person who speaks to regulators during an incident (P-157), and no messages are prepared (P-158)."}
+    notes: This reaches further than L-16. A satellite in safe mode may already count, even if nobody is in danger.
+    csf: [RS.CO-2, RS.CO-4]
+    threats: [T-001, T-002, T-003, T-007, T-008, T-025, T-026, T-028, T-029]
+
+  - id: L-18
+    law: space
+    title: Send regular reports on registered satellites
+    duty: >-
+      Once a satellite is approved for the national registry: report orbit, control, configuration changes and achievements every 6 months, share its position data at least every 3 days,
+      and report events such as a critical failure, loss of control or the end of the mission at once.
+    where: NGP Chapter XI, paragraph 4.2 (pp. 64-66)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 0, limit: at once, event: "A registered satellite has a critical failure, is out of control or ends its mission", tell: IN-SPACe}
+      - {hours: 72, limit: every 3 days, event: "A satellite is in the national registry: position data", tell: IN-SPACe}
+      - {hours: 4380, limit: every 6 months, event: "A satellite is in the national registry: status report", tell: IN-SPACe}
+    parts:
+      - {what: Position data is shared every 3 days, shown: "no", for: [], against: [], note: No fact mentions it.}
+      - {what: A status report goes out every 6 months, shown: "no", for: [], against: [], note: No fact mentions it.}
+      - {what: Serious events are reported at once, shown: "no", for: [], against: [P-158], note: "No fact shows such a report, and no messages to regulators are prepared (P-158)."}
+    notes: >-
+      The profile does not say whether the satellites are in the national registry. The NGP says that satellites owned by Indian companies are normally considered for it (Chapter V, paragraph a), so I treat the duty as reaching the company.
+    csf: [ID.GV-3, RS.CO-3]
+    threats: [T-025, T-027]
+
+  - id: L-19
+    law: space
+    title: Check for close approaches and share critical ones
+    duty: >-
+      Assess close approaches to other objects regularly and have written procedures for it. Report critical ones to IN-SPACe at once, tell IN-SPACe and the ISRO unit IS4OM within 7 days how each was resolved, and name a contact who can be reached at any hour.
+    where: NGP Chapter XI, paragraph 3.D (pp. 63-64), paragraph 4.2.ii.c (p. 65) and paragraph 6.A, items 5, 7, 8 and 10 (pp. 67-68)
+    sources: [S-15, S-25]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 0, limit: at once, event: A critical close approach to another object, tell: IN-SPACe}
+      - {hours: 168, limit: 7 days, event: "A close approach was resolved", tell: IN-SPACe and IS4OM}
+    parts:
+      - {what: Close approaches are checked regularly, shown: "yes", for: [P-135], against: [], note: Controllers check warnings for all three satellites every day and log the result (P-135).}
+      - {what: A procedure is written, shown: "no", for: [], against: [], note: No fact mentions a written procedure.}
+      - {what: Critical warnings go to IN-SPACe, shown: "no", for: [], against: [], note: No fact mentions it.}
+      - {what: The outcome is reported within 7 days, shown: "no", for: [], against: [], note: No fact mentions it. Results are logged inside the company (P-135).}
+      - {what: A contact can be reached at any hour, shown: some, for: [P-005, P-006], against: [], note: "A controller is in the operations room or on call at all times (P-005, P-006). No fact says that IN-SPACe or other operators have the contact."}
+    notes: >-
+      Paragraph 3 calls its guidelines recommended, but IN-SPACe judges a registration against them. Paragraph 6 says what an applicant for registration shall do. As in L-18, the profile does not say whether the satellites are registered.
+      The satellites have no propulsion (P-011), so they cannot dodge. The NGP asks for manoeuvring only if the largest face is over 0.1 square metres, and the profile gives no face area.
+      The company uses a public warning service (P-135). Under the 2026 norms, authorised satellite operators may use any provider, Indian or not, for basic services such as collision avoidance analysis (S-25, section C.III, paragraph c(i), p. 25).
+      Where there is a contract with the provider, it must limit the use to safe operation. No fact mentions a contract.
+    csf: [RS.CO-4, RS.AN-1]
+    threats: [T-027]
+
+  - id: L-20
+    law: space
+    title: Follow recognised practice for encryption and cyber security
+    duty: >-
+      Where no specific standard is set, follow practices that the industry recognises worldwide, including encryption and cyber security. The registration guidelines recommend
+      security designed into the satellite, including encryption, so that nobody else can command it.
+    where: NGP Chapter III, paragraph 9 (p. 12) and Chapter XI, paragraph 3.B.v (p. 63)
+    sources: [S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: Nobody else can command a satellite, shown: some, for: [P-016, P-065, P-084], against: [P-014, P-082, P-083], note: "Every command carries an authentication code and a counter (P-016), and it gets the code before it leaves mission control (P-084). Dangerous commands need a second person (P-065). The command key of AO-1 cannot be changed in orbit (P-083), no procedure says when to change the others (P-082), and AO-1 checks new software with a checksum only (P-014)."}
+      - {what: Radio links are encrypted, shown: some, for: [P-017], against: [P-020], note: "The main links of AO-2 and AO-3 are encrypted (P-017). Those of AO-1 are not and cannot be (P-020)."}
+      - {what: The ground systems follow recognised practice, shown: some, for: [P-063, P-093], against: [P-069, P-086, P-116], note: "The cloud is well protected (P-063, P-093). The station has a shared administrator account (P-069), one undivided network (P-086) and has never had a security test (P-116)."}
+    notes: >-
+      The NGP names no standard. I use NIST IR 8401 as the yardstick, which is my choice. The [controls assessment](controls-assessment.md) has the detail.
+    csf: [PR.DS-1, PR.DS-2, PR.AC-1, PR.AC-5, PR.PT-4, DE.CM-8]
+    threats: [T-007, T-009, T-010, T-011, T-013]
+
+  - id: L-21
+    law: space
+    title: Secure the data between the station and mission control
+    duty: >-
+      Protect satellite data on its way from the ground station to mission control and from the receiving station to the satellite operator. Meet the security conditions for mission control,
+      including radio monitoring and lawful interception, as far as the Department of Telecommunications (DoT) and other departments need them.
+    where: NGP Chapter IX, paragraph m (p. 56)
+    sources: [S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: Data is protected on its way, shown: "yes", for: [P-070, P-084, P-085, P-093], against: [], note: "All connections to the cloud systems are encrypted (P-093), the station can be reached only through the company VPN (P-070, P-085), and commands are authenticated before they leave mission control (P-084)."}
+      - {what: Radio signals are monitored and other conditions of the departments are met, shown: "no", for: [], against: [P-023], note: The station has nothing that watches the radio spectrum (P-023). No fact says whether a department has set conditions.}
+    notes: >-
+      The duty is about data on its way. Images and telemetry from AO-1 can be read while they are stored at both stations and with the rented station's provider (P-019). That counts under L-20, not here.
+    csf: [PR.DS-2, PR.PT-4, DE.CM-1]
+    threats: [T-008, T-010]
+
+  - id: L-22
+    law: space
+    title: Give the government data, records and access on demand
+    duty: >-
+      Hand over data sent or received by the stations without delay when IN-SPACe or the government demands it for national security, and give IN-SPACe information and access to premises when it asks with notice.
+    where: NGP Chapter III, paragraph 28 (p. 16); Chapter V, paragraph h (p. 33); Chapter IX, paragraph n (p. 56)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 0, limit: without undue delay, event: IN-SPACe or the government demands data or access, tell: IN-SPACe or the department that asks}
+    parts:
+      - {what: The data and records exist, shown: some, for: [P-031, P-122, P-130, P-136], against: [P-123, P-124], note: "The imagery archive is in India (P-031) and backed up (P-136). Mission control records every command (P-130), and cloud logs are kept for 400 days (P-122). Station logs are overwritten after about 30 days (P-123), the modems keep none (P-124), and the rented station deletes its copies after 7 days (P-030)."}
+      - {what: Someone knows how to answer a demand, shown: "no", for: [], against: [], note: "No fact shows a person or a procedure for this. The CEO speaks to regulators during an incident (P-157), which is a different case."}
+    csf: [RS.CO-3, RS.CO-4, ID.AM-3]
+    threats: []
+
+  - id: L-23
+    law: space
+    title: Stop operating at once when directed
+    duty: Be able to stop the operation of a satellite or the transmissions of a station without delay when IN-SPACe directs it, and do so.
+    where: NGP Chapter IX, paragraph l (pp. 55-56)
+    sources: [S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 0, limit: without delay, event: IN-SPACe directs the company to stop, tell: "nobody, the transmission has to stop"}
+    parts:
+      - {what: The company can switch transmissions off, shown: "yes", for: [P-065], against: [], note: "Switching off a transmitter is one of the dangerous commands, which a second controller must approve (P-065)."}
+      - {what: This works at any hour, shown: some, for: [P-006, P-066], against: [], note: "A controller is on call outside working hours (P-006). At night a second controller has to be phoned (P-066), and a command needs a satellite pass."}
+      - {what: Someone knows what to do with such a direction, shown: "no", for: [], against: [], note: No fact mentions a direction from IN-SPACe or who would act on it.}
+    csf: [RS.CO-1, RS.RP-1, RS.MI-1]
+    threats: []
+
+  - id: L-24
+    law: space
+    title: Hold radio licences and cause no harmful interference
+    duty: Hold the licences other departments require for the station, and make sure that it does not disturb other satellites.
+    where: NGP Chapter III, paragraph 10 (p. 12) and Chapter IX, paragraphs b and k (pp. 54-55)
+    sources: [S-15]
+    checked: 2026-12-19
+    parts:
+      - {what: The licences are held, shown: "yes", for: [P-172], against: [], note: The company holds the radio licences it needs (P-172).}
+      - {what: The station's own signals are checked, shown: "no", for: [], against: [P-023], note: "The station has nothing that watches the spectrum (P-023). The radio chain is serviced every year (P-114), but no fact says that the service measures what the station transmits."}
+    csf: [ID.GV-3, PR.PT-4]
+    threats: []
+
+  - id: L-25
+    law: space
+    title: Encrypt cameras of 30 cm resolution on board
+    duty: A payload that can take images with a ground sampling distance of 30 cm needs a security mechanism, such as encryption on board, against reception by others.
+    where: NGP Chapter V, paragraph e (p. 32)
+    sources: [S-15]
+    checked: 2026-12-19
+    not_applicable: The sharpest images of the fleet have a ground sampling distance of 3 m, and AO-1 takes images at 5 m (P-009). That is ten times coarser than the threshold or more.
+    csf: []
+    threats: []
+
+  - id: L-26
+    law: space
+    title: Get authorisation to sell high-resolution data
+    duty: Supplying image data of Indian territory with a ground sampling distance of 30 cm or finer needs IN-SPACe authorisation, whether it is sold or free.
+    where: NGP Chapter VII, part I, paragraphs a to c (p. 41); Space Policy section 5, item 20 (p. 9)
+    sources: [S-14, S-15]
+    checked: 2026-12-19
+    not_applicable: The company's images have a ground sampling distance of 3 m and 5 m (P-009). L-27 covers the rule for coarser data.
+    csf: []
+    threats: []
+
+  - id: L-27
+    law: space
+    title: Register before selling images, and report every sale
+    duty: >-
+      Sell image data of Indian territory coarser than 30 cm only through a data disseminator registered with IN-SPACe. An operator that sells products made from its own data must register too.
+      A registered disseminator reports every commercial transaction, each quarter, within one month of its end.
+    where: "NGP Chapter VII, part II, paragraphs a, e and l (pp. 45-47); form IN:APP:05.02, undertaking I (p. 124); Space Policy section 5, item 20 (p. 9)"
+    sources: [S-14, S-15]
+    checked: 2026-12-19
+    clocks:
+      - {hours: 730, limit: one month after each quarter, event: Images of Indian territory were sold, tell: IN-SPACe}
+    parts:
+      - {what: The company is registered, shown: "no", for: [], against: [P-174], note: "It applied in October 2026 and has no decision yet. It already sells imagery (P-174)."}
+      - {what: Sales are reported to IN-SPACe, shown: "no", for: [], against: [], note: No fact mentions a report.}
+    notes: >-
+      An application is not a registration, so I do not count it as a part that is done. The NGP says that selling without registration is non-compliance with the Space Policy. Whether that is so for a real company is for IN-SPACe to decide, not for me.
+      The duty covers images of Indian territory only. The profile does not say what the images show, but 58 of the 62 customers are in India (P-003).
+      The Space Policy asks only for "intimation" (telling IN-SPACe) for coarser data, and the NGP adds registration. No fact shows either, so the result is the same.
+    open: How the Remote Sensing Data Policy of 2011 relates to this duty. I found no official copy of that policy (S-19).
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-28
+    law: geo
+    title: Keep very accurate data in India
+    duty: Geospatial data that is more accurate than 1 m horizontally or 3 m vertically may be made or owned only by Indian entities, and must be stored and processed in India.
+    where: Paragraphs 8.iv(a), 8.vii and 8.ix, pp. 3-4
+    sources: [S-17]
+    checked: 2026-12-19
+    not_applicable: >-
+      The company's products are located on the ground to within about 12 m (P-009), which is coarser than the 1 m limit. They are images, and no fact mentions height data.
+    csf: []
+    threats: []
+
+  - id: L-29
+    law: geo
+    title: Do not label sensitive sites, and certify it
+    duty: >-
+      Do not label the sites on the DST list, such as military, nuclear and space sites, in maps or geospatial data, and attach no attributes to them in images tied to positions. Certify yourself that you follow the guidelines.
+    where: "Paragraphs 8.ii(1) and 8.iii, p. 3; DST list, items 1-51; NGP Chapter V, paragraph r (p. 34)"
+    sources: [S-15, S-17, S-27]
+    checked: 2026-12-19
+    parts:
+      - {what: Products are checked against the list, shown: "no", for: [], against: [], note: No fact mentions the list or such a check.}
+      - {what: The company certifies that it follows the guidelines, shown: "no", for: [], against: [], note: No fact mentions a self-certification.}
+    notes: >-
+      The guidelines cover positions in India only (paragraph 7(a), p. 2). The list restricts labels and attributes, not taking or selling an image of an area. The profile does not say whether products carry labels. If they carry none, this is quick to settle.
+    csf: [ID.GV-3, PR.DS-5]
+    threats: []
+
+  - id: L-30
+    law: dpdp
+    title: Register as a consent manager
+    duty: A consent manager, which gives and withdraws consent on behalf of people across many companies, must register with the Data Protection Board and meet set conditions.
+    where: Act section 6(9); Rule 4 and First Schedule, pp. 25 and 32-34
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    not_applicable: >-
+      In force since 13 November 2026, but only for companies that offer this service. Acme Orbital's income comes from imagery subscriptions and image orders (P-002).
+    csf: []
+    threats: []
+
+  - id: L-31
+    law: dpdp
+    title: Have consent or another lawful ground
+    duty: >-
+      Use personal data only with consent or for one of the uses the Act lists, such as a purpose for which the person gave the data freely, or employment. Where consent is the ground, be able to prove it and make withdrawing as easy as giving.
+    where: Act sections 4, 6(1)-(8), 6(10) and 7, pp. 4-7
+    sources: [S-20, S-21]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-175]
+    against: [P-177]
+    readiness: >-
+      The portal notice says why data is collected (P-175). No fact says which ground the company relies on for customers or for staff, or that it keeps a record of consent.
+      Nobody has written down whether an image or an order could count as personal data (P-177). Each kind of data needs a ground before the start date.
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-32
+    law: dpdp
+    title: Give a clear notice
+    duty: >-
+      Give people a separate, plain notice that lists the data and the purposes, and says how to withdraw consent, use their rights and complain to the Board. Offer it in English or a language of the Eighth Schedule.
+      People who consented before the start date must get a notice as soon as reasonably practicable.
+    where: Act section 5, pp. 4-5; Rule 3, pp. 24-25
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-175]
+    against: []
+    readiness: >-
+      A notice exists and says what is collected and why (P-175). It was written in 2024, before the Rules, and has not been reviewed. No fact shows the link for withdrawing consent, the rights, the complaint route or the choice of language.
+      The holders of the existing accounts (P-033) may need the new notice too.
+    csf: [ID.GV-3, RS.CO-3]
+    threats: []
+
+  - id: L-33
+    law: dpdp
+    title: Have contracts with suppliers that handle personal data
+    duty: Use suppliers that handle personal data only under a valid contract that makes them take security safeguards. The company stays responsible for what they do.
+    where: Act section 8(1) and (2), p. 7; Rule 6(1)(f), p. 26
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-160, P-161, P-165]
+    against: [P-162]
+    readiness: >-
+      Every supplier has a contract with a date (P-160), and new or renewed ones need a security form first (P-161). The cloud provider that hosts the portal and the supplier of the customer and billing records have not completed the form (P-162).
+      The independent audit report of the cloud provider is read every year (P-165). No fact says the same for the supplier of the records.
+      No fact says what these contracts ask for on security.
+    csf: [ID.SC-3, ID.SC-4]
+    threats: [T-017, T-021]
+
+  - id: L-34
+    law: dpdp
+    title: Protect personal data with reasonable safeguards
+    duty: >-
+      Take reasonable security safeguards. The Rules set a minimum: protection such as encryption, access control, logs and review of access, backups, one year of logs, contract terms, and measures that make sure all this is followed.
+    where: Act section 8(4) and (5), p. 7; Rule 6(1)(a)-(g), p. 26
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-063, P-076, P-093, P-117, P-122, P-136]
+    against: [P-074, P-075, P-098, P-125, P-128, P-140]
+    readiness: >-
+      Much is in place. Cloud storage and connections are encrypted (P-093), staff use a second factor (P-063), only six people can open customer and billing records (P-076), the portal is tested every year (P-117) and backed up (P-136), and cloud logs last 400 days (P-122).
+      Open points are customers without a second factor (P-074), API keys that never expire (P-075), no check of outgoing data (P-098), security alerts that wait until the next working day (P-128), customer record logs kept for 180 days instead of a year (P-125) and supplier backups that nobody has tested (P-140).
+    csf: [PR.DS-1, PR.DS-2, PR.DS-5, PR.AC-4, PR.AC-7, PR.PT-1, PR.IP-4]
+    threats: [T-017, T-018, T-019, T-021, T-022]
+
+  - id: L-35
+    law: dpdp
+    title: Tell people and the Board about a personal data breach
+    duty: >-
+      Tell each affected person and the Data Protection Board about every personal data breach without delay. Send the Board the details within 72 hours of becoming aware, or later if it agrees.
+    where: Act section 8(6), p. 7; Rule 7, p. 26
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    clocks:
+      - {hours: 0, limit: without delay, event: A personal data breach is noticed, tell: the Data Protection Board and each affected person}
+      - {hours: 72, limit: 72 hours, event: "A personal data breach: details", tell: the Data Protection Board}
+    for: [P-148]
+    against: [P-128, P-153, P-158]
+    readiness: >-
+      The incident runbook covers the cloud, the portal and email (P-148). It does not say when or how to tell customers or the people concerned (P-153), and no messages are prepared (P-158). Alerts wait until the next working day (P-128).
+      This comes on top of the 6 hours for CERT-In (L-02). The two reports go to different bodies and have different contents.
+    csf: [RS.CO-2, RS.CO-3, RC.CO-3]
+    threats: [T-017, T-018, T-019, T-021, T-022, T-023]
+
+  - id: L-36
+    law: dpdp
+    title: Erase personal data that is no longer needed
+    duty: Erase personal data when the person withdraws consent, asks for it, or the purpose is over, unless it is still needed for that purpose or a law requires keeping it. Make suppliers erase it too.
+    where: Act sections 8(7), 8(8) and 12(3), pp. 7-8 and 10; Rule 8(1), p. 27; Third Schedule, pp. 35-36
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: []
+    against: [P-176]
+    readiness: >-
+      Accounts of former customers are kept with no end date, and requests for deletion are handled case by case (P-176). The company needs a time limit for each kind of data.
+      Until the one year of L-37 is over, the data has to be kept. The fixed three-year limits of Rule 8(1) are for very large online shops, games and social networks, which start at 50 lakh users. The portal has about 240 accounts (P-033).
+    csf: [PR.IP-6]
+    threats: []
+
+  - id: L-37
+    law: dpdp
+    title: Keep personal data and its logs for one year
+    duty: Keep personal data, traffic data and logs of its processing for at least one year after the processing, including at suppliers. After that, erase them unless a law requires keeping them longer.
+    where: Rule 8(3), p. 27; Seventh Schedule, pp. 40-41
+    sources: [S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    keep: 1 year
+    for: [P-122]
+    against: [P-125, P-176]
+    readiness: >-
+      Logs of the portal and the cloud are kept for 400 days (P-122). The supplier of the customer and billing records keeps its logs for 180 days only (P-125). Nothing is erased after the year (P-176).
+      CERT-In asks for 180 days (L-05), so for logs about personal data the longer period will decide. That is my reading, not an official statement.
+    csf: [PR.PT-1, PR.IP-6]
+    threats: []
+
+  - id: L-38
+    law: dpdp
+    title: Publish a contact for questions about personal data
+    duty: Show on the website or app the business contact of a person who can answer questions about personal data, and repeat it in every answer to a request.
+    where: Act section 8(9), p. 8; Rule 9, p. 27
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-175]
+    against: []
+    readiness: The notice in the portal gives an email address for questions (P-175). No fact says who answers it or that answers repeat the contact.
+    csf: [ID.AM-6]
+    threats: []
+
+  - id: L-39
+    law: dpdp
+    title: Let people use their rights
+    duty: >-
+      Let people see, correct and erase their data and name somebody to act for them. Publish how to ask, and a time limit of at most 90 days for answering complaints. Seeing, correcting and erasing apply to data given with consent or freely for a purpose, so data held only for employment can fall outside.
+    where: Act sections 8(10) and 11 to 14, pp. 8-10; Rule 14, pp. 29-30
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    clocks:
+      - {hours: 2160, limit: "the published time limit, at most 90 days", event: Somebody complains about the use of their data, tell: the person}
+    for: [P-175, P-176]
+    against: []
+    readiness: >-
+      People can write to the address in the notice (P-175). Three have asked for deletion so far, and each case was handled separately (P-176).
+      No fact shows a published way to ask, a time limit, or a procedure for access, correction and nomination.
+    csf: [ID.GV-3]
+    threats: []
+
+  - id: L-40
+    law: dpdp
+    title: Get consent of a parent or guardian
+    duty: >-
+      Before using data of a child, or of a person with a disability who has a lawful guardian, get consent that can be verified from the parent or guardian. Do not track children, aim advertising at them, or use their data in a way that is likely to harm their well-being.
+    where: Act section 9, p. 8, with S.O. 5458(E); Rules 10 to 12, pp. 27-29
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: []
+    against: []
+    readiness: >-
+      Customers are companies, state users and nine individual consultants (P-003), and accounts hold a work email address (P-033), so this will hardly ever matter. No fact shows that the age of an account holder is checked.
+    csf: []
+    threats: []
+
+  - id: L-41
+    law: dpdp
+    title: Meet the extra duties of a significant data fiduciary
+    duty: Appoint a data protection officer in India and an independent auditor, and carry out an impact assessment and an audit every 12 months.
+    where: Act section 10, pp. 8-9; Rule 13, p. 29
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: []
+    against: []
+    readiness: >-
+      Only for companies that the government names, based on factors such as the amount and sensitivity of the data. The portal holds about 240 accounts (P-033), so I do not expect it. I plan nothing for it beyond watching for a notification.
+    csf: []
+    threats: []
+
+  - id: L-42
+    law: dpdp
+    title: Follow limits on sending personal data abroad
+    duty: Personal data may leave India, unless the government restricts a country. Meet any conditions it sets on giving the data to a foreign state or its agencies.
+    where: Act section 16, p. 11; Rule 15, p. 30
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-031]
+    against: []
+    readiness: >-
+      The portal and its backups are in India (P-031). The profile does not say where the supplier of the customer and billing records or the office software provider keeps data.
+      The company needs to find that out before it can follow a restriction.
+    open: Whether the government has restricted a country or set conditions yet. I did not search for such an order.
+    csf: [ID.AM-4, ID.SC-2]
+    threats: []
+
+  - id: L-43
+    law: dpdp
+    title: Give the government information on request
+    duty: Give the central government the information it asks for under the Act, within the time it sets. It may forbid telling the people concerned.
+    where: Act section 36, p. 17; Rule 23, p. 32; Seventh Schedule, pp. 40-41
+    sources: [S-20, S-21, S-22]
+    checked: 2026-12-19
+    start: 2027-05-13
+    for: [P-076]
+    against: []
+    readiness: Six people can open the customer and billing records (P-076), so the data could be found. No fact shows who would handle such a request or check that it is genuine.
+    csf: [RS.CO-3]
+    threats: []
+
+# Points about the official texts that I could not confirm and that could change a row.
+not_confirmed:
+  - {what: "Whether the government has exempted start-ups or other companies from some DPDP duties", rows: [L-32, L-36, L-39, L-41], why: "Section 17(3) of the Act allows this from 13 May 2027 for sections 5, 8(3), 8(7), 10 and 11. I did not search for such a notification."}
+  - {what: "Whether section 43A of the IT Act and the rules made under it ask for more until then", rows: [L-34], why: "The DPDP Act removes section 43A only on 13 May 2027 (section 44(2)(a)). I did not read that section or its rules, so this page does not cover them."}
+  - {what: "What the company's real IN-SPACe certificate would say", rows: [L-10, L-12, L-16], why: "The profile mentions authorisation papers but not their terms. I compared the published norms and the sample certificate."}

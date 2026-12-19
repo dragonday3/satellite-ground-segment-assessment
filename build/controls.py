@@ -236,7 +236,7 @@ def page(a: Assessment) -> str:
         f"This page compares the controls in the [profile](../data/profile.yml) with NIST IR 8401, which applies the NIST Cybersecurity Framework "
         f"(CSF) to the ground segment of a satellite system. It has a row for each of the {len(a.rows)} subcategories. {len(live)} are scored and "
         f"{len(a.rows) - len(live)} are marked not applicable. A row may be marked that way only if the company has nothing it could apply to, never because a control is missing. The target is level {TARGET} for every row, so a row below that is a gap.",
-        "It contains no risk register, no plan for fixing anything and no view on Indian legal duties. Those come later.",
+        "It contains no risk register and no plan for fixing anything. Those come later. [Indian legal duties](india-legal-duties.md) have their own page.",
         "## Result",
         "![Maturity level of each subcategory, one line per category. The tables below have the same content.](img/maturity.svg)",
         "**Rows by maturity level:** " + ", ".join(f"{LEVELS[k]} (level {k}) {v}" for k, v in enumerate(n["levels"])) + ".",
