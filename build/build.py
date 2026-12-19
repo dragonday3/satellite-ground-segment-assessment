@@ -13,6 +13,7 @@ import controls
 import controls_rating
 import diagrams
 import india
+import risks
 import second_rating
 import threats
 import validate
@@ -131,6 +132,10 @@ def outputs() -> dict:
     out[ROOT / "docs" / "controls-assessment.md"] = controls.page(a)
     out[ROOT / "docs" / "controls-second-rating.md"] = controls_rating.page(*controls_rating.load(), a)
     out[ROOT / "docs" / "india-legal-duties.md"] = india.page(india.load())
+    reg = risks.load()
+    out[ROOT / "docs" / "img" / "risk-heat-map.svg"] = risks.heat_map(reg)
+    out[ROOT / "docs" / "risk-register.md"] = risks.register_page(reg, system)
+    out[ROOT / "docs" / "roadmap.md"] = risks.roadmap_page(reg)
     return out
 
 

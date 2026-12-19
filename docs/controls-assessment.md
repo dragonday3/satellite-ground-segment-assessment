@@ -7,7 +7,7 @@
 
 This page compares the controls in the [profile](../data/profile.yml) with NIST IR 8401, which applies the NIST Cybersecurity Framework (CSF) to the ground segment of a satellite system. It has a row for each of the 108 subcategories. 108 are scored and 0 are marked not applicable. A row may be marked that way only if the company has nothing it could apply to, never because a control is missing. The target is level 3 for every row, so a row below that is a gap.
 
-It contains no risk register and no plan for fixing anything. Those come later. [Indian legal duties](india-legal-duties.md) have their own page.
+The [risk register](risk-register.md), the [roadmap](roadmap.md) and the [Indian legal duties](india-legal-duties.md) have their own pages.
 
 ## Result
 
@@ -53,7 +53,7 @@ The rules are in the [methodology](methodology.md), sections 4 and 5, which I fi
 **Limits.**
 
 - The rules are strict. One condition that fails keeps a row below level 3, however good the rest is. 70 rows are at level 2 and 0 reach the target. 8 rows are at level 1 although some systems meet all four conditions, because no site is complete: [ID.AM-2](#idam-2), [PR.AC-5](#prac-5), [PR.DS-4](#prds-4), [PR.DS-7](#prds-7), [PR.MA-1](#prma-1), [PR.PT-2](#prpt-2), [PR.PT-3](#prpt-3), [DE.CM-4](#decm-4).
-- Severity measures distance from my target, not danger. A Critical gap here, such as the one on mobile code, can matter less than a Medium one that opens a route to the station. The risk register will set the order of work.
+- Severity measures distance from my target, not danger. A Critical gap here, such as the one on mobile code, can matter less than a Medium one that opens a route to the station. The [risk register](risk-register.md) sets the order of work.
 - A [second rating](controls-second-rating.md) of 15 rows by an AI reviewer gave the same levels as my first scores, but it does not make them independent. That page also lists the levels I changed later.
 - The levels are my judgement. IR 8401 is voluntary, gives no rating scale and does not ask for level 3.
 - The satellites are not scored, because IR 8401 is about the ground segment.

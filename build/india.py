@@ -153,7 +153,7 @@ def page(d: Duties) -> str:
         "> Acme Orbital does not exist. I wrote the company and its gaps for this exercise. I am not a lawyer. For a real company, ask one.",
         f"This page compares the [profile](../data/profile.yml) with {len(d.rows)} duties from Indian rules on space, cyber incidents, geospatial data and personal data. "
         "Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. "
-        "The risk register and the plan for fixing things come later.",
+        "Open duties go on to the [risk register](risk-register.md), and duties that start later to the [roadmap](roadmap.md#duties-that-start-later).",
         "## Personal data: what applies now and what starts later",
         table(["", "Until " + day(d.laws["spdi"]["until"]), "From " + day(min(later))],
               [["Law", "Section 43A of the Information Technology Act and the rules of 2011. That the rules end with the section is my reading", "Digital Personal Data Protection Act and Rules"],
@@ -195,10 +195,10 @@ def page(d: Duties) -> str:
         table(["Duty", "What", "How long", "In force"],
               [[link(r), r["title"], r["keep"], in_force(d.laws[r["law"]], r)] for r in d.rows if "keep" in r]),
         "## Duties for the risk register",
-        f"The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the risk register. These are the {len(register)}. An unclear duty is handled like a partly evidenced one.",
+        f"The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the [risk register](risk-register.md#where-each-legal-duty-went). These are the {len(register)}. An unclear duty is handled like a partly evidenced one.",
         table(["Duty", "Title", "Rules", "Status", "Not fully shown"],
               [[link(r), r["title"], d.laws[r["law"]]["short"], d.status(r), missing(r)] for r in register]),
-        f"The {total['not yet in force']} duties that start later go to the roadmap with their start date, not to the register: {', '.join(map(link, of['not yet in force']))}.",
+        f"The {total['not yet in force']} duties that start later go to the [roadmap](roadmap.md#duties-that-start-later) with their start date, not to the register: {', '.join(map(link, of['not yet in force']))}.",
     ]
     for i, law in d.laws.items():
         parts += [f"## {law['name']}", refs(law["about"]), f"Sources: {src(law['sources'])}. In force: {law['force'].replace('in force', 'yes')}."]

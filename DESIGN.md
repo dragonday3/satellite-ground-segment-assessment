@@ -39,7 +39,7 @@ svg:
 
 # Design
 
-One style for everything in this project that has something to look at: the system diagrams, the threat matrix and the maturity chart now, and later the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
+One style for everything in this project that has something to look at: the system diagrams, the threat matrix, the maturity chart and the risk heat map now, and later the HTML and PDF report. Colours, type sizes and the main line widths are set in the block above. Small drawing details, such as arrowhead sizes, are in `build/diagrams.py`.
 
 ## Character
 
@@ -49,7 +49,7 @@ A technical document that prints well. White paper, dark ink, thin rules, one ac
 
 - **Ink and neutrals** do almost all the work. Text is `ink` or `muted`. Both pass WCAG AA on `paper`, `surface`, `surface-strong` and `accent-soft`.
 - **Accent** has one meaning in the diagrams: the command path. In the report it may also mark links. It is never decoration.
-- **Severity** colours mark the level of a threat, and later of a gap or a risk. They get darker from low to critical, so the order survives greyscale. A severity is always written as a word next to its colour.
+- **Severity** colours mark the level of a threat or a risk. They get darker from low to critical, so the order survives greyscale. A severity is always written as a word next to its colour.
 - **Maturity** levels use greys, from white for level 0 to ink for level 5. They are not severity colours, because a level is not a severity, and not the accent, which means the command path.
 
 Colour never carries a meaning alone.
@@ -80,6 +80,10 @@ Drawn by `build/threats.py`, with the same width, background and border as the d
 ## Maturity chart
 
 Drawn by `build/controls.py`, with the same width, background and border as the diagrams. One row for each category and one square for each subcategory. The level is a number in every square, and the key gives its name.
+
+## Risk heat map
+
+Drawn by `build/risks.py`, with the same width, background and border as the diagrams. Two grids of the same size: today on the left, after the planned treatment on the right. They share one likelihood scale, so a risk can be followed from left to right by its ID. As in the threat matrix, every cell says its level as a word and only cells that hold a risk are filled.
 
 ## Print
 

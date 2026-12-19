@@ -5,7 +5,7 @@
 > **Fictional organisation. Portfolio exercise. This is not legal advice and not a finding of compliance or non-compliance.**
 > Acme Orbital does not exist. I wrote the company and its gaps for this exercise. I am not a lawyer. For a real company, ask one.
 
-This page compares the [profile](../data/profile.yml) with 51 duties from Indian rules on space, cyber incidents, geospatial data and personal data. Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. The risk register and the plan for fixing things come later.
+This page compares the [profile](../data/profile.yml) with 51 duties from Indian rules on space, cyber incidents, geospatial data and personal data. Each row gives the exact place in the official text, the facts for and against, and a status. The duties are in my own words, so read the official text before you rely on one. Open duties go on to the [risk register](risk-register.md), and duties that start later to the [roadmap](roadmap.md#duties-that-start-later).
 
 ## Personal data: what applies now and what starts later
 
@@ -109,7 +109,7 @@ Several deadlines can run at the same time for one incident.
 
 ## Duties for the risk register
 
-The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the risk register. These are the 28. An unclear duty is handled like a partly evidenced one.
+The methodology (section 7.3) sends every duty in force that is partly evidenced, not evidenced or unclear to the [risk register](risk-register.md#where-each-legal-duty-went). These are the 28. An unclear duty is handled like a partly evidenced one.
 
 | Duty | Title | Rules | Status | Not fully shown |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ The methodology (section 7.3) sends every duty in force that is partly evidenced
 | [L-50](#l-50-give-data-only-to-companies-that-protect-it-as-well) | Give data only to companies that protect it as well | IT Act 43A | partly evidenced | The receiving company protects the data as well (partly shown); The contract needs the transfer or the person agreed (partly shown) |
 | [L-51](#l-51-have-reasonable-security-and-be-able-to-show-it) | Have reasonable security and be able to show it | IT Act 43A | partly evidenced | The programme and the policies are written down (partly shown); Controls protect the portal and its passwords (partly shown); The company could show this after a breach (partly shown); An independent auditor checks the practices every year |
 
-The 13 duties that start later go to the roadmap with their start date, not to the register: [L-31](#l-31-have-consent-or-another-lawful-ground), [L-32](#l-32-give-a-clear-notice), [L-33](#l-33-have-contracts-with-suppliers-that-handle-personal-data), [L-34](#l-34-protect-personal-data-with-reasonable-safeguards), [L-35](#l-35-tell-people-and-the-board-about-a-personal-data-breach), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-37](#l-37-keep-personal-data-and-its-logs-for-one-year), [L-38](#l-38-publish-a-contact-for-questions-about-personal-data), [L-39](#l-39-let-people-use-their-rights), [L-40](#l-40-get-consent-of-a-parent-or-guardian), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary), [L-42](#l-42-follow-limits-on-sending-personal-data-abroad), [L-43](#l-43-give-the-government-information-on-request).
+The 13 duties that start later go to the [roadmap](roadmap.md#duties-that-start-later) with their start date, not to the register: [L-31](#l-31-have-consent-or-another-lawful-ground), [L-32](#l-32-give-a-clear-notice), [L-33](#l-33-have-contracts-with-suppliers-that-handle-personal-data), [L-34](#l-34-protect-personal-data-with-reasonable-safeguards), [L-35](#l-35-tell-people-and-the-board-about-a-personal-data-breach), [L-36](#l-36-erase-personal-data-that-is-no-longer-needed), [L-37](#l-37-keep-personal-data-and-its-logs-for-one-year), [L-38](#l-38-publish-a-contact-for-questions-about-personal-data), [L-39](#l-39-let-people-use-their-rights), [L-40](#l-40-get-consent-of-a-parent-or-guardian), [L-41](#l-41-meet-the-extra-duties-of-a-significant-data-fiduciary), [L-42](#l-42-follow-limits-on-sending-personal-data-abroad), [L-43](#l-43-give-the-government-information-on-request).
 
 ## CERT-In Directions of 28 April 2022
 

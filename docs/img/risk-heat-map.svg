@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="478" viewBox="0 0 840 478" role="img" aria-labelledby="hm-t hm-d">
+<title id="hm-t">Risks today and after the planned treatment (fictional organisation)</title>
+<desc id="hm-d">Today: likelihood 4, impact 5, Critical: R-01; likelihood 4, impact 4, High: R-02, R-12, R-16, R-17; likelihood 4, impact 3, High: R-07, R-11; likelihood 3, impact 5, High: R-08, R-09, R-10, R-19; likelihood 3, impact 4, High: R-20, R-21; likelihood 3, impact 3, Medium: R-06, R-22; likelihood 3, impact 2, Medium: R-03, R-04, R-05, R-13, R-14, R-15, R-24; likelihood 2, impact 4, Medium: R-23; likelihood 2, impact 3, Medium: R-18. After the planned treatment: likelihood 4, impact 4, High: R-01, R-16; likelihood 4, impact 3, High: R-02; likelihood 3, impact 5, High: R-09, R-19; likelihood 3, impact 4, High: R-12; likelihood 3, impact 3, Medium: R-06, R-07, R-11; likelihood 3, impact 2, Medium: R-14, R-15; likelihood 3, impact 1, Low: R-13; likelihood 2, impact 5, High: R-08, R-10; likelihood 2, impact 4, Medium: R-17, R-20; likelihood 2, impact 3, Medium: R-18; likelihood 2, impact 2, Low: R-03, R-04, R-05; likelihood 1, impact 4, Low: R-21, R-23; likelihood 1, impact 3, Low: R-22; likelihood 1, impact 2, Low: R-24.</desc>
+<style>text{font-family:'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;font-size:12px;fill:#1B2430}.title{font-size:18px;font-weight:600}.name{font-size:13px;font-weight:600}.muted{fill:#4F5B69}</style>
+<rect x="0.5" y="0.5" width="839" height="477" fill="#FFFFFF" stroke="#C3CBD4"/>
+<text class="title" text-anchor="start"><tspan x="24" y="32">Risks today and after the planned treatment</tspan></text>
+<text class="muted" text-anchor="end"><tspan x="816" y="32">Fictional organisation</tspan></text>
+<text class="muted" text-anchor="start"><tspan x="24" y="118">Likelihood</tspan></text>
+<text class="name" text-anchor="start"><tspan x="92" y="62">Today</tspan></text><text class="muted" text-anchor="start"><tspan x="92" y="79">Critical 1, High 12, Medium 11, Low 0</tspan></text><text class="muted" text-anchor="start"><tspan x="92" y="100">Impact</tspan></text><text class="name" text-anchor="start"><tspan x="97" y="118">1</tspan></text><text class="name" text-anchor="start"><tspan x="167.8" y="118">2</tspan></text><text class="name" text-anchor="start"><tspan x="238.6" y="118">3</tspan></text><text class="name" text-anchor="start"><tspan x="309.4" y="118">4</tspan></text><text class="name" text-anchor="start"><tspan x="380.2" y="118">5</tspan></text><text class="name" text-anchor="start"><tspan x="464" y="62">After the planned treatment</tspan></text><text class="muted" text-anchor="start"><tspan x="464" y="79">Critical 0, High 8, Medium 8, Low 8</tspan></text><text class="muted" text-anchor="start"><tspan x="464" y="100">Impact</tspan></text><text class="name" text-anchor="start"><tspan x="469" y="118">1</tspan></text><text class="name" text-anchor="start"><tspan x="539.8" y="118">2</tspan></text><text class="name" text-anchor="start"><tspan x="610.6" y="118">3</tspan></text><text class="name" text-anchor="start"><tspan x="681.4" y="118">4</tspan></text><text class="name" text-anchor="start"><tspan x="752.2" y="118">5</tspan></text>
+<text class="name" text-anchor="start"><tspan x="24" y="144">5</tspan></text><text class="muted" text-anchor="start"><tspan x="38" y="144">Almost</tspan><tspan x="38" y="159">certain</tspan></text>
+<rect x="92" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="97" y="143" style="fill:#4F5B69;font-weight:600">Medium 5</text>
+<rect x="162.8" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="167.8" y="143" style="fill:#4F5B69;font-weight:600">High 10</text>
+<rect x="233.6" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="238.6" y="143" style="fill:#4F5B69;font-weight:600">High 15</text>
+<rect x="304.4" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="309.4" y="143" style="fill:#4F5B69;font-weight:600">Critical 20</text>
+<rect x="375.2" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="380.2" y="143" style="fill:#4F5B69;font-weight:600">Critical 25</text>
+<rect x="464" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="469" y="143" style="fill:#4F5B69;font-weight:600">Medium 5</text>
+<rect x="534.8" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="539.8" y="143" style="fill:#4F5B69;font-weight:600">High 10</text>
+<rect x="605.6" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="610.6" y="143" style="fill:#4F5B69;font-weight:600">High 15</text>
+<rect x="676.4" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="681.4" y="143" style="fill:#4F5B69;font-weight:600">Critical 20</text>
+<rect x="747.2" y="126" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="752.2" y="143" style="fill:#4F5B69;font-weight:600">Critical 25</text>
+<text class="name" text-anchor="start"><tspan x="24" y="191">4</tspan></text><text class="muted" text-anchor="start"><tspan x="38" y="191">Likely</tspan></text>
+<rect x="92" y="173" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="97" y="190" style="fill:#4F5B69;font-weight:600">Low 4</text>
+<rect x="162.8" y="173" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="167.8" y="190" style="fill:#4F5B69;font-weight:600">Medium 8</text>
+<rect x="233.6" y="173" width="68.8" height="62" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="238.6" y="190" style="fill:#FFFFFF;font-weight:600">High 12</text>
+<text x="238.6" y="208" style="fill:#FFFFFF">R-07</text>
+<text x="270.6" y="208" style="fill:#FFFFFF">R-11</text>
+<rect x="304.4" y="173" width="68.8" height="62" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="309.4" y="190" style="fill:#FFFFFF;font-weight:600">High 16</text>
+<text x="309.4" y="208" style="fill:#FFFFFF">R-02</text>
+<text x="341.4" y="208" style="fill:#FFFFFF">R-12</text>
+<text x="309.4" y="225" style="fill:#FFFFFF">R-16</text>
+<text x="341.4" y="225" style="fill:#FFFFFF">R-17</text>
+<rect x="375.2" y="173" width="68.8" height="62" rx="3" fill="#6E0F24" stroke="#6E0F24"/>
+<text x="380.2" y="190" style="fill:#FFFFFF;font-weight:600">Critical 20</text>
+<text x="380.2" y="208" style="fill:#FFFFFF">R-01</text>
+<rect x="464" y="173" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="469" y="190" style="fill:#4F5B69;font-weight:600">Low 4</text>
+<rect x="534.8" y="173" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="539.8" y="190" style="fill:#4F5B69;font-weight:600">Medium 8</text>
+<rect x="605.6" y="173" width="68.8" height="62" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="610.6" y="190" style="fill:#FFFFFF;font-weight:600">High 12</text>
+<text x="610.6" y="208" style="fill:#FFFFFF">R-02</text>
+<rect x="676.4" y="173" width="68.8" height="62" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="681.4" y="190" style="fill:#FFFFFF;font-weight:600">High 16</text>
+<text x="681.4" y="208" style="fill:#FFFFFF">R-01</text>
+<text x="713.4" y="208" style="fill:#FFFFFF">R-16</text>
+<rect x="747.2" y="173" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="752.2" y="190" style="fill:#4F5B69;font-weight:600">Critical 20</text>
+<text class="name" text-anchor="start"><tspan x="24" y="255">3</tspan></text><text class="muted" text-anchor="start"><tspan x="38" y="255">Possible</tspan></text>
+<rect x="92" y="237" width="68.8" height="96" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="97" y="254" style="fill:#4F5B69;font-weight:600">Low 3</text>
+<rect x="162.8" y="237" width="68.8" height="96" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="167.8" y="254" style="fill:#1B2430;font-weight:600">Medium 6</text>
+<text x="167.8" y="272" style="fill:#1B2430">R-03</text>
+<text x="199.8" y="272" style="fill:#1B2430">R-04</text>
+<text x="167.8" y="289" style="fill:#1B2430">R-05</text>
+<text x="199.8" y="289" style="fill:#1B2430">R-13</text>
+<text x="167.8" y="306" style="fill:#1B2430">R-14</text>
+<text x="199.8" y="306" style="fill:#1B2430">R-15</text>
+<text x="167.8" y="323" style="fill:#1B2430">R-24</text>
+<rect x="233.6" y="237" width="68.8" height="96" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="238.6" y="254" style="fill:#1B2430;font-weight:600">Medium 9</text>
+<text x="238.6" y="272" style="fill:#1B2430">R-06</text>
+<text x="270.6" y="272" style="fill:#1B2430">R-22</text>
+<rect x="304.4" y="237" width="68.8" height="96" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="309.4" y="254" style="fill:#FFFFFF;font-weight:600">High 12</text>
+<text x="309.4" y="272" style="fill:#FFFFFF">R-20</text>
+<text x="341.4" y="272" style="fill:#FFFFFF">R-21</text>
+<rect x="375.2" y="237" width="68.8" height="96" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="380.2" y="254" style="fill:#FFFFFF;font-weight:600">High 15</text>
+<text x="380.2" y="272" style="fill:#FFFFFF">R-08</text>
+<text x="412.2" y="272" style="fill:#FFFFFF">R-09</text>
+<text x="380.2" y="289" style="fill:#FFFFFF">R-10</text>
+<text x="412.2" y="289" style="fill:#FFFFFF">R-19</text>
+<rect x="464" y="237" width="68.8" height="96" rx="3" fill="#DCE8E1" stroke="#DCE8E1"/>
+<text x="469" y="254" style="fill:#1B2430;font-weight:600">Low 3</text>
+<text x="469" y="272" style="fill:#1B2430">R-13</text>
+<rect x="534.8" y="237" width="68.8" height="96" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="539.8" y="254" style="fill:#1B2430;font-weight:600">Medium 6</text>
+<text x="539.8" y="272" style="fill:#1B2430">R-14</text>
+<text x="571.8" y="272" style="fill:#1B2430">R-15</text>
+<rect x="605.6" y="237" width="68.8" height="96" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="610.6" y="254" style="fill:#1B2430;font-weight:600">Medium 9</text>
+<text x="610.6" y="272" style="fill:#1B2430">R-06</text>
+<text x="642.6" y="272" style="fill:#1B2430">R-07</text>
+<text x="610.6" y="289" style="fill:#1B2430">R-11</text>
+<rect x="676.4" y="237" width="68.8" height="96" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="681.4" y="254" style="fill:#FFFFFF;font-weight:600">High 12</text>
+<text x="681.4" y="272" style="fill:#FFFFFF">R-12</text>
+<rect x="747.2" y="237" width="68.8" height="96" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="752.2" y="254" style="fill:#FFFFFF;font-weight:600">High 15</text>
+<text x="752.2" y="272" style="fill:#FFFFFF">R-09</text>
+<text x="784.2" y="272" style="fill:#FFFFFF">R-19</text>
+<text class="name" text-anchor="start"><tspan x="24" y="353">2</tspan></text><text class="muted" text-anchor="start"><tspan x="38" y="353">Unlikely</tspan></text>
+<rect x="92" y="335" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="97" y="352" style="fill:#4F5B69;font-weight:600">Low 2</text>
+<rect x="162.8" y="335" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="167.8" y="352" style="fill:#4F5B69;font-weight:600">Low 4</text>
+<rect x="233.6" y="335" width="68.8" height="62" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="238.6" y="352" style="fill:#1B2430;font-weight:600">Medium 6</text>
+<text x="238.6" y="370" style="fill:#1B2430">R-18</text>
+<rect x="304.4" y="335" width="68.8" height="62" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="309.4" y="352" style="fill:#1B2430;font-weight:600">Medium 8</text>
+<text x="309.4" y="370" style="fill:#1B2430">R-23</text>
+<rect x="375.2" y="335" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="380.2" y="352" style="fill:#4F5B69;font-weight:600">High 10</text>
+<rect x="464" y="335" width="68.8" height="62" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="469" y="352" style="fill:#4F5B69;font-weight:600">Low 2</text>
+<rect x="534.8" y="335" width="68.8" height="62" rx="3" fill="#DCE8E1" stroke="#DCE8E1"/>
+<text x="539.8" y="352" style="fill:#1B2430;font-weight:600">Low 4</text>
+<text x="539.8" y="370" style="fill:#1B2430">R-03</text>
+<text x="571.8" y="370" style="fill:#1B2430">R-04</text>
+<text x="539.8" y="387" style="fill:#1B2430">R-05</text>
+<rect x="605.6" y="335" width="68.8" height="62" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="610.6" y="352" style="fill:#1B2430;font-weight:600">Medium 6</text>
+<text x="610.6" y="370" style="fill:#1B2430">R-18</text>
+<rect x="676.4" y="335" width="68.8" height="62" rx="3" fill="#EBC85E" stroke="#EBC85E"/>
+<text x="681.4" y="352" style="fill:#1B2430;font-weight:600">Medium 8</text>
+<text x="681.4" y="370" style="fill:#1B2430">R-17</text>
+<text x="713.4" y="370" style="fill:#1B2430">R-20</text>
+<rect x="747.2" y="335" width="68.8" height="62" rx="3" fill="#B5531F" stroke="#B5531F"/>
+<text x="752.2" y="352" style="fill:#FFFFFF;font-weight:600">High 10</text>
+<text x="752.2" y="370" style="fill:#FFFFFF">R-08</text>
+<text x="784.2" y="370" style="fill:#FFFFFF">R-10</text>
+<text class="name" text-anchor="start"><tspan x="24" y="417">1</tspan></text><text class="muted" text-anchor="start"><tspan x="38" y="417">Rare</tspan></text>
+<rect x="92" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="97" y="416" style="fill:#4F5B69;font-weight:600">Low 1</text>
+<rect x="162.8" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="167.8" y="416" style="fill:#4F5B69;font-weight:600">Low 2</text>
+<rect x="233.6" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="238.6" y="416" style="fill:#4F5B69;font-weight:600">Low 3</text>
+<rect x="304.4" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="309.4" y="416" style="fill:#4F5B69;font-weight:600">Low 4</text>
+<rect x="375.2" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="380.2" y="416" style="fill:#4F5B69;font-weight:600">Medium 5</text>
+<rect x="464" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="469" y="416" style="fill:#4F5B69;font-weight:600">Low 1</text>
+<rect x="534.8" y="399" width="68.8" height="45" rx="3" fill="#DCE8E1" stroke="#DCE8E1"/>
+<text x="539.8" y="416" style="fill:#1B2430;font-weight:600">Low 2</text>
+<text x="539.8" y="434" style="fill:#1B2430">R-24</text>
+<rect x="605.6" y="399" width="68.8" height="45" rx="3" fill="#DCE8E1" stroke="#DCE8E1"/>
+<text x="610.6" y="416" style="fill:#1B2430;font-weight:600">Low 3</text>
+<text x="610.6" y="434" style="fill:#1B2430">R-22</text>
+<rect x="676.4" y="399" width="68.8" height="45" rx="3" fill="#DCE8E1" stroke="#DCE8E1"/>
+<text x="681.4" y="416" style="fill:#1B2430;font-weight:600">Low 4</text>
+<text x="681.4" y="434" style="fill:#1B2430">R-21</text>
+<text x="713.4" y="434" style="fill:#1B2430">R-23</text>
+<rect x="747.2" y="399" width="68.8" height="45" rx="3" fill="#F4F6F8" stroke="#C3CBD4"/>
+<text x="752.2" y="416" style="fill:#4F5B69;font-weight:600">Medium 5</text>
+<text class="muted" text-anchor="start"><tspan x="24" y="462">Cells without an ID hold no risk. The right side shows the plan as if it were finished, not a result.</tspan></text>
+</svg>

@@ -1,0 +1,339 @@
+# Risk register. Fictional organisation. The rules are in docs/methodology.md, section 7.
+# This file holds judgements only. build/risks.py works out the current and residual scores, the levels, the elements and the control gaps.
+#
+# threats:     the threats in the risk, with what the treatment changes in each. An empty entry means that nothing changes.
+#   states:    a step of a route in data/threats.yml that gets a better state. The build looks the likelihood up again.
+#   cause:     for an event nobody causes on purpose: the cause that is removed. The likelihood drops by one.
+#   impact:    columns of section 6.2 that get a lower score
+#   by:        the actions in data/roadmap.yml that cause the change
+# duties:      open legal duties in the risk. "impact" (regulation column) only if the duty has no matching threat.
+#   after:     the status if the actions were complete
+# also:        actions that help but change no score, for example because they only detect
+# unchanged:   why the score stays the same, if it does
+# note:        anything else a reader should know. A High threat that stays as it is must be explained in unchanged or note.
+# gaps:        control gaps the build does not find by itself, because they rest on other facts
+# no_gap:      why no control gap is behind the risk, if there is none
+
+risks:
+  - id: R-01
+    title: The ground station is out of use for months
+    cause: The station equipment is in one room. There is no spare modem or front-end computer, and a new one takes about 14 weeks (P-145). The backup station can bring down only a third of the images.
+    owner: ROLE-GND
+    options: [reduce]
+    threats:
+      T-014:
+        impact: &station
+          - {column: satellites, to: 3, by: [TR-02], why: "The backup station takes over all the imagery after about 5 days. Until then two thirds of the work is lost: about 10 satellite-days."}
+          - {column: delivery, to: 3, by: [TR-02], why: About 5 days until the backup station carries the normal amount.}
+      T-031: {impact: *station}
+      T-034: {impact: *station}
+    duties: {}
+    also: [TR-01, TR-03, TR-04, TR-32, TR-42, TR-46]
+    note: "The likelihood of T-014 stays at 4. The new lock (TR-03) keeps guards and support engineers out, but nothing stops the company's own ground staff once they are inside, and the rules count the easiest route. The money column stays at 4 too. The first days already cost about INR 20 lakh of income, and I have no price for up to 14 weeks of extra passes or for a new dish. The spares (TR-01) shorten the outage, but not for the dish. The whole drop depends on V-02, so the permission to send commands from there (TR-32) has to come first."
+
+  - id: R-02
+    title: Somebody gets into the station's computers
+    cause: The station has one undivided network, a shared administrator account and a support account with only a password. Nobody watches what happens there.
+    owner: ROLE-GND
+    options: [reduce]
+    threats:
+      T-011:
+        states:
+          - {route: Remote support account, step: Sign in with the support account, to: Controlled, by: [TR-05], why: "Each engineer signs in with a hardware key, as controllers do today, and the account switches itself off. So a stolen password or a forgotten account opens nothing."}
+        impact: &restore
+          - {column: delivery, to: 3, by: [TR-04], why: "The server can be rebuilt from a tested copy within the target of 3 days instead of the 10 days I assume today. Ground staff and V-07 cannot change or delete that copy."}
+      T-012:
+        states:
+          - {route: USB drive, step: Get code onto a drive that staff use, to: Partial, by: [TR-08], why: Only checked company drives are used. Staff could still bring another one.}
+          - {route: USB drive, step: Run it on the server, to: Partial, by: [TR-08], why: The server runs only listed programs. An administrator can change the list.}
+          - {route: Device plugged into the network, step: Connect a device, to: Controlled, by: [TR-07], why: Unused ports are off and unknown devices get no connection.}
+        impact: *restore
+      T-013:
+        impact: *restore
+    duties:
+      L-02: {by: [TR-28, TR-29], after: evidenced, why: "Alerts reach somebody at any hour, a deputy can send the report, the procedure covers the station and the satellites, and it asks after every theft whether data was exposed."}
+      L-03: {by: [TR-09, TR-28, TR-29], after: evidenced, why: "Logs of the station are kept for 400 days, and a deputy and an outside firm can help to answer an order."}
+      L-05: {by: [TR-09, TR-29], after: evidenced, why: "The logs of all systems on the list in TR-09 are kept for 400 days, and the procedure says to send them with a report."}
+      L-06: {impact: [3, A regulator would ask where the logs are.], by: [TR-09], after: evidenced, why: A copy of all logs is in the central store in India.}
+      L-20: {by: [TR-05, TR-06, TR-07, TR-08, TR-44], after: partly evidenced, why: "The station then follows recognised practice. The links of AO-1 can never be encrypted and its key cannot be changed. R-11 and R-10 cover that."}
+    also: [TR-03, TR-06, TR-10, TR-42, TR-44, TR-45, TR-46]
+    note: "T-013 keeps its likelihood. Personal accounts (TR-06) and a second person for changes (TR-10) show who did what and stop mistakes. They do not stop an administrator who wants to do harm, so by the rules the state stays Open."
+
+  - id: R-03
+    title: A change to station equipment goes wrong
+    cause: Changes need no approval, and there is no reference configuration to compare with or go back to.
+    owner: ROLE-GND
+    options: [reduce]
+    threats:
+      T-032: {cause: {by: [TR-10], why: "A second person checks each change before it is made, against a kept reference configuration."}}
+    duties:
+      L-14: {by: [TR-10], after: evidenced, why: The check before a change asks whether IN-SPACe has to agree first.}
+    also: [TR-04]
+
+  - id: R-04
+    title: The station works with the wrong time
+    cause: The station has one time source, and nobody compares it with another one.
+    owner: ROLE-GND
+    options: [reduce]
+    threats:
+      T-016:
+        states:
+          - {route: False navigation signal, step: Shift the station clock, to: Partial, by: [TR-11], why: "The station refuses a time that does not agree with a second source. Both sources could still be wrong together, for example when the network is down."}
+    duties:
+      L-01: {by: [TR-11], after: evidenced, why: "The clocks of the station, the cloud, the workstations and the laptops are compared with the time of NIC or NPL."}
+
+  - id: R-05
+    title: The station loses its network or power
+    cause: Both network links come from the same provider.
+    owner: ROLE-GND
+    options: [reduce]
+    threats:
+      T-033: {cause: {by: [TR-12], why: "The standby link comes from another provider, so one fault no longer stops both."}}
+    duties: {}
+    note: Power stays as it is. The station has batteries and a generator with fuel for two days (P-146), so the shared network provider is the weaker point.
+
+  - id: R-06
+    title: Radio signals at the station are disturbed or imitated
+    cause: Nothing at the station watches the radio spectrum, and AO-1 cannot prove that a signal is its own.
+    owner: ROLE-GND
+    options: [reduce, accept]
+    threats: {T-008: {}, T-010: {}}
+    duties:
+      L-21: {by: [TR-13, TR-32], after: partly evidenced, why: "Signals are watched. The answers to TR-32 show which other conditions apply. Meeting them may need more work."}
+      L-24: {impact: [3, A regulator would ask about interference with other satellites.], by: [TR-13], after: evidenced, why: The station's own signals are measured every year.}
+    unchanged: "Watching the spectrum finds a disturbance sooner but does not stop it. So the table gives the same likelihood. I do not claim a smaller impact, because no fact shows how fast a source could be removed."
+
+  - id: R-07
+    title: One controller sends a harmful command, on purpose or by mistake
+    cause: A second controller approves only the commands on the hazardous list.
+    owner: ROLE-OPS
+    options: [reduce]
+    threats:
+      T-002:
+        states:
+          - {route: Commands that need no second person, step: Send harmful commands that are not on the hazardous list, to: Partial, by: [TR-14], why: "Every command outside the approved schedule needs a second controller. Harm hidden inside a schedule could still pass the check."}
+      T-029: {cause: {by: [TR-14], why: "A second person looks at every command outside the approved schedule, not only at the hazardous ones."}}
+    duties: {}
+
+  - id: R-08
+    title: Somebody takes over mission control and commands a satellite
+    cause: One cloud administrator can change mission control and its access to the keys alone, and alerts wait at night.
+    owner: ROLE-PLAT
+    options: [reduce]
+    threats:
+      T-001: {}
+      T-003:
+        states:
+          - {route: Insider, step: Become cloud administrator, to: Partial, by: [TR-15], why: "A second administrator has to approve. After that, one person acts alone for up to 4 hours (P-068)."}
+          - {route: Insider, step: Change mission control or its access to the keys, to: Controlled, by: [TR-15], why: "Such a change, and one to planning, is refused until a second administrator approves it, also for somebody who already has the rights."}
+    duties: {}
+    also: [TR-14, TR-28, TR-29, TR-42, TR-46]
+    note: "T-001 stays at 10. Controllers already use hardware keys, so the table has no lower likelihood for it, and whoever gets in can still command a satellite."
+
+  - id: R-09
+    title: Tampered software or parts are used
+    cause: The company uses software and parts that others made or stored, and little shows whether somebody changed them on the way. The contracts with V-03 and V-07 have no security terms (P-164).
+    owner: ROLE-CTO
+    options: [reduce, accept]
+    threats:
+      T-004: {}
+      T-005: {}
+      T-015: {}
+    duties: {}
+    also: [TR-18, TR-19, TR-20, TR-42, TR-43, TR-46]
+    unchanged: >-
+      T-015 sets the score. Checks at delivery (TR-18) protect what the company buys next, but the satellites that carry the damage are already in orbit and cannot be inspected.
+      T-004 stays at 10. Comparing checksums (TR-19) catches a change after the test, but V-10 also builds the release, so a change before the test would be in both copies.
+      T-005 stays at 10. Waiting before a new library is used (TR-43) avoids many bad releases, but not one that nobody has noticed yet.
+
+  - id: R-10
+    title: Command keys are stolen, or a key change goes wrong
+    cause: The command keys are what keeps others from commanding the satellites. The key of AO-1 cannot be changed, and nobody has written down or rehearsed how to change the others, so a lost key or a wrong step does lasting harm.
+    owner: ROLE-FSW
+    options: [reduce]
+    threats:
+      T-006: {}
+      T-007: {}
+      T-030: {cause: {by: [TR-21], why: "The change follows a written procedure that was rehearsed on the engineering model. TR-21 also makes key changes more frequent than today, so the rehearsal has to come first."}}
+    duties: {}
+    also: [TR-40, TR-42, TR-46]
+    note: "T-006 stays at 10. The safe already needs two people, so the table has no lower likelihood for it. The monthly check of the seal in TR-21 finds a theft sooner but does not stop it."
+
+  - id: R-11
+    title: Outsiders read the images and telemetry of AO-1
+    cause: AO-1 cannot encrypt, and its data is readable at V-02 for 7 days.
+    owner: ROLE-OPS
+    options: [avoid, reduce]
+    threats:
+      T-009:
+        states:
+          - {route: "Someone at the backup station provider (V-02)", step: Read the stored files, to: Partial, by: [TR-22], why: "In normal operation and in the monthly tests, no AO-1 data is recorded there, so there is nothing to read. When the company's own station is down, AO-1 data goes there again."}
+    duties:
+      L-20: {by: [TR-22, TR-40], after: partly evidenced, why: "The links of AO-1 stay unencrypted until it is retired. R-02 covers the station."}
+    also: [TR-40]
+
+  - id: R-12
+    title: Cloud data is copied, wiped or exposed
+    cause: One administrator can act alone and reach the backups too. A wrong setting can open the archive.
+    owner: ROLE-PLAT
+    options: [reduce]
+    threats:
+      T-017:
+        states:
+          - {route: Insider, step: Become cloud administrator, to: Partial, by: [TR-15], why: "A second administrator has to approve. After that, one person acts alone for up to 4 hours with rights over the data (P-068)."}
+      T-036: {cause: {by: [TR-17], why: A rule for all cloud accounts refuses public access to storage.}}
+    duties:
+      L-50: {by: [TR-37, TR-38], after: evidenced, why: "The cloud provider and the other suppliers complete the security form and accept the terms, and people agree to the transfer when they open an account."}
+    also: [TR-16, TR-28, TR-29, TR-42, TR-46]
+    note: "Locked backups (TR-16) save the data from being wiped. They do not stop a copy from being taken, so the data column and the score stay."
+
+  - id: R-13
+    title: Nobody can sign in because the sign-in service is down
+    cause: No fact shows another way to sign in to mission control, planning and the station.
+    owner: ROLE-SEC
+    options: [reduce]
+    threats:
+      T-041:
+        impact:
+          - {column: satellites, to: 1, by: [TR-23], why: "Two emergency accounts for mission control, planning and the VPN work without the service. Schedules can be approved again after a few hours, so under 1 satellite-day is lost."}
+          - {column: delivery, to: 1, by: [TR-23], why: A few hours.}
+          - {column: money, to: 1, by: [TR-23], why: A few hours of income is under INR 2 lakh.}
+    duties: {}
+
+  - id: R-14
+    title: The main cloud region is down
+    cause: All mission systems run in one region. The recovery facts do not name the key store or the image pipeline.
+    owner: ROLE-PLAT
+    options: [accept]
+    threats: {T-035: {}}
+    duties: {}
+    also: [TR-24]
+    unchanged: "The second region already limits the damage. Adding the key store and the image pipeline to the plan makes the recovery time more certain, but the portal target of 24 hours stays."
+    gaps: [PR.IP-4]
+
+  - id: R-15
+    title: The backup ground station is not available
+    cause: Only one rented station can step in, and the authorisation papers may not cover commands from there.
+    owner: ROLE-GND
+    options: [accept]
+    threats: {T-042: {}}
+    duties:
+      L-12: {by: [TR-32], after: evidenced, why: "TR-32 is done only when IN-SPACe's permission is there in writing. A request alone does not count."}
+    unchanged: "I assume that a second rented station would cost more than this risk is worth, but I have no price for one. The company's own station carries on alone."
+
+  - id: R-16
+    title: The customer portal or a customer account is broken into
+    cause: The portal is open to the internet, customers may sign in with a password alone, and no fact shows that a flaw would reach only some of the data.
+    owner: ROLE-PLAT
+    options: [reduce]
+    threats:
+      T-018: {}
+      T-019: {}
+    duties:
+      L-51: {by: [TR-25, TR-28, TR-29, TR-41], after: evidenced, why: "There is a written programme with all four kinds of controls, an outside audit every year, alerts that reach somebody at any hour, and help to investigate a breach."}
+    also: [TR-26, TR-42, TR-46]
+    unchanged: >-
+      T-019 sets the score. A flaw that nobody has reported yet can always exist. TR-26 limits what it can reach, but the part of the portal that signs people in still needs all 240 accounts, so more than 100 people stay exposed.
+      T-018 stays as it is, because a second factor for all customers (TR-25) covers the stolen password but can still be phished, as it was with staff (P-149).
+
+  - id: R-17
+    title: Staff sign-ins are phished
+    cause: Most staff approve sign-ins with a phone app. Two mailboxes were taken over that way before.
+    owner: ROLE-SEC
+    options: [reduce]
+    threats:
+      T-021:
+        states: &phish
+          - {route: Phishing, step: Take over the sign-in, to: Controlled, by: [TR-27], why: "All staff use a hardware key, as controllers do today. No fact shows a way around it."}
+      T-022: {states: *phish}
+    duties:
+      L-02: {by: [TR-28, TR-29], after: evidenced, why: "Alerts reach somebody at any hour, a deputy can send the report, the procedure covers the station and the satellites, and it asks after every theft whether data was exposed."}
+      L-50: {by: [TR-37, TR-38], after: evidenced, why: "The supplier of the customer and billing records completes the security form and accepts the terms, and people agree to the transfer when they open an account."}
+    also: [TR-45]
+
+  - id: R-18
+    title: Customer data is lost with a laptop
+    cause: I assume that staff have files and mail with customer details on their laptops. No fact says so or rules it out.
+    owner: ROLE-SEC
+    options: [reduce]
+    threats:
+      T-023: {}
+    duties:
+      L-02: {by: [TR-28, TR-29], after: evidenced, why: "Alerts reach somebody at any hour, a deputy can send the report, the procedure covers the station and the satellites, and it asks after every theft whether data was exposed."}
+    also: [TR-30]
+    unchanged: "TR-30 keeps files off laptops, but mail stays on them, and one mailbox holds the details of 11 to 100 people (T-022). The disk is already encrypted, so the table has no lower likelihood."
+
+  - id: R-19
+    title: A satellite is lost or stops working
+    cause: The satellites cannot move out of the way or be repaired, and there is no replacement.
+    owner: ROLE-CTO
+    options: [share, accept]
+    threats: {T-024: {}, T-025: {}, T-026: {}, T-027: {}}
+    duties:
+      L-10: {by: [TR-32], after: partly evidenced, why: "The extension should have been requested 6 months before the planned life of AO-1 ended. A late request repairs the future, not that."}
+      L-16: {by: [TR-29, TR-31], after: evidenced, why: The procedure has the 24 hours and the 7 days and says who reports.}
+      L-17: {by: [TR-29, TR-31], after: evidenced, why: The same procedure covers loss of control and unusual operation.}
+      L-18: {by: [TR-31], after: evidenced, why: "Position data and status reports go out on a schedule, and serious events are reported at once."}
+      L-19: {by: [TR-31], after: evidenced, why: "The procedure is written. Critical warnings go to IN-SPACe at once, and the outcome goes to IN-SPACe and IS4OM within 7 days."}
+    also: [TR-33, TR-42, TR-46]
+    unchanged: "Insurance pays after a loss and a replacement takes time. Neither changes how likely a loss is or what it affects, so I do not lower the score. That holds for T-024, T-025, T-026 and T-027 alike. T-024 and T-025 have the same score, so my doubt about the likelihood of T-024 does not change this risk."
+
+  - id: R-20
+    title: A flight software update ruins AO-1
+    cause: No fact shows that AO-1 can go back to an earlier image if a new one fails to start.
+    owner: ROLE-FSW
+    options: [avoid]
+    threats:
+      T-028: {cause: {by: [TR-20], why: "Routine updates of AO-1 stop. Only an update needed to save the satellite is left."}}
+    duties: {}
+
+  - id: R-21
+    title: Images are sold before the registration is granted
+    cause: The company sells images while its application as a data disseminator is undecided.
+    owner: ROLE-CEO
+    options: [avoid, reduce]
+    threats: {}
+    duties:
+      L-27: {impact: [4, "The NGP calls selling without registration non-compliance, so I assume formal action."], by: [TR-34], after: evidenced, why: "The company is registered, or sells no images of India until it is, and reports its sales every quarter."}
+    elements: [E-13, E-14]
+
+  - id: R-22
+    title: A rule applies and nobody notices
+    cause: There is no list of the rules that apply, and nobody has the task of keeping one.
+    owner: ROLE-ADMIN
+    options: [reduce]
+    threats: {}
+    duties:
+      L-15: {impact: [3, A regulator would ask why a change was not reported.], by: [TR-35], after: evidenced, why: "Each rule has an owner who reports an event at once, and a check every two weeks finds what was missed. Both are inside the 30 days."}
+      L-29: {impact: [2, "I assume a correction, with no further action."], by: [TR-35], after: evidenced, why: Products are checked against the DST list and the company certifies itself.}
+    elements: [E-08, E-12, E-13]
+
+  - id: R-23
+    title: A government order arrives and nobody knows who acts
+    cause: No procedure says who answers a demand for data or carries out a direction to stop.
+    owner: ROLE-OPS
+    options: [reduce]
+    threats: {}
+    duties:
+      L-22: {impact: [3, A regulator would ask why the data is late.], by: [TR-09, TR-36], after: evidenced, why: "The data and logs exist, and an instruction says who hands them over and who lets IN-SPACe into the premises."}
+      L-23: {impact: [4, Ignoring a direction to stop could bring conditions on the authorisation.], by: [TR-36], after: evidenced, why: "The instruction works at any hour, also through the backup station, and is practised."}
+    elements: [E-08, E-05, E-21]
+
+  - id: R-24
+    title: Personal data is handled without clear rules
+    cause: No fact shows who looks after the rules for personal data as a whole. The notice is from 2024 (P-175), and accounts of former customers have no end date (P-176).
+    owner: ROLE-SALES
+    options: [reduce]
+    threats: {}
+    duties:
+      L-44: {impact: &privacy [2, "I assume a complaint or a claim, with no formal questions as long as no data leaks. R-16 and R-17 cover leaks."], by: [TR-37], after: evidenced, why: The new notice is on the public website and covers disclosure and security.}
+      L-45: {impact: *privacy, by: [TR-37], after: evidenced, why: "People agree when they open an account, the holders of existing accounts are asked too, and everybody can withdraw."}
+      L-46: {impact: *privacy, by: [TR-37], after: evidenced, why: "When an account closes, its password is deleted at once and the rest after a set time. The rules say that data is used only for its purpose."}
+      L-47: {impact: *privacy, by: [TR-37], after: evidenced, why: Requests for access and correction have a written procedure.}
+      L-48: {impact: *privacy, by: [TR-37], after: evidenced, why: "The website names the officer, who answers within a month."}
+      L-49: {impact: *privacy, by: [TR-36, TR-37], after: evidenced, why: "One person checks every request for data before it goes out, and TR-36 covers requests from agencies."}
+    elements: [E-14, E-23, E-24]
+
+# Threats rated Low that are in no risk (methodology 7.2).
+not_carried:
+  - {id: T-020, why: "Traffic filtering and added servers already stand in the way and are load tested every year (P-091). A day without the portal stops no satellite. The Platform Lead looks at it again every year."}

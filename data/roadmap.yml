@@ -1,0 +1,454 @@
+# Roadmap: the actions behind data/risks.yml and the preparation for legal duties that start later. Fictional organisation.
+# The rules are in docs/methodology.md, section 7. The group says when the work starts. build/risks.py works out the order inside
+# a group (current score of the highest risk the action treats, then effort) and which risks each action treats.
+# days and buy are my estimates: working days, and what has to be bought (none, small = up to INR 5 lakh, large = more).
+# The build turns them into the effort S, M or L.
+# duties: legal duties that start later (they are in no risk). Duties in force are linked through the risks.
+
+start: 2026-12-19
+actions:
+  - id: TR-01
+    title: Keep spare station equipment
+    what: Order a spare modem and a spare front-end computer, and keep them at the office, not at the station.
+    done: Both spares are in the office and were tested once at the station.
+    owner: ROLE-GND
+    group: 0-30
+    days: 5
+    buy: large
+    size: "I assume this price for a satellite modem. Delivery takes about 14 weeks (P-145)."
+
+  - id: TR-02
+    title: Agree emergency capacity at the backup station
+    what: Extend the contract of the backup station (V-02) so that it can bring down the normal amount of images within 5 days of a call. Fix the price of the extra passes in advance.
+    done: The contract is signed and a test brought down a full day of images.
+    owner: ROLE-GND
+    group: 0-30
+    days: 10
+    buy: large
+    size: "I assume a yearly fee of this size."
+
+  - id: TR-03
+    title: Control who enters the equipment room
+    what: "Take back the key of the guard company (V-08), fit a badge lock that records entries, and let support engineers in only with ground staff. Give the guards and the engineers of V-07 written security instructions."
+    done: Only ground staff can open the room, and entries are checked every month.
+    owner: ROLE-GND
+    group: 0-30
+    days: 10
+    buy: small
+    size: "A lock and badges."
+
+  - id: TR-04
+    title: Test that the station server can be restored
+    what: "Keep copies of the server and its configuration in the cloud backup, where ground staff and V-07 cannot change or delete them, set a recovery target of 3 days and try a full restore."
+    done: "A restore met the target, and it is repeated every year."
+    owner: ROLE-GND
+    group: 0-30
+    days: 15
+    buy: none
+
+  - id: TR-05
+    title: Secure the integrator's support account
+    what: "Give each engineer of V-07 who does remote support a personal account with a hardware key, and let the VPN switch it off by itself after 8 hours."
+    done: A test sign-in without the key fails, and so does one after the time limit.
+    owner: ROLE-SEC
+    group: 0-30
+    days: 3
+    buy: small
+    size: "Hardware keys for the engineers of V-07."
+
+  - id: TR-06
+    title: Give each person their own account on the station server
+    what: "Replace the shared administrator account with personal ones, and add the server to the leaver checklist."
+    done: The shared account is closed.
+    owner: ROLE-GND
+    group: 0-30
+    days: 4
+    buy: none
+    size: "V-07 has to confirm that the software works with it."
+
+  - id: TR-07
+    title: Divide the station network
+    what: "Put the control server, the modems and the cameras in separate zones, switch off unused ports and refuse unknown devices."
+    done: A test device gets no connection, and the cameras cannot reach the server.
+    owner: ROLE-GND
+    group: 31-90
+    days: 30
+    buy: large
+    size: "New switches."
+
+  - id: TR-08
+    title: Stop unwanted programs on the station computers
+    what: "Agree with V-07 on a list of allowed programs, block the rest, and use only company drives that are scanned at the office first."
+    done: A test program that is not on the list does not start.
+    owner: ROLE-GND
+    group: 31-90
+    days: 15
+    buy: none
+    size: "With help from V-07."
+
+  - id: TR-09
+    title: Send all logs to the central store
+    what: "Send the logs of the station, the laptops, the workstations, the office network, email, documents and chat, the code hosting and the customer records to the central log store in India. The modems keep no logs, so let the station server record their settings and faults. Ask V-02 for its access logs every month. Write down what normal station traffic looks like and add alert rules for it."
+    done: "Each source arrives on its schedule, and the 400 days apply to all of them."
+    owner: ROLE-PLAT
+    group: 31-90
+    days: 30
+    buy: small
+    size: "Space in the log store."
+
+  - id: TR-10
+    title: Approve station changes before they are made
+    what: "A second person checks every change to the antennas, modems, server and network first. The form asks whether IN-SPACe has to agree. Keep a reference configuration and compare with it every month."
+    done: No change in the last month is missing from the approvals.
+    owner: ROLE-GND
+    group: 0-30
+    days: 5
+    buy: none
+
+  - id: TR-11
+    title: Check the time against a second source
+    what: "Compare the clocks of the station, the cloud, the workstations and the laptops with the time servers of NIC or NPL. The station refuses a time that differs, whether it jumps or drifts, and raises an alarm."
+    done: In a test with a wrong time, the alarm goes off and the station keeps the right time.
+    owner: ROLE-GND
+    group: 91-180
+    days: 5
+    buy: none
+
+  - id: TR-12
+    title: Move the standby link to another provider
+    what: Replace the mobile data link of V-09 with one from a different provider.
+    done: The station stays connected in a test with the links of V-09 switched off.
+    owner: ROLE-GND
+    group: 91-180
+    days: 5
+    buy: small
+    size: "A contract with a second provider."
+
+  - id: TR-13
+    title: Watch the radio spectrum
+    what: Install a receiver that records signals around the station's frequencies, and measure the station's own transmission at the yearly service.
+    done: "A test signal is seen, and the yearly report has the measurement."
+    owner: ROLE-GND
+    group: 91-180
+    days: 10
+    buy: large
+    size: "A receiver with an antenna."
+
+  - id: TR-14
+    title: Ask a second controller for every unplanned command
+    what: "Extend the second approval from the hazardous list to every command outside the approved schedule, and check schedules for unusual commands automatically."
+    done: Mission control refuses a test command without the approval, and stops a test schedule with an unusual command in it.
+    owner: ROLE-OPS
+    group: 31-90
+    days: 20
+    buy: none
+    size: "Mostly software work."
+
+  - id: TR-15
+    title: Ask a second administrator for cloud rights
+    what: "Nobody becomes cloud administrator without the approval of a second one. A direct change to mission control, to planning or to their access to the keys needs a separate approval each time, also from somebody who already has the rights."
+    done: "In a test without approval, a request for the rights, a change to mission control and a change to planning are all refused."
+    owner: ROLE-PLAT
+    group: 0-30
+    days: 10
+    buy: none
+
+  - id: TR-16
+    title: Lock the backups
+    what: Keep backups in an account of their own where nobody can delete them for 30 days.
+    done: An administrator fails to delete a backup in a test.
+    owner: ROLE-PLAT
+    group: 31-90
+    days: 10
+    buy: small
+    size: "Storage for the locked copies."
+
+  - id: TR-17
+    title: Refuse public access to cloud storage
+    what: Set a rule for all cloud accounts that refuses public storage.
+    done: A deployment that makes test storage public fails.
+    owner: ROLE-PLAT
+    group: 0-30
+    days: 2
+    buy: none
+
+  - id: TR-18
+    title: Put security into supplier contracts and deliveries
+    what: "Add terms on reporting security problems to the contracts with V-03 and V-07. At each delivery, check the origin of parts and compare the firmware with the maker's checksums."
+    done: "Both contracts have the terms, and the acceptance test includes the checks."
+    owner: ROLE-CTO
+    group: 31-90
+    days: 20
+    buy: small
+    size: "A lawyer."
+
+  - id: TR-19
+    title: Compare AO-1 software with the tested version
+    what: Two people write down the checksum of the image at the end of the test and compare it again just before upload.
+    done: The upload checklist has both signatures.
+    owner: ROLE-FSW
+    group: 0-30
+    days: 2
+    buy: none
+
+  - id: TR-20
+    title: Stop routine software updates of AO-1
+    what: Update AO-1 only if the satellite would be lost otherwise.
+    done: The decision is written down and the release plan has no AO-1 item.
+    owner: ROLE-CTO
+    group: 0-30
+    days: 1
+    buy: none
+
+  - id: TR-21
+    title: Write and rehearse the key change
+    what: "Write the procedure for changing the keys of AO-2 and AO-3, rehearse it on the engineering model, and set when keys are changed. Until the rehearsal has worked, change a key only in an emergency. Check the seal of the offline copy every month."
+    done: "The rehearsal worked, and the schedule is approved."
+    owner: ROLE-FSW
+    group: 31-90
+    days: 20
+    buy: none
+
+  - id: TR-22
+    title: Bring AO-1 data down only at the company's own station
+    what: "Plan no AO-1 downloads at V-02 unless the company's own station is down. In the monthly test, send commands to AO-1 from there but record nothing. Ask V-02 to delete AO-1 files after 1 day."
+    done: V-02 confirms after one month that it recorded no AO-1 data.
+    owner: ROLE-OPS
+    group: 31-90
+    days: 3
+    buy: none
+
+  - id: TR-23
+    title: Set up emergency sign-in accounts
+    what: "Create two accounts for mission control, planning and the station VPN that work without the sign-in service. Keep their hardware keys in the safe, and raise an alert when one is used."
+    done: A schedule is approved in a test with the sign-in service switched off.
+    owner: ROLE-SEC
+    group: 91-180
+    days: 4
+    buy: small
+    size: "Hardware keys."
+
+  - id: TR-24
+    title: Add the key store and the image pipeline to the recovery plan
+    what: Include both in the next restore test and write down the time.
+    done: The test report names both.
+    owner: ROLE-PLAT
+    group: 91-180
+    days: 5
+    buy: none
+    size: "Next to the planned restore test."
+
+  - id: TR-25
+    title: Require a second factor from customers
+    what: "Make the second factor compulsory in the portal. API keys expire after a year and work only from addresses the customer lists. Check that the portal stores passwords only as salted hashes."
+    done: "No account signs in with a password alone, and no key is older than a year."
+    owner: ROLE-PLAT
+    group: 31-90
+    days: 20
+    buy: none
+    size: "Customers need time to change over."
+
+  - id: TR-26
+    title: Give the portal only the rights of the signed-in customer
+    what: "Change the portal and the API so that they read images and account data with the rights of the customer who is signed in. I assume that today they can read everything, because no fact says otherwise."
+    done: The yearly test of the portal finds no way from one customer to another.
+    owner: ROLE-PLAT
+    group: 31-90
+    days: 50
+    buy: none
+    size: "Mostly software work."
+
+  - id: TR-27
+    title: Give all staff hardware keys
+    what: Replace the phone app with a hardware key for every member of staff.
+    done: The sign-in service accepts no phone app.
+    owner: ROLE-SEC
+    group: 0-30
+    days: 5
+    buy: small
+    size: "Two keys each for the staff who have none."
+
+  - id: TR-28
+    title: Handle security alerts at any hour
+    what: "Serious alerts page the on-call engineer at night and on weekends. Name and train a deputy for the IT and Security Lead, who takes part in this work from the start."
+    done: A test alert on a Sunday is answered within an hour.
+    owner: ROLE-SEC
+    group: 31-90
+    days: 10
+    buy: none
+
+  - id: TR-29
+    title: Extend the incident procedure
+    what: "Add steps for the station and the satellites. Add a table of who is told and by when: CERT-In in 6 hours with the logs, IN-SPACe in 24 hours, also when a satellite cannot be controlled or leaves normal operation, with details in 7 working days. Decide for every theft whether data was exposed. Prepare messages, and sign a contract with an outside investigation firm."
+    done: The company practised a station incident with the new steps.
+    owner: ROLE-SEC
+    group: 0-30
+    days: 12
+    buy: small
+    size: "A yearly fee for the investigation firm, which drafts the new steps."
+
+  - id: TR-30
+    title: Keep customer files off laptops
+    what: "Open customer files only in the cloud, and block copies to laptops through device management."
+    done: A test copy to a laptop fails.
+    owner: ROLE-SEC
+    group: 91-180
+    days: 4
+    buy: none
+
+  - id: TR-31
+    title: Report to IN-SPACe on a schedule
+    what: "Find out whether the satellites are in the national registry. Send position data every 3 days and a status report every 6 months. Report a critical failure, the loss of control and the end of a mission at once. Write the procedure for close approaches: critical ones go to IN-SPACe at once, and the outcome to IN-SPACe and IS4OM within 7 days. Give both a contact for any hour."
+    done: The first reports are sent and the contact is confirmed.
+    owner: ROLE-OPS
+    group: 31-90
+    days: 15
+    buy: none
+
+  - id: TR-32
+    title: Read the authorisation papers and ask for what is missing
+    what: "Check the declared life of AO-1, commands through V-02 and the security conditions of other departments. Ask for the extension, and for the permission to send commands through V-02 if it is missing. If the papers do not allow it, stop the monthly test with commands until the permission is there."
+    done: IN-SPACe has given its answers and the permission for V-02 in writing.
+    owner: ROLE-OPS
+    group: 0-30
+    days: 5
+    buy: none
+    size: "The answers can take longer."
+
+  - id: TR-33
+    title: Decide on insurance and a replacement satellite
+    what: "Get offers for insurance in orbit and for a replacement satellite, and decide with the figures. The decision includes what happens when AO-1 stops."
+    done: "The CEO and the CTO signed the decision, with the reason."
+    owner: ROLE-CEO
+    group: 31-90
+    days: 10
+    buy: none
+    size: "A satellite would be a separate investment."
+
+  - id: TR-34
+    title: Settle the registration for selling images
+    what: "Ask IN-SPACe in writing for the state of the application and whether sales may go on meanwhile. Stop selling images of India if the answer is no, or if there is no answer by day 30. Prepare the quarterly report of sales."
+    done: "The registration is granted, and the first quarterly report is sent."
+    owner: ROLE-CEO
+    group: 0-30
+    days: 3
+    buy: none
+    size: "A pause would cost income, because 58 of the 62 customers are in India (P-003)."
+
+  - id: TR-35
+    title: Keep a list of the rules that apply
+    what: "List each rule with an owner and a date, starting with the duties on the legal page. The owner of a rule reports an event at once, and a check every two weeks finds what was missed. Check products against the DST list and write the self-certification."
+    done: "The first check is recorded, and the certificate is signed."
+    owner: ROLE-ADMIN
+    group: 31-90
+    days: 10
+    buy: none
+
+  - id: TR-36
+    title: Write an instruction for government orders
+    what: "One page says who checks that an order is genuine, who hands over data, who lets officials into the premises and who stops a transmission at any hour, also at the backup station."
+    done: The on-call team practised a stop.
+    owner: ROLE-OPS
+    group: 31-90
+    days: 4
+    buy: none
+    duties: [L-43]
+
+  - id: TR-37
+    title: Set up the handling of personal data
+    what: "Write a new privacy notice that meets the rules of 2011 and the DPDP Rules, and put it on the public website. Ask for consent when an account is opened, and ask the holders of existing accounts too. Use the data only for the purpose in the notice. Delete a password when the account closes, and the rest after a set time. Publish the name and contact details of a Grievance Officer, who settles complaints within one month. Write a procedure for access, correction, erasure, withdrawal, disclosure and naming somebody to act for a person. Ask at sign-up whether a parent or guardian has to agree. Record the lawful ground for each kind of data, including whether images count (P-177)."
+    done: "The notice is public, old accounts are removed, and one test request was answered in time."
+    owner: ROLE-SALES
+    group: 31-90
+    days: 25
+    buy: small
+    size: "A lawyer."
+    duties: [L-31, L-32, L-36, L-38, L-39, L-40]
+
+  - id: TR-38
+    title: Settle data protection with suppliers
+    what: "V-01, V-10 and V-11 complete the security form. Contracts with suppliers that handle personal data get terms on safeguards, breaches, erasure and one year of logs. Find out where each one keeps the data."
+    done: "Each contract has the terms, and the country of storage is on the supplier list."
+    owner: ROLE-ADMIN
+    group: 31-90
+    days: 20
+    buy: none
+    duties: [L-33, L-37, L-42]
+
+  - id: TR-39
+    title: Prepare for the start of the DPDP duties
+    what: "Add the notices to the Data Protection Board and to each person to the incident procedure. Compare the safeguards with Rule 6. Check whether the government has named the company, restricted a country or exempted anyone."
+    done: The company practised a data breach with the new steps before 13 May 2027.
+    owner: ROLE-SALES
+    group: 31-90
+    days: 10
+    buy: none
+    duties: [L-34, L-35, L-41]
+
+  - id: TR-40
+    title: Retire AO-1 in an orderly way
+    what: "Plan the last day of AO-1, with a successor that encrypts its links, checks signatures and accepts new keys."
+    done: The plan is approved, with the steps IN-SPACe asks for at the end of a mission.
+    owner: ROLE-CTO
+    group: later
+    days: 15
+    buy: large
+    size: "The successor depends on TR-33."
+
+  - id: TR-41
+    title: Write a security programme and have it audited
+    what: "A consultant extends the four-page policy to a programme with managerial, technical, operational and physical controls. An outside auditor checks it every year."
+    done: The first audit report is in the leadership meeting.
+    owner: ROLE-CTO
+    group: 31-90
+    days: 15
+    buy: large
+    size: "A consultant and the audit."
+    duties: [L-34]
+
+  - id: TR-42
+    title: Decide how much risk is acceptable
+    what: "Write down who may accept which risk, starting from the proposal in the methodology. TR-46 uses these rules."
+    done: The CEO has approved the rules.
+    owner: ROLE-CEO
+    group: 0-30
+    days: 3
+    buy: none
+
+  - id: TR-43
+    title: Check code libraries before they are used
+    what: "Fix the version of every library. Wait 14 days before a new version is used, unless it closes a known hole. A second developer agrees to each new library."
+    done: The build refuses a library that is not on the list.
+    owner: ROLE-PLAT
+    group: 31-90
+    days: 5
+    buy: none
+
+  - id: TR-44
+    title: Test the security of the station
+    what: "An outside firm tests the station every year. Before the first test, encrypt the server's disk. Update the modem firmware once the spare modem has arrived (TR-01). Follow the maker's update notices from then on."
+    done: The first report is there and its serious findings are closed.
+    owner: ROLE-GND
+    group: 91-180
+    days: 20
+    buy: small
+    size: "An outside test firm."
+
+  - id: TR-45
+    title: Free the IT and Security Lead from IT support
+    what: "An outside firm takes over IT support for at least 6 months, so that the one person who does the security work has the time for this plan. The firm completes the security form first. It cannot create accounts or reset a second factor."
+    done: Support requests no longer go to the IT and Security Lead.
+    owner: ROLE-CTO
+    group: 0-30
+    days: 5
+    buy: small
+    size: "I assume this price for 6 months of part-time support."
+
+  - id: TR-46
+    title: Decide about the risks that stay High
+    what: "The CEO and the CTO decide about each risk that is still High after the plan: pay for more treatment, or accept it with a written reason. The offers from TR-33 have to be there first."
+    done: Each of these risks has a signed decision.
+    owner: ROLE-CEO
+    group: 91-180
+    days: 3
+    buy: none

@@ -236,7 +236,7 @@ def page(a: Assessment) -> str:
         f"This page compares the controls in the [profile](../data/profile.yml) with NIST IR 8401, which applies the NIST Cybersecurity Framework "
         f"(CSF) to the ground segment of a satellite system. It has a row for each of the {len(a.rows)} subcategories. {len(live)} are scored and "
         f"{len(a.rows) - len(live)} are marked not applicable. A row may be marked that way only if the company has nothing it could apply to, never because a control is missing. The target is level {TARGET} for every row, so a row below that is a gap.",
-        "It contains no risk register and no plan for fixing anything. Those come later. [Indian legal duties](india-legal-duties.md) have their own page.",
+        "The [risk register](risk-register.md), the [roadmap](roadmap.md) and the [Indian legal duties](india-legal-duties.md) have their own pages.",
         "## Result",
         "![Maturity level of each subcategory, one line per category. The tables below have the same content.](img/maturity.svg)",
         "**Rows by maturity level:** " + ", ".join(f"{LEVELS[k]} (level {k}) {v}" for k, v in enumerate(n["levels"])) + ".",
@@ -261,7 +261,7 @@ def page(a: Assessment) -> str:
         f"- The rules are strict. One condition that fails keeps a row below level 3, however good the rest is. {n['levels'][2]} rows are at level 2 and {sum(n['levels'][TARGET:])} reach the target. "
         f"{len(part)} rows are at level 1 although some systems meet all four conditions, because no site is complete: {', '.join(link(r['id']) for r in part)}.\n"
         "- Severity measures distance from my target, not danger. A Critical gap here, such as the one on mobile code, can matter less than a Medium one that opens a route to the station. "
-        "The risk register will set the order of work.\n"
+        "The [risk register](risk-register.md) sets the order of work.\n"
         "- A [second rating](controls-second-rating.md) of 15 rows by an AI reviewer gave the same levels as my first scores, but it does not make them independent. That page also lists the levels I changed later.\n"
         "- The levels are my judgement. IR 8401 is voluntary, gives no rating scale and does not ask for level 3.\n"
         "- The satellites are not scored, because IR 8401 is about the ground segment.",
