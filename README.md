@@ -7,6 +7,10 @@ Acme Orbital, based in Ahmedabad, India, flies three small Earth-observation sat
 
 **Read the report: [open it in your browser](https://dragonday3.github.io/satellite-ground-segment-assessment/)** or get the [PDF](out/report.pdf). The first page is a summary.
 
+![Data-flow diagram of the satellites, ground stations, cloud systems, office, suppliers and customers, with trust boundaries and the command path](docs/img/dfd-overview.svg)
+
+The thick lines show the route that commands, keys and flight software take to a satellite. The [system model](docs/system-model.md) has the detail.
+
 ## Key numbers
 
 <!-- numbers:start (written by build/build.py from the files in data/, do not edit by hand) -->
